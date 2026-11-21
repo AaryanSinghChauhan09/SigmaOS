@@ -23554,12 +23554,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-linux-aether"
-description = "SigmaOS Linux Aether - Native theming engine (omacom/aether parity)"
+description = "SigmaOS Linux Aether - Native theming engine (omacom/aether parity) (upstream: omacom/aether)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux-aether"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/aether"
 visibility = "public"
 depends_on = []
 
@@ -24016,12 +24016,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-folio"
-description = "SigmaOS Tools folio - Fast native file manager (omacom/folio parity)"
+description = "SigmaOS Tools folio - Fast native file manager (omacom/folio parity) (upstream: omacom/folio)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-folio"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/folio"
 visibility = "public"
 depends_on = []
 
@@ -24060,12 +24060,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-hype"
-description = "SigmaOS Tools hype - Markdown presentation engine (omacom/hype parity)"
+description = "SigmaOS Tools hype - Markdown presentation engine (omacom/hype parity) (upstream: omacom/hype)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-hype"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/hype"
 visibility = "public"
 depends_on = []
 
@@ -24126,23 +24126,23 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omacalc"
-description = "SigmaOS Tools omacalc - Desktop calculator engine (omacom/omacalc parity)"
+description = "SigmaOS Tools omacalc - Desktop calculator engine (omacom/omacalc parity) (upstream: omacom/omacalc)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omacalc"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omacalc"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omacut"
-description = "SigmaOS Tools omacut - Video and audio trimming engine (omacom/omacut parity)"
+description = "SigmaOS Tools omacut - Video and audio trimming engine (omacom/omacut parity) (upstream: omacom/omacut)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omacut"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omacut"
 visibility = "public"
 depends_on = []
 
@@ -24159,34 +24159,34 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omareel"
-description = "SigmaOS Tools omareel - Screen recording engine (omacom/omareel parity)"
+description = "SigmaOS Tools omareel - Screen recording engine (omacom/omareel parity) (upstream: omacom/omareel)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omareel"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omareel"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omasnap"
-description = "SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity)"
+description = "SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity) (upstream: omacom/omasnap)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omasnap"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omasnap"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omawrite"
-description = "SigmaOS Tools omawrite - Writing and text editor (omacom/omawrite parity)"
+description = "SigmaOS Tools omawrite - Writing and text editor (omacom/omawrite parity) (upstream: omacom/omawrite)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omawrite"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omawrite"
 visibility = "public"
 depends_on = []
 
@@ -24247,12 +24247,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-signed"
-description = "SigmaOS Tools signed - Cryptographic PDF signing utility (omacom/signed parity)"
+description = "SigmaOS Tools signed - Cryptographic PDF signing utility (omacom/signed parity) (upstream: omacom/signed)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-signed"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/signed"
 visibility = "public"
 depends_on = []
 
@@ -24291,12 +24291,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-speedtest"
-description = "SigmaOS Tools speedtest - Network speed test client (omacom/omarchy-speedtest parity)"
+description = "SigmaOS Tools speedtest - Network speed test client (omacom/omarchy-speedtest parity) (upstream: omacom/omarchy-speedtest)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-speedtest"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/omarchy-speedtest"
 visibility = "public"
 depends_on = []
 
@@ -24335,12 +24335,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-ttfx"
-description = "SigmaOS Tools ttfx - Terminal text animation effects (omacom/ttfx parity)"
+description = "SigmaOS Tools ttfx - Terminal text animation effects (omacom/ttfx parity) (upstream: omacom/ttfx)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-ttfx"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "omacom/ttfx"
 visibility = "public"
 depends_on = []
 
