@@ -10076,11 +10076,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-alpm-rs"
-description = "SigmaOS alpm-rs component (Arch Linux inspired)"
+description = "SigmaOS alpm-rs component (Arch Linux inspired) (upstream: archlinux/alpm.rs)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-alpm-rs"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
+inspirations = "archlinux/alpm.rs"
 visibility = "public"
 depends_on = []
 
@@ -11036,11 +11037,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-boxes"
-description = "SigmaOS arch-boxes component (Arch Linux inspired)"
+description = "SigmaOS arch-boxes component (Arch Linux inspired) (upstream: archlinux/boxes)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-boxes"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/boxes"
 visibility = "public"
 depends_on = []
 
@@ -11416,11 +11418,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-rebuild-order"
-description = "SigmaOS arch-rebuild-order component (Arch Linux inspired)"
+description = "SigmaOS arch-rebuild-order component (Arch Linux inspired) (upstream: archlinux/arch-rebuild-order)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rebuild-order"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
+inspirations = "archlinux/arch-rebuild-order"
 visibility = "public"
 depends_on = []
 
@@ -11436,31 +11439,34 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-repro-status"
-description = "SigmaOS arch-repro-status component (Arch Linux inspired)"
+description = "SigmaOS arch-repro-status component (Arch Linux inspired) (upstream: archlinux/arch-repro-status)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-repro-status"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/arch-repro-status"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-signoff"
-description = "SigmaOS arch-signoff component (Arch Linux inspired)"
+description = "SigmaOS arch-signoff component (Arch Linux inspired) (upstream: archlinux/arch-signoff)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-signoff"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/arch-signoff"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-archbbs"
-description = "SigmaOS archbbs component (Arch Linux inspired)"
+description = "SigmaOS archbbs component (Arch Linux inspired) (upstream: archlinux/archbbs)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archbbs"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/archbbs"
 visibility = "public"
 depends_on = []
 
@@ -11476,11 +11482,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-archivetools"
-description = "SigmaOS archivetools component (Arch Linux inspired)"
+description = "SigmaOS archivetools component (Arch Linux inspired) (upstream: archlinux/archivetools)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archivetools"
 engine = "storage"
 category = "Storage"
 language = "rust"
+inspirations = "archlinux/archivetools"
 visibility = "public"
 depends_on = []
 
@@ -11686,31 +11693,34 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-archlinux-repro"
-description = "SigmaOS archlinux-repro component (Arch Linux inspired)"
+description = "SigmaOS archlinux-repro component (Arch Linux inspired) (upstream: archlinux/archlinux-repro)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-repro"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/archlinux-repro"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-archmanweb"
-description = "SigmaOS archmanweb component (Arch Linux inspired)"
+description = "SigmaOS archmanweb component (Arch Linux inspired) (upstream: archlinux/archmanweb)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archmanweb"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/archmanweb"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-archwiki"
-description = "SigmaOS archwiki component (Arch Linux inspired)"
+description = "SigmaOS archwiki component (Arch Linux inspired) (upstream: archlinux/archwiki)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archwiki"
 engine = "documentation"
 category = "Documentation"
 language = "rust"
+inspirations = "archlinux/archwiki"
 visibility = "public"
 depends_on = []
 
@@ -12116,11 +12126,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-buildbtw"
-description = "SigmaOS buildbtw component (Arch Linux inspired)"
+description = "SigmaOS buildbtw component (Arch Linux inspired) (upstream: archlinux/buildbtw)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-buildbtw"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
+inspirations = "archlinux/buildbtw"
 visibility = "public"
 depends_on = []
 
@@ -12206,11 +12217,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-conf-archlinux-org"
-description = "SigmaOS conf-archlinux-org component (Arch Linux inspired)"
+description = "SigmaOS conf-archlinux-org component (Arch Linux inspired) (upstream: archlinux/conf.archlinux.org)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-conf-archlinux-org"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
+inspirations = "archlinux/conf.archlinux.org"
 visibility = "public"
 depends_on = []
 
@@ -13586,11 +13598,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-dbscripts"
-description = "SigmaOS dbscripts component (Arch Linux inspired)"
+description = "SigmaOS dbscripts component (Arch Linux inspired) (upstream: archlinux/dbscripts)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dbscripts"
 engine = "database_tool"
 category = "Databases"
 language = "rust"
+inspirations = "archlinux/dbscripts"
 visibility = "public"
 depends_on = []
 
@@ -14996,11 +15009,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-gluebuddy"
-description = "SigmaOS gluebuddy component (Arch Linux inspired)"
+description = "SigmaOS gluebuddy component (Arch Linux inspired) (upstream: archlinux/gluebuddy)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gluebuddy"
 engine = "database"
 category = "Databases"
 language = "rust"
+inspirations = "archlinux/gluebuddy"
 visibility = "public"
 depends_on = []
 
@@ -15436,11 +15450,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-linux"
-description = "SigmaOS linux component (Arch Linux inspired)"
+description = "SigmaOS linux component (Arch Linux inspired) (upstream: archlinux/linux)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux"
 engine = "distribution"
 category = "Linux"
 language = "rust"
+inspirations = "archlinux/linux"
 visibility = "public"
 depends_on = []
 
@@ -15806,11 +15821,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-mkinitcpio-archiso"
-description = "SigmaOS mkinitcpio-archiso component (Arch Linux inspired)"
+description = "SigmaOS mkinitcpio-archiso component (Arch Linux inspired) (upstream: archlinux/mkinitcpio-archiso)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mkinitcpio-archiso"
 engine = "init_system"
 category = "System Services"
 language = "rust"
+inspirations = "archlinux/mkinitcpio-archiso"
 visibility = "public"
 depends_on = []
 
@@ -15826,11 +15842,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-neoasknot"
-description = "SigmaOS neoasknot component (Arch Linux inspired)"
+description = "SigmaOS neoasknot component (Arch Linux inspired) (upstream: archlinux/neoasknot)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-neoasknot"
 engine = "unknown"
 category = "Unclassified"
 language = "rust"
+inspirations = "archlinux/neoasknot"
 visibility = "public"
 depends_on = []
 
@@ -15906,11 +15923,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-official-images"
-description = "SigmaOS official-images component (Arch Linux inspired)"
+description = "SigmaOS official-images component (Arch Linux inspired) (upstream: archlinux/official-images)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-official-images"
 engine = "image_graphics"
 category = "Graphics"
 language = "rust"
+inspirations = "archlinux/official-images"
 visibility = "public"
 depends_on = []
 
@@ -16256,11 +16274,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-pytest-pacman"
-description = "SigmaOS pytest-pacman component (Arch Linux inspired)"
+description = "SigmaOS pytest-pacman component (Arch Linux inspired) (upstream: archlinux/pytest-pacman)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pytest-pacman"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
+inspirations = "archlinux/pytest-pacman"
 visibility = "public"
 depends_on = []
 
@@ -16286,11 +16305,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-rebuilderd-website"
-description = "SigmaOS rebuilderd-website component (Arch Linux inspired)"
+description = "SigmaOS rebuilderd-website component (Arch Linux inspired) (upstream: archlinux/rebuilderd-website)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rebuilderd-website"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
+inspirations = "archlinux/rebuilderd-website"
 visibility = "public"
 depends_on = []
 
@@ -16346,11 +16366,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-releng"
-description = "SigmaOS releng component (Arch Linux inspired)"
+description = "SigmaOS releng component (Arch Linux inspired) (upstream: archlinux/releng)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-releng"
 engine = "release_engineering"
 category = "DevOps"
 language = "rust"
+inspirations = "archlinux/releng"
 visibility = "public"
 depends_on = []
 
@@ -16386,11 +16407,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-repod"
-description = "SigmaOS repod component (Arch Linux inspired)"
+description = "SigmaOS repod component (Arch Linux inspired) (upstream: archlinux/repod)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-repod"
 engine = "vcs"
 category = "Version Control"
 language = "rust"
+inspirations = "archlinux/repod"
 visibility = "public"
 depends_on = []
 
@@ -16406,11 +16428,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-sandcrawler"
-description = "SigmaOS sandcrawler component (Arch Linux inspired)"
+description = "SigmaOS sandcrawler component (Arch Linux inspired) (upstream: gitlab.archlinux.org/archlinux/sandcrawler)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sandcrawler"
 engine = "unknown"
 category = "Unclassified"
 language = "rust"
+inspirations = "gitlab.archlinux.org/archlinux/sandcrawler"
 visibility = "public"
 depends_on = []
 
@@ -16526,11 +16549,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-signstar"
-description = "SigmaOS signstar component (Arch Linux inspired)"
+description = "SigmaOS signstar component (Arch Linux inspired) (upstream: archlinux/signstar)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-signstar"
 engine = "unknown"
 category = "Unclassified"
 language = "rust"
+inspirations = "archlinux/signstar"
 visibility = "public"
 depends_on = []
 
@@ -16646,31 +16670,34 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-state"
-description = "SigmaOS state component (Arch Linux inspired)"
+description = "SigmaOS state component (Arch Linux inspired) (upstream: archlinux/state)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-state"
 engine = "meta_concept"
 category = "Documentation"
 language = "rust"
+inspirations = "archlinux/state"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-svntogit-community"
-description = "SigmaOS svntogit-community component (Arch Linux inspired)"
+description = "SigmaOS svntogit-community component (Arch Linux inspired) (upstream: archlinux/svntogit-community)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-svntogit-community"
 engine = "gui_toolkit"
 category = "GUI Frameworks"
 language = "rust"
+inspirations = "archlinux/svntogit-community"
 visibility = "public"
 depends_on = []
 
 [[component]]
 name = "SigmaOS-svntogit-packages"
-description = "SigmaOS svntogit-packages component (Arch Linux inspired)"
+description = "SigmaOS svntogit-packages component (Arch Linux inspired) (upstream: archlinux/svntogit-packages)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-svntogit-packages"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
+inspirations = "archlinux/svntogit-packages"
 visibility = "public"
 depends_on = []
 
@@ -16866,11 +16893,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tu-bylaws"
-description = "SigmaOS tu-bylaws component (Arch Linux inspired)"
+description = "SigmaOS tu-bylaws component (Arch Linux inspired) (upstream: archlinux/tu-bylaws)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tu-bylaws"
 engine = "governance_doc"
 category = "Documentation"
 language = "rust"
+inspirations = "archlinux/tu-bylaws"
 visibility = "public"
 depends_on = []
 
