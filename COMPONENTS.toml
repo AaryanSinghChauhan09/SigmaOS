@@ -6626,12 +6626,12 @@ depends_on = ["SigmaOS-desktop", "SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-pacman-contrib"
-description = "Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums"
+description = "Pacman contrib tools with ALPM version checks, cache pruning, and SHA-256 PKGBUILD checksums (upstream: archlinux/pacman-contrib)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-contrib"
 engine = "package_tools"
 category = "Package Management"
 language = "c"
-inspirations = "None"
+inspirations = "archlinux/pacman-contrib"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -11886,11 +11886,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-aurweb"
-description = "No GitHub description is set; component scope remains unclassified."
+description = "No GitHub description is set; component scope remains unclassified. (upstream: archlinux/aurweb)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-aurweb"
 engine = "package_helper"
 category = "Package Management"
 language = "rust"
+inspirations = "archlinux/aurweb"
 visibility = "public"
 depends_on = []
 
@@ -22003,12 +22004,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-archlinux-keyring"
-description = "SigmaOS component repository"
+description = "SigmaOS component repository (upstream: archlinux/archlinux-keyring)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-keyring"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
+inspirations = "archlinux/archlinux-keyring"
 visibility = "public"
 depends_on = []
 
