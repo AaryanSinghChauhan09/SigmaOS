@@ -39249,3 +39249,80 @@ language = "shell"
 inspirations = "WordPress CLI"
 visibility = "public"
 depends_on = []
+
+[[component]]
+name = "SigmaOS-plain"
+description = "Plaintext notes vault (omacom/plain port) — tags, wiki-links, backlinks, search"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-plain"
+engine = "rust_lib"
+category = "Applications"
+language = "rust"
+inspirations = "omacom/plain"
+visibility = "public"
+depends_on = []
+
+[[component]]
+name = "SigmaOS-cards"
+description = "Flashcard decks with SM-2 spaced repetition (omacom/cards port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cards"
+engine = "rust_lib"
+category = "Applications"
+language = "rust"
+inspirations = "omacom/cards"
+visibility = "public"
+depends_on = []
+
+[[component]]
+name = "SigmaOS-checkmate"
+description = "Chess rules engine (omacom/checkmate port) — movegen, check/mate, FEN"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-checkmate"
+engine = "rust_lib"
+category = "Applications"
+language = "rust"
+inspirations = "omacom/checkmate"
+visibility = "public"
+depends_on = []
+
+[[component]]
+name = "SigmaOS-omaview"
+description = "Media library viewer (omacom/omaview port) — items, filters, navigation"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omaview"
+engine = "rust_lib"
+category = "Applications"
+language = "rust"
+inspirations = "omacom/omaview"
+visibility = "public"
+depends_on = []
+
+[[component]]
+name = "SigmaOS-omarchy-ui"
+description = "Omarchy UI design tokens + components (omacom/omarchy-ui port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-ui"
+engine = "rust_lib"
+category = "Developer Tools"
+language = "rust"
+inspirations = "omacom/omarchy-ui"
+visibility = "public"
+depends_on = ["SigmaOS-omarchy"]
+
+[[component]]
+name = "SigmaOS-omarchy-mirror"
+description = "Pacman mirror management (omacom/omarchy-mirror port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-mirror"
+engine = "rust_lib"
+category = "System"
+language = "rust"
+inspirations = "omacom/omarchy-mirror"
+visibility = "public"
+depends_on = ["SigmaOS-omarchy"]
+
+[[component]]
+name = "SigmaOS-omarchy-pkgs"
+description = "Omarchy package set model (omacom/omarchy-pkgs port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-pkgs"
+engine = "rust_lib"
+category = "System"
+language = "rust"
+inspirations = "omacom/omarchy-pkgs"
+visibility = "public"
+depends_on = ["SigmaOS-omarchy"]
