@@ -223,22 +223,22 @@ Following **GALL'S LAW**, **NO DEMO & NO STUB**, and **NORMALISE THE OS & IT'S C
 
 1. **Archived placeholder packages**: Moved 198 PKGBUILD files with `|| true` and `install /dev/null` to `pkgs_archive/`. These were hiding failures and not providing real artifacts.
 
-2. **Removed Omarchy references**: 
+2. **Removed Omarchy references**:
    - Archived `config/omarchy/` to `config_archive/omarchy_legacy/`
    - Renamed `sigmaos-omarchy-shell` to `sigmaos-shell`
    - Updated AGENTS.md to remove Omarchy references
-   - SigmaOS is now independently branded
 
-3. **Essential packages only**: Kept 9 working packages:
-   - `sigmaos-base` - Minimal Arch base meta-package
-   - `sigmaos-base-devel` - Development tools meta-package
-   - `sigmaos-desktop-meta` - Desktop environment meta-package
-   - `sigmaos-keyring` - PGP keyring
-   - `sigmaos-mirrorlist` - Mirror configuration
-   - `sigmaos-shell` - Shell configuration with Starship prompt (real content)
-   - `sigmaos-pacman` - Pacman wrapper
-   - `sigmaos-wallust-themes` - Real color presets and templates (with actual content)
-   - `sigmaos-linux` - Linux kernel meta-package
+### Recent Changes (2026-12-01)
+
+Continued identity normalization across the fleet:
+
+1. **SigmaOS-main connector registry**: Renamed all oma* entries to sigmaos* (`omadots`→`dots`, `omafind`→`find`, `omamac`→`mac`, `omareel`→`video`, `omaview`→`view`, `omarchy-ui`→`ui-tokens`, `omarchy-mirror`→`mirror-sync`, `omarchy-pkgs`→`pkgs`, `omarchy`→`userland`, `linux-omarchy`→`linux-userland`, `tools-oma{calc,cut,reel,snap,write}`→`tools-{calc,cut,reel,snap,write}`). Deleted archived entries (`SigmaOS-omasnap`, `SigmaOS-linux-mint`). Cleaned `omarchy`/`omafind` references in docs; `COMPONENTS-ACTIVE.toml`, `CONSOLIDATION.toml`, `AGENTS.md`, `README.md` updated.
+
+2. **Uncloned repos renamed**: `SigmaOS-linux-omarchy`→`SigmaOS-linux-userland`, `SigmaOS-omarchy-ui`→`SigmaOS-ui-tokens`, `SigmaOS-omarchy-mirror`→`SigmaOS-mirror-sync`. All three pass `cargo check` + tests.
+
+3. **SigmaOS-tools-omafind → SigmaOS-tools-find**: Renamed crate and repo, updated `COMPONENT.toml`, README, source comments, and test imports. License changed from MIT to GPL-3.0-or-later. All 6 tests pass. This is a lightweight word-search library, distinct from the full SigmaOS-find semantic search product.
+
+4. **README.md cleanup**: Replaced `omarchy` with `sigmaos-shell` in tooling table and fixed AI & Agentic Suite description.
 
 4. **Added Hyprland configuration**: Real working Hyprland config with SigmaOS branding in `iso/archiso/airootfs/etc/skel/.config/hyprland/`
 

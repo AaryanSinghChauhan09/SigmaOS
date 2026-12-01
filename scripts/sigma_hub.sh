@@ -401,7 +401,7 @@ for d in os.listdir(root):
     m = re.match(r"^([a-zA-Z]+)", rest)
     key = (m.group(1).lower() if m else rest.split("-")[0].lower())
     # refine: keep known multi-word families
-    for pref in ("archlinux","system-feature","omarchy","mint","arch-"):
+    for pref in ("archlinux","system-feature","sigmaos","mint","arch-"):
         if rest.lower().startswith(pref): key = pref.rstrip("-"); break
     src = os.path.join(root,d,"src")
     size = 0
@@ -420,7 +420,7 @@ PY
 
 # consolidate [family ...] — dry-run merge plan for scaffold fleets.
 # For each prefix family, picks the canonical parent (exact-name repo or the
-# family root, e.g. SigmaOS-omarchy) and lists scaffold members that would be
+# family root, e.g. SigmaOS-sigmaos) and lists scaffold members that would be
 # merged into it. NON-DESTRUCTIVE: prints the plan only; apply with --apply.
 cmd_consolidate() {
     require_cmd python3
@@ -433,7 +433,7 @@ for d in sorted(os.listdir(root)):
     if not d.startswith("SigmaOS-") or not os.path.isdir(os.path.join(root,d,".git")): continue
     rest = d[len("SigmaOS-"):]
     key=None
-    for pref in ("archlinux","system-feature","omarchy","mint","arch-"):
+    for pref in ("archlinux","system-feature","sigmaos","mint","arch-"):
         if rest.lower().startswith(pref): key=pref.rstrip("-"); break
     if key is None:
         m=re.match(r"^([a-zA-Z]+)",rest); key=(m.group(1).lower() if m else rest.split("-")[0].lower())

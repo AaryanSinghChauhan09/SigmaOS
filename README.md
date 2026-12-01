@@ -21,8 +21,8 @@ In adherence to engineering integrity, Gall's Law, and defensive programming, Si
 | **Diagnostic Health Suite** | **Working** | 73-point system health audit (`./run.sh --doctor`, `scripts/sigmaos_doctor.sh`). Validates display, GPU, fonts, Rust/Python runtimes, configs, Quickshell (shell, notifications, launcher, widgets), AI agents, dev stacks, TPM2 security, screenshot tools, and sovereign tooling. |
 | **Component Sub-Repositories (22)** | **Working** | 22 implemented sub-repositories in pure `#![forbid(unsafe_code)]` Rust with comprehensive unit and integration test suites passing in CI. |
 | **Desktop Profiles & Configuration** | **Working** | Wayland / Hyprland tiling desktop, Quickshell QML reactive desktop shell (bar, notifications, launcher, telemetry widgets), Waybar configurations, dynamic Wallust theming, multi-monitor scaling, and Starship shell prompts. |
-| **AI AI & Agentic Suite (Omarchy 4+ Parity) Agentic Suite (SigmaOS-native)** | **Working** | Universal coding agent switcher (`sigmaos-agent`), usage quota tracking (`sigmaos-agent-usage`), crash-to-agent diagnostics (`sigmaos-crash-diagnostics`), and local LLM acceleration (`sigmaos-local-ai`). |
-| **System CLI Tooling Suite** | **Working** | Full native shell CLI suite (`sigmaos-update`, `sigmaos-theme`, `sigmaos-theme-install`, `sigmaos-wallpaper-set`, `sigmaos-pkgmgr`, `sigmaos-network`, `sigmaos-audio`, `sigmaos-bluetooth`, `sigmaos-snapshot`, `sigmaos-display`, `sigmaos-keybinds`, `sigmaos-quickshell`, `sigmaos-screenrecord`, `sigmaos-hyprshot`, `sigmaos-tpm`, `sigmaos-dev-stack`, `sigmaos-info`, `omarchy`). |
+| **AI & Agentic Suite (SigmaOS-native)** | **Working** | Universal coding agent switcher (`sigmaos-agent`), usage quota tracking (`sigmaos-agent-usage`), crash-to-agent diagnostics (`sigmaos-crash-diagnostics`), and local LLM acceleration (`sigmaos-local-ai`). |
+| **System CLI Tooling Suite** | **Working** | Full native shell CLI suite (`sigmaos-update`, `sigmaos-theme`, `sigmaos-theme-install`, `sigmaos-wallpaper-set`, `sigmaos-pkgmgr`, `sigmaos-network`, `sigmaos-audio`, `sigmaos-bluetooth`, `sigmaos-snapshot`, `sigmaos-display`, `sigmaos-keybinds`, `sigmaos-quickshell`, `sigmaos-screenrecord`, `sigmaos-hyprshot`, `sigmaos-tpm`, `sigmaos-dev-stack`, `sigmaos-info`, `sigmaos-shell`). |
 | **Arch-based Live ISO Media** | **Working / Turnkey** | Turnkey Arch-based live ISO profile (`iso/archiso/`, `scripts/build_archiso.sh`) with 116 verified packages, Docker containerized builds (`--docker`), native Arch builds (`--native`), and defensive installer. |
 | **Package Management Engine (`sigpkg`)**| **Experimental** | ALPM transaction model, dependency graph solver, and repository query client. |
 | **Custom `#![no_std]` Microkernel** | **Planned / Research** | Clean-slate freestanding Rust/C microkernel research (`src/kernel/`, `iso-build/kernel-stub.c`). Maintained as a separate long-term research track. |
@@ -159,7 +159,7 @@ SigmaOS provides a complete set of ergonomic, shell-native management tools:
 - **`sigmaos-wallpaper-set`**: Multi-backend wallpaper switcher (`hyprpaper`, `swaybg`, `feh`, `nitrogen`).
 - **`sigmaos-doctor`**: 73-point comprehensive system diagnostic validating display servers, GPU drivers, audio, runtimes, and tools.
 - **`sigmaos-info`**: Fastfetch-style terminal hardware/OS summary with JSON export for scripting.
-- **`omarchy`**: 100% drop-in compatible universal CLI dispatcher routing every command to sovereign tooling.
+- **`sigmaos-shell`**: 100% drop-in compatible universal CLI dispatcher routing every command to sovereign tooling.
 
 ---
 
