@@ -24129,9 +24129,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omafind"
+name = "SigmaOS-tools-find"
 description = "tools word-search component"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omafind"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-find"
 engine = "component"
 category = "Components"
 language = "rust"
