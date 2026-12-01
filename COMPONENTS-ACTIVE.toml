@@ -1,7 +1,7 @@
 # SigmaOS Active Component Registry
 # Single source of truth for the core component repositories — the repos that
 # actually carry implementation content after the 2026-11-20 modularization.
-# Modelled on Omarchy Linux sub-repository architecture.
+# Modelled on modular distro sub-repository architecture.
 # Following: MODULARITY, SINGLE RESPONSIBILITY, DRY, KISS, SEPARATION OF CONCERNS
 # Last updated: 2026-11-20
 # 12 core components: 1 connector + 11 implementation repos

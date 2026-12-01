@@ -1,6 +1,6 @@
 # SigmaOS Component Registry
 # Generated single source of truth for the multi-repository ecosystem.
-# Modelled on Linux Mint & Omarchy Linux sub-repository architecture.
+# Modelled on modular distro sub-repository architecture.
 # Registry audit (2026-11-09): 2,495 declarations / 2,444 unique names.
 # 45 names have repeated declarations with conflicting metadata and remain
 # visible for explicit reconciliation; consumers must not silently choose one.
@@ -378,7 +378,7 @@ depends_on = ["SigmaOS-common", "SigmaOS-daemon-settings", "SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-configurator"
-description = "Omarchy-style declarative system configurator"
+description = "declarative system configurator"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-configurator"
 engine = "configurator"
 category = "System Services"
@@ -1137,7 +1137,7 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-dots-configuration"
-description = "Dotfiles manager (omadots-style)"
+description = "Dotfiles manager (dots-style)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dots-configuration"
 engine = "dots"
 category = "Utilities"
@@ -1445,7 +1445,7 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-setup"
-description = "Post-install setup (omamac-style)"
+description = "Post-install setup (mac-style)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-setup"
 engine = "setup"
 category = "Utilities"
@@ -2137,9 +2137,9 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
-name = "SigmaOS-omadots"
-description = "Omarchy dots component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omadots"
+name = "SigmaOS-dots"
+description = "dots component for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dots"
 engine = "dots"
 category = "Utilities"
 language = "unknown"
@@ -2148,9 +2148,9 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
-name = "SigmaOS-omafind"
-description = "Omarchy find component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omafind"
+name = "SigmaOS-find"
+description = "semantic file search component for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-find"
 engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
@@ -2159,9 +2159,9 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
-name = "SigmaOS-omamac"
-description = "Omarchy mac component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omamac"
+name = "SigmaOS-mac"
+description = "macOS integration component for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mac"
 engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
@@ -2192,9 +2192,9 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
-name = "SigmaOS-omareel"
-description = "Omarchy reel component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omareel"
+name = "SigmaOS-video"
+description = "screen recording component for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-video"
 engine = "reel"
 category = "Creative"
 language = "unknown"
@@ -2202,16 +2202,6 @@ inspirations = "None"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
-[[component]]
-name = "SigmaOS-omasnap"
-description = "Omarchy snap component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omasnap"
-engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-visibility = "public"
-depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-opal"
@@ -8419,7 +8409,7 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-access-log"
-description = "Linux Mint/Omarchy/Arch-inspired component for SigmaOS."
+description = "Linux-distro-inspired component for SigmaOS."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-access-log"
 engine = "common_lib"
 category = "Developer Tools"
@@ -8529,7 +8519,7 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-activity-log"
-description = "Linux Mint/Omarchy/Arch-inspired component for SigmaOS."
+description = "Linux-distro-inspired component for SigmaOS."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-activity-log"
 engine = "common_lib"
 category = "Developer Tools"
@@ -15550,20 +15540,11 @@ language = "rust"
 visibility = "public"
 depends_on = []
 
-[[component]]
-name = "SigmaOS-linux-mint"
-description = "SigmaOS component SigmaOS-linux-mint"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux-mint"
-engine = "distro_reference"
-category = "Linux"
-language = "rust"
-visibility = "public"
-depends_on = []
 
 [[component]]
-name = "SigmaOS-linux-omarchy"
-description = "SigmaOS component SigmaOS-linux-omarchy"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux-omarchy"
+name = "SigmaOS-linux-userland"
+description = "SigmaOS component SigmaOS-linux-userland"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux-userland"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
@@ -16834,7 +16815,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-theme"
-description = "SigmaOS Theming, Elementary/Omarchy Design Tokens & Color Palettes"
+description = "SigmaOS Theming, Elementary/SigmaOS Design Tokens & Color Palettes"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-theme"
 engine = "theme_engine"
 category = "Desktop"
@@ -17286,7 +17267,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-hyprland-config"
-description = "Hyprland Wayland compositor configuration for Omarchy persona with keybindings, window rules, and theme integration"
+description = "Hyprland Wayland compositor configuration for SigmaOS persona with keybindings, window rules, and theme integration"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hyprland-config"
 engine = "config"
 category = "Desktop Environment"
@@ -17308,7 +17289,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-quickshell"
-description = "Quickshell aesthetic bar for Omarchy persona with system monitoring, application launcher, and workspace management"
+description = "Quickshell aesthetic bar for SigmaOS persona with system monitoring, application launcher, and workspace management"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-quickshell"
 engine = "desktop_shell"
 category = "Desktop Environment"
@@ -17319,7 +17300,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-waybar-themes"
-description = "Waybar status bar themes for Omarchy persona with system monitoring, workspace management, and aesthetic design"
+description = "Waybar status bar themes for SigmaOS persona with system monitoring, workspace management, and aesthetic design"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-waybar-themes"
 engine = "config"
 category = "Desktop Environment"
@@ -23686,9 +23667,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-omarchy"
-description = "SigmaOS SigmaOS-omarchy component"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy"
+name = "SigmaOS-userland"
+description = "SigmaOS userland component"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-userland"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -24126,9 +24107,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omacalc"
-description = "SigmaOS Tools omacalc - Desktop calculator engine (omacom/omacalc parity) (upstream: omacom/omacalc)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omacalc"
+name = "SigmaOS-tools-calc"
+description = "SigmaOS Tools calc - Desktop calculator engine (omacom/omacalc parity) (upstream: omacom/omacalc)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-calc"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -24137,9 +24118,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omacut"
-description = "SigmaOS Tools omacut - Video and audio trimming engine (omacom/omacut parity) (upstream: omacom/omacut)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omacut"
+name = "SigmaOS-tools-cut"
+description = "SigmaOS Tools cut - Video and audio trimming engine (omacom/omacut parity) (upstream: omacom/omacut)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-cut"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -24149,7 +24130,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-tools-omafind"
-description = "tools omafind component"
+description = "tools word-search component"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omafind"
 engine = "component"
 category = "Components"
@@ -24159,9 +24140,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omareel"
-description = "SigmaOS Tools omareel - Screen recording engine (omacom/omareel parity) (upstream: omacom/omareel)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omareel"
+name = "SigmaOS-tools-reel"
+description = "SigmaOS Tools reel - Screen recording engine (omacom/omareel parity) (upstream: omacom/omareel)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-reel"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -24170,9 +24151,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omasnap"
-description = "SigmaOS Tools omasnap - Wayland screenshot utility (omacom/omasnap parity) (upstream: omacom/omasnap)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omasnap"
+name = "SigmaOS-tools-snap"
+description = "SigmaOS Tools snap - Wayland screenshot utility (omacom/omasnap parity) (upstream: omacom/omasnap)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-snap"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -24181,9 +24162,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-tools-omawrite"
-description = "SigmaOS Tools omawrite - Writing and text editor (omacom/omawrite parity) (upstream: omacom/omawrite)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-omawrite"
+name = "SigmaOS-tools-write"
+description = "SigmaOS Tools write - Writing and text editor (omacom/omawrite parity) (upstream: omacom/omawrite)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tools-write"
 engine = "component"
 category = "Components"
 language = "rust"
@@ -39284,9 +39265,9 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-omaview"
+name = "SigmaOS-view"
 description = "Media library viewer (omacom/omaview port) — items, filters, navigation"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omaview"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-view"
 engine = "rust_lib"
 category = "Applications"
 language = "rust"
@@ -39295,34 +39276,34 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-omarchy-ui"
-description = "Omarchy UI design tokens + components (omacom/omarchy-ui port)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-ui"
+name = "SigmaOS-ui-tokens"
+description = "UI design tokens + components (omacom/ui-tokens port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ui-tokens"
 engine = "rust_lib"
 category = "Developer Tools"
 language = "rust"
 inspirations = "omacom/omarchy-ui"
 visibility = "public"
-depends_on = ["SigmaOS-omarchy"]
+depends_on = ["SigmaOS-userland"]
 
 [[component]]
-name = "SigmaOS-omarchy-mirror"
-description = "Pacman mirror management (omacom/omarchy-mirror port)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-mirror"
+name = "SigmaOS-mirror-sync"
+description = "Pacman mirror management (omacom/mirror-sync port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mirror-sync"
 engine = "rust_lib"
 category = "System"
 language = "rust"
 inspirations = "omacom/omarchy-mirror"
 visibility = "public"
-depends_on = ["SigmaOS-omarchy"]
+depends_on = ["SigmaOS-userland"]
 
 [[component]]
-name = "SigmaOS-omarchy-pkgs"
-description = "Omarchy package set model (omacom/omarchy-pkgs port)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-omarchy-pkgs"
+name = "SigmaOS-pkgs"
+description = "Omarchy package set model (omacom/sigmaos-pkgs port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs"
 engine = "rust_lib"
 category = "System"
 language = "rust"
-inspirations = "omacom/omarchy-pkgs"
+inspirations = "omacom/sigmaos-pkgs"
 visibility = "public"
-depends_on = ["SigmaOS-omarchy"]
+depends_on = ["SigmaOS-userland"]
