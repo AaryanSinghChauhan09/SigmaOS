@@ -27,4 +27,4 @@ This component declares its interface in `COMPONENT.toml`:
 
 ## License
 
-Apache-2.0 — see [LICENSE](LICENSE).
+GPL-3.0-or-later — see [LICENSE](LICENSE).

@@ -3,6 +3,7 @@ name = "__COMPONENT_NAME__"
 tier = __COMPONENT_TIER__
 stability = "scaffold"
 language = "rust"
+license = "GPL-3.0-or-later"
 description = "__COMPONENT_DESC__"
 upstream = []
 

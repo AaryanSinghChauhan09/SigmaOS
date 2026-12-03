@@ -312,7 +312,7 @@ For security vulnerabilities, please:
 
 ## License
 
-By contributing to SigmaOS, you agree that your contributions will be licensed under the MIT OR GPL-2.0 license.
+By contributing to SigmaOS, you agree that your contributions will be licensed under the GPL-3.0-or-later license.
 
 ## Recognition
 

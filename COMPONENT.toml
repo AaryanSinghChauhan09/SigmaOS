@@ -3,6 +3,7 @@ name = "SigmaOS"
 tier = 0
 stability = "stable"
 language = "rust"
+license = "GPL-3.0-or-later"
 description = "Central sovereign operating system umbrella repository linking all ecosystem components"
 upstream = []
 

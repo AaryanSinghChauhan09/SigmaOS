@@ -16,6 +16,9 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LICENSE_TEMPLATE="$SCRIPT_DIR/../templates/component/LICENSE"
+
 # ---------------------------------------------------------------------------
 # 0. Auth — use keyring, NOT a GITHUB_TOKEN env var
 # ---------------------------------------------------------------------------
@@ -464,30 +467,8 @@ target/
 Thumbs.db
 GITIGNORE
 
-  # LICENSE — MIT
-  cat > "${repodir}/LICENSE" <<LICENSE
-MIT License
-
-Copyright (c) $(date +%Y) AaryanSinghChauhan09
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-LICENSE
+  # LICENSE — GPL-3.0-or-later
+  cp "$LICENSE_TEMPLATE" "${repodir}/LICENSE"
 
   # src/.gitkeep — placeholder source directory
   mkdir -p "${repodir}/src"
@@ -529,7 +510,7 @@ for contribution instructions, build requirements, and architecture docs.
 
 ## License
 
-[MIT](LICENSE) © $(date +%Y) AaryanSinghChauhan09
+[GPL-3.0-or-later](LICENSE) © $(date +%Y) AaryanSinghChauhan09
 README
 
   git -C "$repodir" add README.md

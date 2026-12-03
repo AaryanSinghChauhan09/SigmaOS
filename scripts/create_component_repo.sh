@@ -10,6 +10,9 @@
 
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+LICENSE_TEMPLATE="$SCRIPT_DIR/../templates/component/LICENSE"
+
 # Color codes for output
 RED='\033[0;31m'
 GREEN='\033[0;32m'
@@ -73,7 +76,7 @@ create_repo() {
         --public \
         --source=false \
         --gitignore=Rust \
-        --license=MIT \
+        --license=GPL-3.0 \
         --confirm
 
     print_success "Repository $repo_name created"
@@ -124,7 +127,7 @@ See [SigmaOS Development Guide](https://github.com/AaryanSinghChauhan09/SigmaOS/
 
 ## License
 
-MIT OR GPL-2.0 — Free and Open Source Software.
+GPL-3.0-or-later — Free and Open Source Software.
 © SigmaOS Contributors
 EOF
 
@@ -136,7 +139,7 @@ version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
 description = "SigmaOS component: $component_name"
-license = "MIT OR GPL-2.0"
+license = "GPL-3.0-or-later"
 repository = "https://github.com/AaryanSinghChauhan09/$component_name"
 
 [dependencies]
@@ -175,29 +178,7 @@ Thumbs.db
 EOF
 
     # Create LICENSE
-    cat > LICENSE << EOF
-MIT License
-
-Copyright (c) 2026 SigmaOS Contributors
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-EOF
+    cp "$LICENSE_TEMPLATE" LICENSE
 
     # Create src/lib.rs
     cat > src/lib.rs << EOF
