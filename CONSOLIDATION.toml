@@ -7,7 +7,7 @@
 version = "1.0.0"
 updated = "2026-12-04"
 description = "Target federation plan for SigmaOS; live registry coverage is checked by scripts/audit_consolidation.py"
-status = "in-progress; 34 template-scaffold constituents consolidated+archived 2026-12-04 (craft-*, genoffice-*, betteroffice-*, rdbms-* stubs); remaining constituents require per-repo real-code review before merge"
+status = "in-progress; 87 duplicate/scaffold repos consolidated+archived 2026-12-04 (craft-*, genoffice-*, betteroffice-*, rdbms-*, gtk/onlyoffice family stubs, and 40 generated numbered-family duplicates across core-feature/layer/system-feature/system-service/user-feature); remaining work: ~64 unique-name template stubs need implementation or owner archival decision, ~90 real-code constituents need per-repo port review"
 governance = "SigmaOS Architecture Authority"
 
 # ==============================================================================
