@@ -30,6 +30,7 @@ actions/checkout@v5 fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
 actions/checkout@v6 d23441a48e516b6c34aea4fa41551a30e30af803 # v6
 actions/checkout@v7 3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 actions-rs/toolchain@v1 63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
+actions/setup-python@v4 7f4fc3e22c37d6ff65e88745f38bd3157c663f7c # v4
 actions/setup-python@v5 a26af69be951a213d495a4c3e4e4022e16d87065 # v5
 actions/setup-python@v7 6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
 actions/cache@v4 0057852bfaa89a56745cba8c7296529d2fc39830 # v4
@@ -38,6 +39,7 @@ actions/cache/save@v4 0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (subpath of 
 actions/cache/restore@v4 0057852bfaa89a56745cba8c7296529d2fc39830 # v4 (subpath of actions/cache)
 actions/upload-artifact@v3 ff15f0306b3f739f7b6fd43fb5d26cd321bd4de5 # v3
 actions/upload-artifact@v4 ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+actions/upload-artifact@v5 330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
 actions/upload-artifact@v6 b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
 actions/upload-artifact@v7 cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
 actions/download-artifact@v4 d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
@@ -46,6 +48,7 @@ actions/download-artifact@v8 9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
 actions/setup-go@v6 924ae3a1cded613372ab5595356fb5720e22ba16 # v6
 ruby/setup-ruby@v1 7eaac3fe3108dfb746bef3a3c1a21344d57923c7 # v1
 actions/setup-node@v4 49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+actions/setup-node@v5 a0853c24544627f65ddf259abe73b1d18a591444 # v5
 actions/setup-node@v7 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
 pnpm/action-setup@v6 f53f5227a9e83886ab598c617f3c170fab62f0d3 # v6
 softprops/action-gh-release@v2 3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2
@@ -72,6 +75,9 @@ actions/deploy-pages@v2 de14547edc9944350dc0481aa5b7afb08e75f254 # v2
 actions/deploy-pages@v5 368f82528645a54fb793d4d04e342629a3f51346 # v5
 actions/configure-pages@v6 45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 cachix/install-nix-action@v26 8887e596b4ee1134dae06b98d573bd674693f47c # v26
+cachix/install-nix-action@v27 ba0dd844c9180cbf77aa72a116d6fbc515d0e87b # v27
+DeterminateSystems/nix-installer-action@main 2559b44fed7d4fc978e8dd0e379661afb8b73590 # main
+DeterminateSystems/magic-nix-cache-action@main 8941f279e15828abcd2fc8fbb7cd282ab00972a7 # main
 docker/setup-buildx-action@v3 8d2750c68a42422c14e847fe6c8ac0403b4cbd6f # v3
 docker/setup-qemu-action@v3 c7c53464625b32c7a7e944ae62b3e17d2b600130 # v3
 EOF
