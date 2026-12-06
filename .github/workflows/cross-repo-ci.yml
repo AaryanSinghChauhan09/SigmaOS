@@ -6,104 +6,139 @@ on:
   pull_request:
     branches: [main]
 
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
 jobs:
+  # Each job checks out a component repository and runs the full Rust gate:
+  # fmt, clippy -D warnings, and tests. User-space components also get the
+  # no-unsafe grep required by AGENTS.md. Failures are real — this
+  # workflow is the fleet gate.
+  # SigmaOS-kernel is exempt from the no-unsafe grep: its AGENTS.md allows
+  # unsafe in low-level kernel/MM/driver modules, and the crate uses it.
   test-kernel:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-kernel
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
 
   test-iso:
     runs-on: ubuntu-latest
-    continue-on-error: true
     needs: test-kernel
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-ISO
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   test-desktop:
     runs-on: ubuntu-latest
-    continue-on-error: true
     needs: test-kernel
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-desktop-environment
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   test-screen-recorder:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-screen-recorder
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   test-screen-shot:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-screen-shot
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   test-software-manager:
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
         with:
           repository: AaryanSinghChauhan09/SigmaOS-software-manager
-        continue-on-error: true
       - uses: actions-rs/toolchain@63eb9591781c46a70274cb3ebdf190fce92702e8 # v1
         with:
           toolchain: stable
-        continue-on-error: true
-      - run: cargo test
-        continue-on-error: true
+          components: rustfmt, clippy
+      - name: Rust gate
+        run: |
+          cargo fmt -- --check
+          cargo clippy --all-targets -- -D warnings
+          cargo test
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   integration-test:
     runs-on: ubuntu-latest
-    continue-on-error: true
     needs: [test-kernel, test-iso, test-desktop]
     steps:
       - uses: actions/checkout@a37ce9120846195fa4ece8f58b268e6043cb2f26 # v3
-      - name: Run integration tests
-        run: cargo test --test-threads=1
+      - name: Run connector verification
+        run: make verify

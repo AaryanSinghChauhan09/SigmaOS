@@ -79,7 +79,14 @@ jobs:
         run: cargo clippy --target ${{ matrix.target }} --all-features --all-targets -- -D warnings
 
       - name: Check code formatting
-        run: cargo fmt -- --check || true
+        run: cargo fmt -- --check
+
+      - name: Reject unsafe code
+        run: |
+          if grep -rnE 'unsafe[[:space:]]*(\{|\(|fn|impl|trait|extern)' --include='*.rs' --exclude-dir=target .; then
+            echo "::error::unsafe code found — SigmaOS forbids unsafe"
+            exit 1
+          fi
 
   build-success:
     name: Component CI Status
