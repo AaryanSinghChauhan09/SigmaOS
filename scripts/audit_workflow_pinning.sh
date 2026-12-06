@@ -31,7 +31,7 @@ for root in "${roots[@]}"; do
             [[ "$sha" =~ ^[0-9a-f]{40}$ ]] && continue
             printf '%s::%s::%s\n' "${root%/}" "$(basename "$wf")" "$ref"
             found=$((found + 1))
-        done < <(grep -hoE 'uses:[[:space:]]*[^[:space:]#]+' "$wf" | sed 's/^uses:[[:space:]]*//' || true)
+        done < <(grep -hoE '^[[:space:]]*uses:[[:space:]]*[^[:space:]#]+' "$wf" | sed 's/^[[:space:]]*uses:[[:space:]]*//' || true)
     done
 done
 

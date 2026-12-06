@@ -106,11 +106,11 @@ for root in "${ROOTS[@]}"; do
         tmp="$(mktemp)"
         dirty=0
         while IFS= read -r line; do
-            if [[ "$line" =~ uses:[[:space:]]*([^[:space:]#]+)(.*)$ ]]; then
-                ref="${BASH_REMATCH[1]}"; suffix="${BASH_REMATCH[2]}"
+            if [[ "$line" =~ ^([[:space:]]*-[[:space:]]*|[[:space:]]*)uses:[[:space:]]*([^[:space:]#]+)(.*)$ ]]; then
+                prefix="${BASH_REMATCH[1]}uses: "; ref="${BASH_REMATCH[2]}"; suffix="${BASH_REMATCH[3]}"
                 if [[ "$ref" == *@* && ! "${ref##*@}" =~ ^[0-9a-f]{40}$ ]]; then
                     if hit="$(lookup "$ref")"; then
-                        newline="${line/uses: */uses: ${ref%@*}@${hit}}${suffix}"
+                        newline="${prefix}${ref%@*}@${hit}${suffix}"
                         printf '%s\n' "$newline" >> "$tmp"; dirty=1; changed=$((changed+1))
                     else
                         echo "SKIP unmapped: $root$(basename "$wf") :: $ref" >&2
