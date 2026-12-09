@@ -45761,3 +45761,15 @@ inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["documentation"]
+
+[[component]]
+name = "SigmaOS-mmdebstrap"
+description = "Prototype for planning Debian-compatible root filesystems and staging their package source configuration."
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mmdebstrap"
+engine = "package_manager"
+category = "Package Management"
+language = "rust"
+status = "planned"
+visibility = "public"
+depends_on = ["SigmaOS-apt", "SigmaOS-dpkg"]
+provides = ["mmdebstrap", "debian-chroot-bootstrap"]
