@@ -1,0 +1,110 @@
+# SigmaOS Fleet Development Program
+
+This page turns the fleet principles into a staged, auditable program. It is
+the planning index for repository, component, and GitHub Wiki work; it does
+not claim that planned components or features are already implemented.
+
+## Rules for every change
+
+- Keep one canonical repository per independently versioned component. Extend
+  an existing canonical repository when the responsibility belongs there;
+  consolidate duplicates only after checking dependents, history, and users.
+- Treat `COMPONENT.toml` in each component and the central registry as the
+  source of truth. Record actual contracts and dependencies; do not infer
+  implementation or maturity from a repository name.
+- Keep an individual GitHub Wiki for each component. Its home page should
+  link to purpose, architecture, current status, connections, usage, known
+  gaps, development rules, and a dated future plan. Keep detailed prose in the
+  Wiki and a minimal staging copy in the repository's `wiki/` directory.
+- Each component repository should carry concise agent rules and a current
+  status record: implementation evidence, build/test commands and results,
+  active branch and tree state, origin, wiki sync state, dependencies, and
+  next milestone. Never report a check as passing unless it was run.
+- Keep code SigmaOS-branded. Use external projects and operating systems as
+  private research references when useful; document derived requirements and
+  deliberate differences in SigmaOS terms, without copying code or implying
+  endorsement. Follow licenses and upstream-first obligations where applicable.
+- Prefer small, cohesive components with explicit interfaces, least privilege,
+  secure defaults, typed errors, atomic persistence, deterministic tests, and
+  observable logs that avoid secrets and personal data. Apply low-level or
+  concurrency techniques only where the component needs them.
+- Preserve rolling `main` development. Create a branch for a feature that
+  needs isolated testing, merge only after its required checks pass, and keep
+  release/tag policy consistent with the rolling-release model.
+- Make repository and Wiki sync idempotent and reviewable. Use dry-run where
+  available, report failures, and never publish unrelated working-tree data.
+
+## Work sequence
+
+### 1. Establish a trustworthy inventory
+
+Run the central registry, consolidation, component, wiki, and GitHub account
+audits. Classify entries as implemented, planned, duplicate, missing, private,
+or unverified based on observable repository evidence. Resolve conflicting
+metadata and stale links before generating more repositories. Keep the audit
+date and command/output reference with each report.
+
+### 2. Repair canonical repositories
+
+For each existing component, update its manifest, README connections, agent
+rules, current status, CI, tests, and Wiki staging page. Add behavior only when
+it closes a validated user or integration gap. Place each change in its
+canonical repository and update direct dependents when an interface changes.
+Do not create empty repositories or placeholder implementations.
+
+### 3. Consolidate safely
+
+Use the consolidation map to select one canonical owner for overlapping
+responsibilities. Compare APIs, package ownership, dependencies, CI, issues,
+and Wiki content. Migrate useful code and history as appropriate, update
+consumers and registry links, then archive superseded repositories only when
+the migration is verified. Maintain a reversible record of each decision.
+
+### 4. Close component documentation and Wiki gaps
+
+Use the component audit to enable or create one Wiki per eligible repository.
+Synchronize only after its page set is complete and its links resolve. The
+central Wiki should cover architecture, swappable stack contracts, fleet and
+consolidation status, distro/platform compatibility, security, and the
+prioritized development plan. Keep repo and Wiki claims consistent.
+
+### 5. Deliver parity in validated slices
+
+Prioritize missing capabilities by user need, security, dependency order, and
+maintenance cost. Cover installation and recovery across supported Linux
+families first; record BSD and other platform support as planned until tested.
+Build declarative configuration, swappable boot/init/display/package choices,
+and professional web tools only as separately scoped components with real
+offline behavior, licensing review, and sustainable maintenance ownership.
+Do not create a repository merely to mirror a product or project name.
+
+### 6. Verify and synchronize
+
+For a changed component, run its declared formatting, lint, build, and test
+gates, plus relevant shell/config/security checks. Run central registry and
+consolidation verification after fleet metadata changes. Update changelogs,
+status evidence, component Wiki staging, and central Wiki indexes together.
+Review the exact staged diff and target repository before pushing code or Wiki
+content. Record the resulting commit and sync state.
+
+## Prioritization and completion criteria
+
+Work in dependency order: (1) correct registry and connection data, (2) repair
+existing implementations and their tests, (3) consolidate proven duplicates,
+(4) fill essential OS installation, update, recovery, and security gaps, (5)
+expand optional desktop and professional-tool suites. New Linux or BSD targets
+that cannot be created because of account quota remain explicit roadmap items
+and are implemented in an existing canonical repository only when ownership
+fits.
+
+A component is complete for a work item when its behavior is real, its
+interface and dependencies are recorded, relevant checks pass, its security
+and license implications are reviewed, the repo status and Wiki agree, and
+the intended code and Wiki changes are synchronized. Fleet completion is a
+measured state, not a claim based on repository count.
+
+## Audit log
+
+Append dated entries with scope, audit command or evidence, outcome, follow-up,
+and code/Wiki commit identifiers. Do not store credentials, private user data,
+or unredacted sensitive logs here.
