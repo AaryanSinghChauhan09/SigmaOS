@@ -154,7 +154,7 @@ print(f"Generated SOFTWARE-CATEGORY-MATRIX.md with {len(components)} rows")
 PYEOF
     
     log "📝 SOFTWARE-CATEGORY-MATRIX.md generated locally"
-    log "   Push to SigmaOS.wiki master branch manually when ready"
+    log "   Push to SigmaOS.wiki main branch manually when ready"
 }
 
 # Full sync operation

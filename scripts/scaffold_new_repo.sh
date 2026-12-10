@@ -12,10 +12,9 @@
 # What this script does:
 #   1. Clones the target repository (must exist and be empty, or be created)
 #   2. Creates the `main` branch with source code scaffolding
-#   3. Creates the `docs` branch with documentation scaffolding
-#   4. Replaces COMPONENT_NAME placeholder throughout
-#   5. Pushes both branches
-#   6. Sets main as the default branch
+#   3. Replaces COMPONENT_NAME placeholder throughout
+#   4. Pushes the single `main` branch
+#   5. Sets main as the default branch
 #
 # Requirements:
 #   - git, sed, gh (GitHub CLI, optional but recommended)
@@ -110,7 +109,6 @@ command -v git >/dev/null 2>&1 || die "git not found in PATH"
 command -v sed >/dev/null 2>&1 || die "sed not found in PATH"
 
 [[ -d "${TEMPLATES_DIR}/main" ]]  || die "Template directory not found: ${TEMPLATES_DIR}/main"
-[[ -d "${TEMPLATES_DIR}/docs" ]]  || die "Template directory not found: ${TEMPLATES_DIR}/docs"
 
 if [[ "${SKIP_GH_CLI}" -eq 0 ]] && ! command -v gh >/dev/null 2>&1; then
   warn "gh CLI not found — skipping GitHub-specific operations (set SKIP_GH_CLI=1 to suppress)"
@@ -246,44 +244,7 @@ Includes:
 success "main branch ready"
 
 # -----------------------------------------------------------------------------
-# docs branch — documentation scaffold
-# -----------------------------------------------------------------------------
-
-info "Setting up docs branch..."
-
-# Create an orphan docs branch (no shared history with main — docs are separate)
-git -C "${REPO_DIR}" checkout --orphan docs
-
-# Remove everything staged from main
-git -C "${REPO_DIR}" rm -rf --cached . >/dev/null 2>&1 || true
-find "${REPO_DIR}" -mindepth 1 -maxdepth 1 ! -name '.git' -exec rm -rf {} +
-
-# Install docs branch templates
-install_template_files "${TEMPLATES_DIR}/docs" "${REPO_DIR}"
-
-# Stage and commit
-git -C "${REPO_DIR}" add --all
-git -C "${REPO_DIR}" \
-  -c "user.name=SigmaOS Scaffold" \
-  -c "user.email=scaffold@sigmaos.dev" \
-  commit -m "docs(scaffold): initial docs branch scaffolding
-
-Scaffolded by scaffold_new_repo.sh for component: ${COMPONENT_NAME}
-
-Includes:
-  - README.md  (Overview, Architecture, Dependencies, Building, Testing,
-                Configuration, Contributing, License, Upstream Inspirations)
-  - CONTRIBUTING.md (All 80 SigmaOS principles, code style, Conventional
-                     Commits, PR process, branch naming, test requirements)
-  - ARCHITECTURE.md (Purpose, context, modules, interfaces, data flow,
-                     security model, performance targets, ADRs)
-  - SECURITY.md (Vulnerability reporting, secure coding standards,
-                 threat model, security checklist)"
-
-success "docs branch ready"
-
-# -----------------------------------------------------------------------------
-# Push branches
+# Push the single source branch
 # -----------------------------------------------------------------------------
 
 if [[ "${SKIP_PUSH}" -eq 1 ]]; then
@@ -291,15 +252,10 @@ if [[ "${SKIP_PUSH}" -eq 1 ]]; then
   warn "To push manually:"
   warn "  cd ${REPO_DIR}"
   warn "  git push -u origin main"
-  warn "  git push -u origin docs"
 else
   info "Pushing main branch..."
   git -C "${REPO_DIR}" push -u origin main
   success "main branch pushed"
-
-  info "Pushing docs branch..."
-  git -C "${REPO_DIR}" push -u origin docs
-  success "docs branch pushed"
 fi
 
 # -----------------------------------------------------------------------------
@@ -316,8 +272,6 @@ if [[ "${SKIP_GH_CLI}" -eq 0 ]] && [[ "${SKIP_PUSH}" -eq 0 ]]; then
     warn "Could not set default branch via gh CLI (may need admin permissions)"
   fi
 
-  # Set docs branch description (via topic or description — gh doesn't expose branch descriptions)
-  # Instead, set the repo description and topics
   gh repo edit "${GITHUB_ORG}/${REPO_NAME}" \
     --description "SigmaOS component: ${COMPONENT_NAME}" \
     --add-topic "sigmaos" \
@@ -353,14 +307,14 @@ echo ""
 echo "  Component:    ${COMPONENT_NAME}"
 echo "  Repository:   ${REMOTE_URL}"
 echo "  main branch:  source code (Cargo.toml, src/, Makefile, LICENSE, .gitignore)"
-echo "  docs branch:  documentation (README.md, CONTRIBUTING.md, ARCHITECTURE.md, SECURITY.md)"
+echo "  Wiki:         component documentation (publish through the GitHub Wiki)"
 echo ""
 echo "${BOLD}Next steps:${RESET}"
 echo "  1. Clone the repo: git clone ${REMOTE_URL}"
 echo "  2. Implement the component in src/lib.rs"
-echo "  3. Fill in ARCHITECTURE.md (docs branch) with real design detail"
+echo "  3. Add component architecture and usage pages to its GitHub Wiki"
 echo "  4. Run: make sigma-check lint test"
 echo "  5. Open your first PR!"
 echo ""
-echo "${CYAN}Remember:${RESET} main branch = source code only. Docs go on the docs branch."
+echo "${CYAN}Remember:${RESET} keep the repository on one main branch; maintain docs in its GitHub Wiki."
 echo ""

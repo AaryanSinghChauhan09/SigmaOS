@@ -227,9 +227,9 @@ name: CI/CD
 
 on:
   push:
-    branches: [ main, master, develop ]
+    branches: [ main ]
   pull_request:
-    branches: [ main, master, develop ]
+    branches: [ main ]
 
 env:
   CARGO_TERM_COLOR: always

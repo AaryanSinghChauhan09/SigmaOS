@@ -485,42 +485,8 @@ GITIGNORE
 }
 
 # ---------------------------------------------------------------------------
-# 7. Helper: create docs branch with README.md
+# 7. Documentation is maintained in each repository's GitHub Wiki.
 # ---------------------------------------------------------------------------
-bootstrap_docs() {
-  local repo="$1"
-  local desc="$2"
-  local repodir="${WORKDIR}/${repo}"
-
-  git -C "$repodir" checkout -b docs
-
-  cat > "${repodir}/README.md" <<README
-# ${repo}
-
-> ${desc}
-
-## Overview
-
-This repository is part of the **SigmaOS** project.
-
-## Getting Started
-
-Refer to the [SigmaOS Developer Guide](https://github.com/${OWNER}/SigmaOS-guide-developer)
-for contribution instructions, build requirements, and architecture docs.
-
-## License
-
-[GPL-3.0-or-later](LICENSE) © $(date +%Y) AaryanSinghChauhan09
-README
-
-  git -C "$repodir" add README.md
-  git -C "$repodir" commit -m "docs: add README on docs branch" --quiet
-  git -C "$repodir" push -u origin docs --quiet
-
-  # Switch back to main — nothing else to do
-  git -C "$repodir" checkout main --quiet
-}
-
 # ---------------------------------------------------------------------------
 # 8. Helper: set topics via GitHub API
 # ---------------------------------------------------------------------------
@@ -591,14 +557,6 @@ for REPO in "${REPO_ORDER[@]}"; do
   # --- Bootstrap main branch ---
   if ! bootstrap_main "$REPO"; then
     echo "FAIL  (bootstrap main)"
-    FAILED=$(( FAILED + 1 ))
-    FAILED_REPOS+=("$REPO")
-    continue
-  fi
-
-  # --- Bootstrap docs branch ---
-  if ! bootstrap_docs "$REPO" "$DESC"; then
-    echo "FAIL  (bootstrap docs)"
     FAILED=$(( FAILED + 1 ))
     FAILED_REPOS+=("$REPO")
     continue

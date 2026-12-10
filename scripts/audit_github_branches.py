@@ -8,22 +8,15 @@ ownership review before any cleanup.
 
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 
 
-QUERY = """query($login:String!, $endCursor:String) {
+REPOSITORY_NAMES_QUERY = """query($login:String!, $endCursor:String) {
   user(login:$login) {
     repositories(first:100, after:$endCursor, affiliations:OWNER, orderBy:{field:NAME,direction:ASC}) {
-      nodes {
-        name
-        defaultBranchRef { name }
-        refs(refPrefix:"refs/heads/", first:100) {
-          nodes { name }
-          pageInfo { hasNextPage }
-        }
-        pullRequests(states:OPEN, first:1) { totalCount }
-      }
+      nodes { name }
       pageInfo { hasNextPage endCursor }
     }
   }
@@ -38,33 +31,56 @@ def gh(*args: str) -> str:
     return result.stdout
 
 
+def fetch_sigmaos_repository_names(owner: str) -> list[str]:
+    rows = gh(
+        "api", "--paginate", "graphql", "-f",
+        f"query={REPOSITORY_NAMES_QUERY}", "-f", f"login={owner}",
+        "--jq", ".data.user.repositories.nodes[].name",
+    ).splitlines()
+    return sorted(name for name in rows if name == "SigmaOS" or name.startswith("SigmaOS-"))
+
+
+def fetch_repository_details(owner: str, names: list[str]) -> list[tuple[str, str, list[str], bool, int]]:
+    repositories: list[tuple[str, str, list[str], bool, int]] = []
+    # Small alias batches avoid expensive nested refs/PR queries timing out.
+    batch_size = 5
+    for start in range(0, len(names), batch_size):
+        batch = names[start : start + batch_size]
+        fields = []
+        for index, name in enumerate(batch):
+            fields.append(
+                f"r{index}: repository(owner:{json.dumps(owner)}, name:{json.dumps(name)}) {{"
+                "name defaultBranchRef{name} "
+                "refs(refPrefix:\"refs/heads/\", first:100){nodes{name} pageInfo{hasNextPage}} "
+                "pullRequests(states:OPEN, first:1){totalCount}}"
+            )
+        response = json.loads(gh("api", "graphql", "-f", "query={" + " ".join(fields) + "}"))
+        if response.get("errors"):
+            raise RuntimeError(json.dumps(response["errors"]))
+        for index in range(len(batch)):
+            item = response.get("data", {}).get(f"r{index}")
+            if item is None:
+                continue
+            branches = item["refs"]["nodes"]
+            repositories.append((
+                item["name"],
+                (item.get("defaultBranchRef") or {}).get("name", ""),
+                [branch["name"] for branch in branches],
+                item["refs"]["pageInfo"]["hasNextPage"],
+                item["pullRequests"]["totalCount"],
+            ))
+        print(f"Audited {min(start + len(batch), len(names))}/{len(names)} SigmaOS repositories", file=sys.stderr, flush=True)
+    return repositories
+
+
 def main() -> int:
     try:
         owner = gh("api", "user", "--jq", ".login").strip()
-        rows = gh(
-            "api",
-            "--paginate",
-            "graphql",
-            "-f",
-            f"query={QUERY}",
-            "-f",
-            f"login={owner}",
-            "--jq",
-            "[.data.user.repositories.nodes[] | select(.name == \"SigmaOS\" or (.name | startswith(\"SigmaOS-\"))) | [.name, (.defaultBranchRef.name // \"\"), ([.refs.nodes[].name] | join(\",\")), (.refs.pageInfo.hasNextPage|tostring), (.pullRequests.totalCount|tostring)] | @tsv] | .[]",
-        ).splitlines()
+        names = fetch_sigmaos_repository_names(owner)
+        repositories = fetch_repository_details(owner, names)
     except (FileNotFoundError, RuntimeError) as error:
         print(f"GitHub branch audit failed: {error}", file=sys.stderr)
         return 1
-
-    repositories: list[tuple[str, str, list[str], bool, int]] = []
-    for row in rows:
-        fields = row.split("\t")
-        if len(fields) != 5:
-            print(f"Unexpected GitHub response row: {row!r}", file=sys.stderr)
-            return 1
-        name, default_branch, raw_branches, truncated, open_prs = fields
-        branches = [branch for branch in raw_branches.split(",") if branch]
-        repositories.append((name, default_branch, branches, truncated == "true", int(open_prs)))
 
     needs_review = [
         item
