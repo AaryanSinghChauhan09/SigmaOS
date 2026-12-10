@@ -6,7 +6,7 @@
 # It preserves existing Wiki pages, updates Home.md from available metadata, and
 # pushes only to an existing Wiki `main` branch.
 #
-# Usage: scripts/wiki_push.sh [repo ...]   (default: all siblings)
+# Usage: scripts/wiki_push.sh [--apply] [repo ...]   (default: dry-run all siblings)
 set -u
 OWNER="AaryanSinghChauhan09"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -14,22 +14,44 @@ FLEET="$(dirname "$ROOT")"
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
 
-if [ "$#" -gt 0 ]; then REPOS="$*"; else
-  REPOS=$(cd "$FLEET" && ls -d SigmaOS-*/ | sed 's#/##')
+if ! python3 "$ROOT/scripts/audit_github_branches.py" --wikis-only --json >"$TMP/wiki-state.json"; then
+  echo "FAIL unable to read component Wiki settings from GitHub" >&2
+  exit 1
+fi
+declare -A WIKI_ENABLED=()
+while IFS= read -r name; do WIKI_ENABLED["$name"]=1; done < <(
+  python3 -c 'import json,sys; print("\n".join(json.load(open(sys.argv[1]))["enabled"]))' "$TMP/wiki-state.json"
+)
+
+APPLY=0
+REPOS=()
+for arg in "$@"; do
+  if [ "$arg" = "--apply" ]; then APPLY=1; else REPOS+=("$arg"); fi
+done
+
+if [ "${#REPOS[@]}" -gt 0 ]; then
+  :
+else
+  mapfile -t REPOS < <(cd "$FLEET" && printf '%s\n' SigmaOS-*/ | sed 's#/$##')
 fi
 
-ok=0; skip=0; fail=0
-for r in $REPOS; do
-  [ -d "$FLEET/$r" ] || continue
-  wiki=$(gh api "repos/$OWNER/$r" -q '.has_wiki' 2>/dev/null)
-  [ "$wiki" != "true" ] && { echo "SKIP $r (wiki unavailable)"; skip=$((skip+1)); continue; }
+ok=0; skip=0; fail=0; available=0; scanned=0
+for r in "${REPOS[@]}"; do
+  [ -d "$FLEET/$r/.git" ] || continue
+  scanned=$((scanned+1))
+  if (( scanned % 50 == 0 )); then echo "Checked $scanned local component repositories" >&2; fi
+  [[ "${WIKI_ENABLED[$r]:-0}" == 1 ]] || { [ "$APPLY" -eq 1 ] && echo "SKIP $r (Wiki disabled)"; skip=$((skip+1)); continue; }
 
   wiki_url="https://github.com/$OWNER/$r.wiki.git"
   if ! git ls-remote --heads "$wiki_url" refs/heads/main 2>/dev/null | grep -q .; then
-    echo "SKIP $r (Wiki main branch unavailable; migrate its Wiki separately)"
+    [ "$APPLY" -eq 1 ] && echo "SKIP $r (Wiki main branch unavailable; migrate its Wiki separately)"
     skip=$((skip+1)); continue
   fi
   default_branch=main
+  available=$((available+1))
+  if [ "$APPLY" -ne 1 ]; then
+    continue
+  fi
 
   w="$TMP/$r"; mkdir -p "$w"; cd "$w" || continue
   if ! git clone -q --branch "$default_branch" "$wiki_url" . 2>/dev/null; then
@@ -67,4 +89,8 @@ MD
     echo "FAIL $r"; fail=$((fail+1))
   fi
 done
-echo "wiki_push: $ok pushed, $skip skipped, $fail failed"
+if [ "$APPLY" -eq 1 ]; then
+  echo "wiki_push: $ok pushed, $skip skipped, $fail failed ($scanned local repos checked)"
+else
+  echo "wiki_push dry-run: $available ready, $skip skipped, $fail metadata failures; $scanned local repos checked; no changes pushed"
+fi
