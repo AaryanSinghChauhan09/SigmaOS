@@ -3,8 +3,8 @@
 # actually carry implementation content after the 2026-11-20 modularization.
 # Modelled on modular distro sub-repository architecture.
 # Following: MODULARITY, SINGLE RESPONSIBILITY, DRY, KISS, SEPARATION OF CONCERNS
-# Last updated: 2026-11-20
-# 12 core components: 1 connector + 11 implementation repos
+# Last updated: 2026-12-10
+# 112 registered components: 1 connector + 111 implementation repos
 
 # ── Connector / control plane ────────────────────────────────────────────────
 [[component]]
@@ -88,15 +88,15 @@ depends_on = ["SigmaOS-kernel", "SigmaOS-system"]
 provides = ["wayland-compositor", "desktop-shell"]
 
 [[component]]
-name = "SigmaOS-installer"
-description = "Graphical live installer (partition, copy, bootloader) — engine/layout/executor/config"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-installer"
+name = "SigmaOS-live-installer"
+description = "System installer with disk selection, partition planning, and an install state machine"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-live-installer"
 engine = "rust"
-category = "Desktop"
+category = "Platform"
 language = "rust"
 visibility = "public"
-depends_on = ["SigmaOS-ISO", "SigmaOS-system"]
-provides = ["installer-engine", "partitioning", "bootloader-install", "sigmainstaller"]
+depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
+provides = ["component"]
 
 [[component]]
 name = "SigmaOS-system-tools"
@@ -130,17 +130,6 @@ language = "rust"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["package-catalog", "dependency-planning", "package-metadata"]
-
-[[component]]
-name = "SigmaOS-hub"
-description = "Hub service component: fleet orchestration runtime backing the connector's sigma_hub.sh"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hub"
-engine = "rust"
-category = "Core Infrastructure"
-language = "rust"
-visibility = "public"
-depends_on = ["SigmaOS"]
-provides = ["hub-runtime", "fleet-orchestration"]
 
 [[component]]
 name = "SigmaOS-compress"

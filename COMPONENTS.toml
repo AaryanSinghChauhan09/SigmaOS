@@ -183,18 +183,6 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
-name = "SigmaOS-installer"
-description = "Graphical live installer (partition, copy, bootloader)"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-installer"
-engine = "installer"
-category = "Utilities"
-language = "shell"
-inspirations = "None"
-status = "planned"
-visibility = "public"
-depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
-
-[[component]]
 name = "SigmaOS-ISO"
 description = "Build the SigmaOS live ISO from a manifest"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ISO"
@@ -15913,17 +15901,6 @@ description = "No GitHub description is set; component scope remains unclassifie
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-https"
 engine = "protocol_lib"
 category = "Networking"
-language = "rust"
-status = "planned"
-visibility = "public"
-depends_on = []
-
-[[component]]
-name = "SigmaOS-hub"
-description = "No GitHub description is set; component scope remains unclassified."
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hub"
-engine = "unknown"
-category = "Unclassified"
 language = "rust"
 status = "planned"
 visibility = "public"

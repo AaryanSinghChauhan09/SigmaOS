@@ -2,7 +2,7 @@
 # sigma_hub.sh — SigmaOS component-repository hub.
 #
 # The SigmaOS integration repo is the connector for the component fleet:
-# it owns the registry (COMPONENTS-ACTIVE.toml for 12 core components),
+# it owns the registry (COMPONENTS-ACTIVE.toml for the active component fleet),
 # the scaffold template, and this shell interface used to inventory,
 # connect, create, upgrade, sync, and publish component repositories.
 #

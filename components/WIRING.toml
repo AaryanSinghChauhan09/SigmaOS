@@ -198,14 +198,6 @@ name = "SigmaOS-http"
 depends_on = []
 
 [[wire]]
-name = "SigmaOS-hub"
-depends_on = ["SigmaOS"]
-
-[[wire]]
-name = "SigmaOS-installer"
-depends_on = ["SigmaOS-ISO", "SigmaOS-system"]
-
-[[wire]]
 name = "SigmaOS-integrity"
 depends_on = []
 
@@ -232,6 +224,10 @@ depends_on = []
 [[wire]]
 name = "SigmaOS-light"
 depends_on = []
+
+[[wire]]
+name = "SigmaOS-live-installer"
+depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
 
 [[wire]]
 name = "SigmaOS-logrotation"
@@ -403,6 +399,10 @@ depends_on = []
 
 [[wire]]
 name = "SigmaOS-task-automation"
+depends_on = []
+
+[[wire]]
+name = "SigmaOS-theme-set"
 depends_on = []
 
 [[wire]]

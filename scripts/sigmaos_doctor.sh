@@ -135,7 +135,7 @@ fi
 # ── 5. Sibling component repos ───────────────────────────────────────────────
 section "Sibling component repos"
 
-core_components=(SigmaOS-ISO SigmaOS-kernel SigmaOS-desktop SigmaOS-installer SigmaOS-hub SigmaOS-system-tools)
+core_components=(SigmaOS-ISO SigmaOS-kernel SigmaOS-desktop SigmaOS-live-installer SigmaOS-system-tools)
 for comp in "${core_components[@]}"; do
   dir="$FLEET_ROOT/$comp"
   if [[ -d "$dir/.git" ]]; then
