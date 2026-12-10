@@ -18843,12 +18843,14 @@ inspirations = "None"
 
 [[component]]
 name = "SigmaOS-postgresql"
-description = "PostgreSQL database compatibility layer for SigmaOS"
+description = "PostgreSQL connection configuration manager and password-free DSN builder"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-postgresql"
-engine = "app_integration"
+engine = "cli_tool"
 category = "Database"
 languages = ["Rust"]
 dependencies = []
+provides = ["postgresql_connection_config", "postgresql_dsn_builder"]
+depends_on = []
 public = true
 inspirations = "None"
 
