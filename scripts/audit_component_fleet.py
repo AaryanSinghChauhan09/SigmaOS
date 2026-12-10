@@ -41,6 +41,23 @@ def has_license(repo: Path) -> bool:
     return (repo / "LICENSE-MIT").is_file() and (repo / "LICENSE-APACHE").is_file()
 
 
+def main_documentation_files(repo: Path) -> list[str] | None:
+    """List Markdown/text paths committed to origin/main, or None if unavailable."""
+    result = subprocess.run(
+        ("git", "-C", str(repo), "ls-tree", "-r", "--name-only", "origin/main"),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode:
+        return None
+    return [
+        path
+        for path in result.stdout.splitlines()
+        if path.rsplit("/", 1)[-1].lower().endswith((".md", ".txt"))
+    ]
+
+
 def normalize_remote(remote: str) -> str:
     """Normalize common HTTPS and SSH GitHub remotes for URL comparisons."""
     remote = remote.strip()
@@ -105,6 +122,7 @@ def audit(root: Path) -> dict[str, object]:
             "origin_matches_registry": bool(origin)
             and normalize_remote(origin) == normalize_remote(expected_origin),
             "dirty": bool(git(repo, "status", "--porcelain")) if exists else False,
+            "main_documentation_files": main_documentation_files(repo) if exists else None,
             "component_contract": (repo / "COMPONENT.toml").is_file() if exists else False,
             "license": has_license(repo) if exists else False,
             "ci": (repo / ".github" / "workflows").is_dir() if exists else False,
@@ -191,6 +209,9 @@ def summary(report: dict[str, object]) -> str:
     contracts = sum(bool(item["component_contract"]) for item in components)
     license_count = sum(bool(item["license"]) for item in components)
     ci = sum(bool(item["ci"]) for item in components)
+    known_main_trees = sum(item["main_documentation_files"] is not None for item in components)
+    repos_with_main_docs = sum(bool(item["main_documentation_files"]) for item in components)
+    main_doc_files = sum(len(item["main_documentation_files"] or []) for item in components)
     return "\n".join(
         (
             f"registry entries: {report['registry_entries']}",
@@ -204,6 +225,9 @@ def summary(report: dict[str, object]) -> str:
             f"COMPONENT.toml present: {contracts}",
             f"license present: {license_count}",
             f"GitHub workflows directory: {ci}",
+            f"origin/main trees audited: {known_main_trees}",
+            f"origin/main trees with .md/.txt files: {repos_with_main_docs}",
+            f".md/.txt files committed on origin/main: {main_doc_files}",
             f"duplicate registry names: {len(report['duplicate_names'])}",
             f"exact duplicate names: {len(report['exact_duplicate_names'])}",
             f"metadata-variant duplicate names: {len(report['variant_duplicate_names'])}",
