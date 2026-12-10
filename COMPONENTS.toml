@@ -45766,3 +45766,31 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-fmt", "text-paragraph-formatting"]
 note = "Working Rust formatter library and CLI; 12 tests cover paragraph wrapping, spacing, crown/tagged indentation, prefixes, split mode, repeated calls, long words, and CLI validation."
+
+[[component]]
+name = "SigmaOS-dpkg-shlibs"
+description = "Inspects ELF objects, resolves shared-library paths, and parses symbol metadata"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-shlibs"
+engine = "shared_library_metadata"
+category = "Core Utilities"
+language = "rust"
+inspirations = "native"
+status = "in-progress"
+visibility = "public"
+depends_on = ["SigmaOS-dpkg-architecture", "SigmaOS-dpkg"]
+provides = ["sigmaos-dpkg-shlibs", "elf-format-inspection", "symbol-file-processing"]
+note = "SigmaOS Rust library and CLI for ELF metadata, library paths, and symbol catalogs; formatting, check, Clippy, and 3 integration tests pass."
+
+[[component]]
+name = "SigmaOS-dpkg-architecture"
+description = "Resolves build, host, and target architecture names, GNU tuples, and multiarch paths"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-architecture"
+engine = "packaging"
+category = "Core Utilities"
+language = "rust"
+inspirations = "native"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["dpkg-architecture", "sigmaos-dpkg-architecture"]
+note = "The SigmaOS library exposes architecture mapping helpers used by SigmaOS-dpkg-shlibs; 6 integration tests and fmt/build/test/Clippy gates pass."
