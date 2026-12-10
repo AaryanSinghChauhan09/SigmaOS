@@ -33,6 +33,9 @@ not claim that planned components or features are already implemented.
   release/tag policy consistent with the rolling-release model.
 - Make repository and Wiki sync idempotent and reviewable. Use dry-run where
   available, report failures, and never publish unrelated working-tree data.
+- If a component Wiki setting is enabled but its Wiki Git repository does not
+  exist yet, keep the reviewed page in the repository's `wiki/` staging folder
+  and initialize the first hosted page before attempting Git synchronization.
 
 ## Work sequence
 
@@ -130,3 +133,18 @@ or unredacted sensitive logs here.
   that every platform target works.
 - Follow-up: review clean checkouts missing committed Wiki staging pages,
   preserve local Wiki drafts, and publish only when each page is reviewed.
+
+### 2026-12-10 — Component documentation and implementation pass
+
+- `SigmaOS-awk`: corrected README and status claims, added component Wiki
+  staging pages and a repository-scoped maintenance skill, then synchronized
+  the reviewed changes to `main` (`4179bfa`). Documentation-only changes; code
+  tests were not rerun.
+- `SigmaOS-mysql`: corrected server detection and systemd state reporting,
+  validated log arguments, added isolated command-shim tests and CI coverage,
+  updated status/agent rules/Wiki staging, and fast-forward merged the tested
+  branch to `main` (`2ccf1e7`). `bash -n` and the CLI test script passed.
+- The individual `SigmaOS-awk` and `SigmaOS-mysql` Wiki Git endpoints returned
+  “repository not found” despite Wiki settings being enabled. Their reviewed
+  page sources are committed under `wiki/`; hosted Wiki publication remains
+  pending initial page creation through the repository Wiki interface.
