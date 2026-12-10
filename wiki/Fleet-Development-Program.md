@@ -148,3 +148,14 @@ or unredacted sensitive logs here.
   “repository not found” despite Wiki settings being enabled. Their reviewed
   page sources are committed under `wiki/`; hosted Wiki publication remains
   pending initial page creation through the repository Wiki interface.
+- `SigmaOS-postgresql`: removed password-bearing DSNs, hardened host and URI
+  validation, added private atomic config persistence and explicit corrupt
+  state recovery, and covered the CLI and persistence paths with deterministic
+  tests. Formatting, clippy, build, and all 26 tests passed. The changes were
+  merged to and published from `main` (`2b71424`, with status and generated
+  agent-status updates through `5099067`). The central component contract now
+  records the password-free DSN and connection-config capabilities
+(`f039742`); `make verify` passed all 29 checks.
+- The `SigmaOS-postgresql` Wiki Git endpoint has not yet been initialized;
+  reviewed Wiki staging pages remain in the component repository until the
+  first hosted page is created through the repository Wiki interface.
