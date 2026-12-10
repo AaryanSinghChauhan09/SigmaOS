@@ -66,11 +66,10 @@ echo -e "  Date       : $(date '+%Y-%m-%d %H:%M:%S')"
 # ── 1. Connector files ───────────────────────────────────────────────────────
 section "Connector files"
 
-check_file "COMPONENT.toml (this repo)"      "$SIGMA_ROOT/COMPONENT.toml"
 check_file "COMPONENTS.toml (full registry)" "$FULL_REGISTRY"
 check_file "COMPONENTS-ACTIVE.toml"          "$ACTIVE_REGISTRY" 
 check_file "Makefile"                        "$SIGMA_ROOT/Makefile"
-check_file "AGENTS.md"                       "$SIGMA_ROOT/AGENTS.md"
+check_file "COMPONENT.toml (this repo)"      "$SIGMA_ROOT/COMPONENT.toml"
 
 for req in git python3 bash; do
   if cmd_exists "$req"; then check "tool: $req" pass "$(command -v "$req")"
@@ -164,7 +163,7 @@ if git -C "$SIGMA_ROOT" rev-parse --is-inside-work-tree &>/dev/null; then
   if [[ "$branch" == "main" ]]; then
     check "single main branch" pass
   else
-    check "single main branch" warn "on '$branch' — AGENTS.md requires main"
+    check "single main branch" warn "on '$branch' — repository policy requires main"
   fi
 fi
 

@@ -5,7 +5,7 @@ BASH ?= bash
 
 # This repo is the connector/control plane for the SigmaOS-* component
 # fleet. Component implementations live in their own SigmaOS-<name>
-# repositories — see scripts/sigma_hub.sh and AGENTS.md.
+# repositories — see scripts/sigma_hub.sh and the SigmaOS Wiki.
 
 all: verify
 
@@ -89,12 +89,9 @@ lint:
 doctor:
 	@$(BASH) scripts/sigmaos_doctor.sh
 
-# Wiki synchronization (component wikis -> GitHub wiki).
+# Regenerate the component pages inside a local GitHub Wiki checkout.
 sync-wiki:
-	@$(BASH) scripts/sync_wiki.sh
-
-sync-wiki-gh:
-	@$(BASH) scripts/sync_wiki_to_github.sh
+	@$(PYTHON) scripts/generate_component_wiki.py --wiki-dir "$${SIGMAOS_WIKI_DIR:-../SigmaOS.wiki}" --write
 
 # Push connector repo changes.
 sync-github:

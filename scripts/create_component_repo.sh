@@ -111,26 +111,6 @@ init_repo_structure() {
     # Create basic directory structure
     mkdir -p src tests docs .github/workflows
 
-    # Create README.md
-    cat > README.md << EOF
-# $component_name
-
-> SigmaOS component: $component_name
-
-## Overview
-
-This is a component of the SigmaOS operating system ecosystem.
-
-## Development
-
-See [SigmaOS Development Guide](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki/Development) for general development guidelines.
-
-## License
-
-GPL-3.0-or-later — Free and Open Source Software.
-© SigmaOS Contributors
-EOF
-
     # Create Cargo.toml for Rust components
     cat > Cargo.toml << EOF
 [package]
@@ -280,7 +260,7 @@ commit_and_push() {
 - Initialize repository structure
 - Add basic Cargo.toml
 - Add CI/CD workflow
-- Add LICENSE and README
+- Add LICENSE and COMPONENT.toml
 
 Generated with SigmaOS component creation script.
 

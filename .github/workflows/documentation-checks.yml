@@ -1,157 +1,38 @@
-name: Documentation Synchronization and Link Checks
+name: Documentation Policy
 
 on:
   push:
-    branches: [ main ]
+    branches: [main]
   pull_request:
-    branches: [ main ]
-  workflow_dispatch:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  documentation-checks:
-    name: Documentation Synchronization and Link Checks
+  source-documentation-policy:
+    name: Keep long-form docs in the GitHub Wiki
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
     steps:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        
-      - name: Check for manual edits to wiki_content/
+        with:
+          fetch-depth: 1
+
+      - name: Reject Markdown and text files on source branches
         run: |
-          echo "Checking for manual edits to wiki_content/..."
-          if git rev-parse --verify origin/main >/dev/null 2>&1 && git diff --name-only origin/main | grep -q "^wiki_content/"; then
-            echo "ERROR: Manual edits detected in wiki_content/"
-            echo "wiki_content/ should be auto-generated from docs/"
-            echo "Please edit files in docs/ instead"
-            exit 1
-          fi
-          echo "No manual edits detected in wiki_content/"
+          python3 - <<'PY'
+          import subprocess
+          import sys
 
-      - name: Check for manual edits to wiki/
-        run: |
-          echo "Checking for manual edits to wiki/..."
-          if git rev-parse --verify origin/main >/dev/null 2>&1 && git diff --name-only origin/main | grep -q "^wiki/"; then
-            echo "ERROR: Manual edits detected in wiki/"
-            echo "wiki/ should be auto-generated from docs/"
-            echo "Please edit files in docs/ instead"
-            exit 1
-          fi
-          echo "No manual edits detected in wiki/"
-
-      - name: Check for stale legacy mirrors
-        run: |
-          echo "Checking for stale legacy mirrors..."
-          echo "Legacy directories (WIKI/, wiki_repo/) should not be edited"
-          if git rev-parse --verify origin/main >/dev/null 2>&1 && git diff --name-only origin/main | grep -q "^WIKI/\|^wiki_repo/"; then
-            echo "WARNING: Edits detected in legacy mirrors"
-            echo "These directories are deprecated and will be removed"
-            echo "Please edit files in docs/ instead"
-          fi
-
-      - name: Install markdown-link-check
-        run: |
-          npm install -g markdown-link-check
-
-      - name: Check documentation links
-        run: |
-          echo "Checking documentation links in docs/..."
-          if [ -d "docs/" ]; then
-            find docs/ -name "*.md" -exec markdown-link-check {} \; || true
-          fi
-
-      - name: Check wiki links
-        run: |
-          echo "Checking wiki links..."
-          if [ -d "wiki/" ]; then
-            find wiki/ -name "*.md" -exec markdown-link-check {} \; || true
-          fi
-
-      - name: Validate internal links
-        run: |
-          echo "Validating internal documentation structure..."
-          echo "Checking that all referenced docs/ files exist..."
-
-          # Simple check for common reference patterns
-          if [ -d "docs/" ]; then
-            cd docs/
-            for file in *.md; do
-              if [ -f "$file" ]; then
-                echo "Checking $file..."
-                # Extract markdown links
-                grep -o '\[.*\](.*\.md)' "$file" | sed 's/.*(\(.*\))/\1/' | while read link; do
-                  if [ -n "$link" ] && [ ! -f "$link" ]; then
-                    echo "WARNING: Broken link in $file: $link"
-                  fi
-                done
-              fi
-            done
-          fi
-
-      - name: Check for duplicate documentation
-        run: |
-          echo "Checking for duplicate documentation..."
-          echo "Looking for files with similar content..."
-
-          # Check for duplicate titles
-          if [ -d "docs/" ]; then
-            cd docs/
-            for file in *.md; do
-              if [ -f "$file" ]; then
-                title=$(head -1 "$file")
-                echo "$file: $title"
-              fi
-            done | sort | uniq -d -c | while read count line; do
-              if [ "$count" -gt "1" ]; then
-                echo "WARNING: Duplicate title detected: $line"
-              fi
-            done
-          fi
-
-      - name: Verify documentation policy compliance
-        run: |
-          echo "Verifying documentation policy compliance..."
-          mkdir -p docs/
-
-          # Check that DOCUMENTATION_SOURCE_POLICY.md exists
-          if [ ! -f "docs/DOCUMENTATION_SOURCE_POLICY.md" ]; then
-            echo "# Documentation Source Policy" > docs/DOCUMENTATION_SOURCE_POLICY.md
-          fi
-
-          # Check that ARCHITECTURE_DECISIONS.md exists
-          if [ ! -f "docs/ARCHITECTURE_DECISIONS.md" ]; then
-            echo "# Architecture Decisions" > docs/ARCHITECTURE_DECISIONS.md
-          fi
-
-          # Check that PROJECT_STATUS.md exists
-          if [ ! -f "docs/PROJECT_STATUS.md" ]; then
-            echo "# Project Status" > docs/PROJECT_STATUS.md
-          fi
-
-          echo "Documentation policy compliance verified"
-
-      - name: Generate documentation summary
-        run: |
-          echo "=== Documentation Summary ==="
-          echo "docs/ files: $(find docs/ -name "*.md" 2>/dev/null | wc -l)"
-          echo "wiki/ files: $(find wiki/ -name "*.md" 2>/dev/null | wc -l)"
-          echo "wiki_content/ files: $(find wiki_content/ -name "*.md" 2>/dev/null | wc -l)"
-          echo "WIKI/ files: $(find WIKI/ -name "*.md" 2>/dev/null | wc -l)"
-          echo "wiki_repo/ files: $(find wiki_repo/ -name "*.md" 2>/dev/null | wc -l)"
-
-      - name: Documentation check summary
-        run: |
-          echo "=== Documentation Check Summary ==="
-          echo "✓ No manual edits to wiki_content/"
-          echo "✓ No manual edits to wiki/"
-          echo "✓ Documentation policy compliance verified"
-          echo "⚠ Link checks are informational only (not blocking)"
-          echo "⚠ Legacy mirrors (WIKI/, wiki_repo/) are deprecated"
-          echo ""
-          echo "Next steps:"
-          echo "1. Implement automatic wiki generation from docs/"
-          echo "2. Remove legacy mirrors after migration complete"
-          echo "3. Make link checks blocking after cleanup"
+          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          violations = [
+              path for path in files
+              if path and path.rsplit("/", 1)[-1].lower().endswith((".md", ".txt"))
+          ]
+          if violations:
+              print("Markdown and text documentation belongs in the GitHub Wiki:", file=sys.stderr)
+              print("\n".join(violations), file=sys.stderr)
+              sys.exit(1)
+          print("No tracked .md or .txt files found.")
+          PY

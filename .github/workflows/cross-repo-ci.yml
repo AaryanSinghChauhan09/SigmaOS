@@ -13,9 +13,9 @@ env:
 jobs:
   # Each job checks out a component repository and runs the full Rust gate:
   # fmt, clippy -D warnings, and tests. User-space components also get the
-  # no-unsafe grep required by AGENTS.md. Failures are real — this
+  # no-unsafe grep required by SigmaOS engineering policy. Failures are real — this
   # workflow is the fleet gate.
-  # SigmaOS-kernel is exempt from the no-unsafe grep: its AGENTS.md allows
+  # SigmaOS-kernel is exempt from the no-unsafe grep: its component policy allows
   # unsafe in low-level kernel/MM/driver modules, and the crate uses it.
   test-kernel:
     runs-on: ubuntu-latest

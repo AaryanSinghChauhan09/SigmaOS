@@ -17,7 +17,6 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 
-REQUIRED_FILES = ("README.md", "README", "README.rst", "readme.md")
 LICENSE_FILES = ("LICENSE", "LICENSE.md", "COPYING")
 
 
@@ -106,7 +105,7 @@ def audit(root: Path) -> dict[str, object]:
             "origin_matches_registry": bool(origin)
             and normalize_remote(origin) == normalize_remote(expected_origin),
             "dirty": bool(git(repo, "status", "--porcelain")) if exists else False,
-            "readme": has_file(repo, REQUIRED_FILES) if exists else False,
+            "component_contract": (repo / "COMPONENT.toml").is_file() if exists else False,
             "license": has_license(repo) if exists else False,
             "ci": (repo / ".github" / "workflows").is_dir() if exists else False,
         }
@@ -189,7 +188,7 @@ def summary(report: dict[str, object]) -> str:
         for item in components
     )
     dirty = sum(bool(item["dirty"]) for item in components)
-    readme = sum(bool(item["readme"]) for item in components)
+    contracts = sum(bool(item["component_contract"]) for item in components)
     license_count = sum(bool(item["license"]) for item in components)
     ci = sum(bool(item["ci"]) for item in components)
     return "\n".join(
@@ -202,7 +201,7 @@ def summary(report: dict[str, object]) -> str:
             f"missing origin: {no_origin}",
             f"origin differs from registry URL: {wrong_origin}",
             f"dirty worktrees: {dirty}",
-            f"README present: {readme}",
+            f"COMPONENT.toml present: {contracts}",
             f"license present: {license_count}",
             f"GitHub workflows directory: {ci}",
             f"duplicate registry names: {len(report['duplicate_names'])}",

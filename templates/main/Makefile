@@ -110,7 +110,7 @@ clean:
 
 # -----------------------------------------------------------------------------
 # sigma-check — enforce SigmaOS branch discipline:
-#   main branch must contain NO .md or .txt files (docs live on docs branch)
+#   main branch must contain NO .md or .txt files (docs live in the GitHub Wiki)
 # -----------------------------------------------------------------------------
 sigma-check:
 	@echo "$(CYAN)[sigma] Checking branch discipline...$(RESET)"
@@ -120,7 +120,7 @@ sigma-check:
 		if [ -n "$$VIOLATIONS" ]; then \
 			echo "$(RED)[sigma-check] FAIL: Documentation files found on main branch:$(RESET)"; \
 			echo "$$VIOLATIONS"; \
-			echo "$(RED)[sigma-check] Move these to the docs branch. main branch is source code only.$(RESET)"; \
+			echo "$(RED)[sigma-check] Move these to the GitHub Wiki. main branch is source code only.$(RESET)"; \
 			exit 1; \
 		fi; \
 	fi

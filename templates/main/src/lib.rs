@@ -16,7 +16,7 @@
 //! ## Safety
 //!
 //! Unsafe code is forbidden in this crate. Any deviation from this rule
-//! requires an explicit architecture decision record (ADR) on the docs branch.
+//! requires an explicit architecture decision record (ADR) in the GitHub Wiki.
 
 // ---------------------------------------------------------------------------
 // Compiler directives

@@ -210,7 +210,7 @@ render_template() {
     local dest="$1" name="$2" desc="$3" cat="$4" tier="$5" provides="$6" depends="$7" engine="$8"
     local crate_lib; crate_lib="$(printf '%s' "$name" | tr 'A-Z-' 'a-z_')"
     local year; year="$(date +%Y)"
-    # TOML-quoted variants for the [contract] arrays; plain for README.
+    # TOML-quoted variants for the [contract] arrays.
     local provides_q depends_q
     provides_q="$(printf '%s' "$provides" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | sed '/^$/d' | sed 's/.*/"&"/' | paste -sd', ' -)"
     depends_q="$(printf '%s' "$depends" | tr ',' '\n' | sed 's/^ *//;s/ *$//' | sed '/^$/d' | sed 's/.*/"&"/' | paste -sd', ' -)"
@@ -339,7 +339,6 @@ cmd_upgrade() {
         [[ "$lang" == "rust" || -f "$path/Cargo.toml" ]] && is_rust=1
         local missing=()
         [[ -f "$path/COMPONENT.toml" ]] || missing+=("COMPONENT.toml")
-        [[ -f "$path/README.md" ]]    || missing+=("README.md")
         [[ -f "$path/LICENSE" ]]      || missing+=("LICENSE")
         compgen -G "$path/.github/workflows/*.yml" >/dev/null || missing+=("CI")
         if [[ $is_rust -eq 1 ]]; then
@@ -361,7 +360,7 @@ cmd_upgrade() {
         # render full template to a temp dir then copy only missing files
         local tmp; tmp="$(mktemp -d)"
         render_template "$tmp" "$name" "$desc" "$cat" "$tier" "$provides" "$depends" "$engine"
-        local files=(COMPONENT.toml README.md LICENSE .github/workflows/component-ci.yml)
+        local files=(COMPONENT.toml LICENSE .github/workflows/component-ci.yml)
         [[ $is_rust -eq 1 ]] && files+=(.gitignore Cargo.toml src/lib.rs src/main.rs tests/integration_test.rs)
         for f in "${files[@]}"; do
             if [[ ! -e "$path/$f" && -e "$tmp/$f" ]]; then
