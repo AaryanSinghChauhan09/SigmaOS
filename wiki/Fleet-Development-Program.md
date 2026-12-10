@@ -108,3 +108,25 @@ measured state, not a claim based on repository count.
 Append dated entries with scope, audit command or evidence, outcome, follow-up,
 and code/Wiki commit identifiers. Do not store credentials, private user data,
 or unredacted sensitive logs here.
+
+### 2026-12-10 — Initial fleet inventory
+
+- `python3 scripts/audit_component_fleet.py --json`: 4,066 registry entries
+  and distinct names; 1,666 local checkouts and 2,400 without local checkouts.
+  The local checkouts include 460 dirty trees, which were excluded from
+  documentation edits. No invalid registry entries were reported. The
+  committed-tree audit found 56 checkouts without a `wiki/` Markdown page.
+- `python3 scripts/audit_consolidation.py`: 13 suites and 150 constituent
+  names; no canonical or constituent names missing from the registry, and no
+  constituent name assigned to multiple suites. Twenty-five constituents have
+  no local checkout.
+- `python3 scripts/audit_github_branches.py --wikis-only --json` found 1,828
+  SigmaOS repositories. Five had Wikis disabled; `enable_component_wikis.py
+  --apply` enabled all five with no reported failures. Re-audit the setting
+  state before the next fleet sync.
+- Evidence limits: these audits establish registry coverage, local checkout
+  hygiene, consolidation references, and Wiki feature settings. They do not
+  establish that every Wiki has useful pages, that component code builds, or
+  that every platform target works.
+- Follow-up: review clean checkouts missing committed Wiki staging pages,
+  preserve local Wiki drafts, and publish only when each page is reviewed.
