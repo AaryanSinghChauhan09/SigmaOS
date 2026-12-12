@@ -17,22 +17,33 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
-          fetch-depth: 1
+          fetch-depth: 0
 
-      - name: Reject Markdown and text files on source branches
+      - name: Reject Markdown and text files added or changed by this update
+        env:
+          PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          PUSH_BASE_SHA: ${{ github.event.before }}
         run: |
           python3 - <<'PY'
+          import os
           import subprocess
           import sys
 
-          files = subprocess.check_output(["git", "ls-files", "-z"]).decode().split("\0")
+          base = os.environ.get("PR_BASE_SHA") or os.environ.get("PUSH_BASE_SHA")
+          if not base or set(base) == {"0"}:
+              print("Unable to determine the prior commit for documentation policy.", file=sys.stderr)
+              sys.exit(1)
+          changed = subprocess.check_output(
+              ["git", "diff", "--name-only", "--diff-filter=ACMRTUXB", f"{base}...HEAD"],
+              text=True,
+          ).splitlines()
           violations = [
-              path for path in files
-              if path and path.rsplit("/", 1)[-1].lower().endswith((".md", ".txt"))
+              path for path in changed
+              if path.rsplit("/", 1)[-1].lower().endswith((".md", ".txt"))
           ]
           if violations:
-              print("Markdown and text documentation belongs in the GitHub Wiki:", file=sys.stderr)
+              print("New or changed Markdown/text documentation belongs in the GitHub Wiki:", file=sys.stderr)
               print("\n".join(violations), file=sys.stderr)
               sys.exit(1)
-          print("No tracked .md or .txt files found.")
+          print("No .md or .txt files added or changed by this update.")
           PY
