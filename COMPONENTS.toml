@@ -11333,13 +11333,13 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-apt"
-description = "No GitHub description is set; component scope remains unclassified."
+description = "Rust APT package manager with package archive inspection and classic/deb822 source discovery"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-apt"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
 visibility = "public"
-depends_on = []
+depends_on = ["SigmaOS-dpkg"]
 
 [[component]]
 name = "SigmaOS-apt-cache"
