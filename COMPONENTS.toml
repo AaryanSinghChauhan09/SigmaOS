@@ -184,7 +184,7 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-ISO"
-description = "Build the SigmaOS live ISO from a manifest"
+description = "Build the Arch installed live ISO and a separate Debian stable live desktop image"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ISO"
 engine = "iso_builder"
 category = "Utilities"
