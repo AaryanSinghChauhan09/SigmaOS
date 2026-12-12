@@ -2461,14 +2461,14 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-package-manager"
-description = "Package manager component for SigmaOS"
+description = "Rust package backend API and transaction engine with explicit pacman and Debian-compatible APT adapters"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-package-manager"
-engine = "sources_manager"
+engine = "package_manager"
 category = "Package Management"
-language = "unknown"
+language = "rust"
 inspirations = "None"
 visibility = "public"
-depends_on = ["SigmaOS-system"]
+depends_on = ["SigmaOS-apt-get", "SigmaOS-dpkg", "SigmaOS-pacman"]
 
 [[component]]
 name = "SigmaOS-network-tools"
