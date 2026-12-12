@@ -4,6 +4,11 @@ use std::process::ExitCode;
 pub struct State {
     pub running: bool,
 }
+impl Default for State {
+    fn default() -> Self {
+        Self::new()
+    }
+}
 impl State {
     pub const fn new() -> Self {
         Self { running: false }
