@@ -117,11 +117,11 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-systemd"
-description = "Service unit manager (start/enable/mask/status)"
+description = "Per-store unit manager with real simple-service start/stop, dependency ordering, enablement links, status, and logs"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-systemd"
 engine = "unit_manager"
 category = "System Services"
-language = "shell"
+language = "python"
 inspirations = "None"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
@@ -2461,14 +2461,14 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-package-manager"
-description = "Rust package backend API and transaction engine with explicit pacman and Debian-compatible APT adapters"
+description = "Pacman-backed package CLI, installed-state queries, and rollback-aware transactions; Debian APT adapter is not implemented"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-package-manager"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
 inspirations = "None"
 visibility = "public"
-depends_on = ["SigmaOS-apt-get", "SigmaOS-dpkg", "SigmaOS-pacman"]
+depends_on = ["SigmaOS-pacman"]
 
 [[component]]
 name = "SigmaOS-network-tools"
@@ -5711,14 +5711,14 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-process"
-description = "Process component for SigmaOS"
+description = "Persistent process-table and lifecycle model used by SigmaOS tools"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-process"
 engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
+category = "System Services"
+language = "rust"
 inspirations = "None"
 visibility = "public"
-depends_on = ["SigmaOS-system"]
+depends_on = []
 
 [[component]]
 name = "SigmaOS-task"
@@ -17587,10 +17587,10 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-sys"
-description = "GitHub description is a placeholder; component scope remains unclassified."
+description = "Safe syscall handler table, capability checks, and errno boundary; runtime integration pending."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sys"
-engine = "unknown"
-category = "Unclassified"
+engine = "kernel_subsystem"
+category = "Kernel"
 language = "rust"
 visibility = "public"
 depends_on = []
@@ -24605,7 +24605,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-kernel-linux"
-description = "SigmaOS Kernel component - Rust implementation"
+description = "x86-64 syscall ABI metadata and errno mapping; not a syscall dispatcher"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-linux"
 engine = "component"
 category = "Components"
@@ -43035,11 +43035,11 @@ provides = ["init"]
 
 [[component]]
 name = "SigmaOS-init-systemd"
-description = "Systemd init system component for SigmaOS. Provides systemd unit files for SigmaOS services and sets the default target to multi‑user. The installer can select this init system via the TUI."
+description = "SigmaOS service unit files; the Arch installer copies and enables the persistent weekly Btrfs snapshot timer. The profile unit remains unintegrated until its executable is packaged."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-systemd"
 engine = "-init-systemd"
 category = "sigmaos"
-language = "shell"
+language = "systemd-unit"
 inspirations = "native"
 visibility = "public"
 depends_on = []
