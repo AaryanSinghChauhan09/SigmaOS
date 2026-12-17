@@ -83,7 +83,9 @@ check_file "scripts/sigma_hub.sh"          "$SIGMA_ROOT/scripts/sigma_hub.sh"
 check_file "scripts/lib/component.sh"      "$SIGMA_ROOT/scripts/lib/component.sh"
 check_file "scripts/audit_component_fleet.py" "$SIGMA_ROOT/scripts/audit_component_fleet.py"
 check_file "scripts/audit_consolidation.py"   "$SIGMA_ROOT/scripts/audit_consolidation.py"
+check_file "scripts/audit_debian_derivative_parity.py" "$SIGMA_ROOT/scripts/audit_debian_derivative_parity.py"
 check_file "scripts/validate_component_registry.py" "$SIGMA_ROOT/scripts/validate_component_registry.py"
+check_file "skills/sigmaos-debian-derivative-development/SKILL.md" "$SIGMA_ROOT/skills/sigmaos-debian-derivative-development/SKILL.md"
 
 if [[ -x "$SIGMA_ROOT/scripts/sigma_hub.sh" ]]; then
   check "sigma_hub.sh executable" pass

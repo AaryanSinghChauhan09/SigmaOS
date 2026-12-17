@@ -1,0 +1,223 @@
+#!/usr/bin/env python3
+"""Audit Debian & Debian-derivative parity, safety, and hygiene across SigmaOS.
+
+Checks:
+  1. SigmaOS-ISO Debian live profile pinning (`trixie`, no floating `stable`),
+     `signed-by=` keyring discipline (no `apt-key`), PipeWire audio parity, and
+     ephemeral `/run` live-credential service presence.
+  2. Canonical Debian & derivative-inspired SigmaOS components for
+     `COMPONENT.toml`, `STATUS.md`, `AGENTS.md`, `.agents/skills/*/SKILL.md`,
+     `GPL-3.0-or-later`, `#![forbid(unsafe_code)]` (Rust), and `tests/`.
+  3. Presence of Debian & derivative skills in `SigmaOS/skills/`.
+
+Usage:
+  python3 scripts/audit_debian_derivative_parity.py [--json] [--fleet-root PATH]
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+import tomllib
+from dataclasses import asdict, dataclass
+from pathlib import Path
+
+CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
+    "SigmaOS-dpkg",
+    "SigmaOS-dpkg-deb",
+    "SigmaOS-dpkg-buildflags",
+    "SigmaOS-dpkg-divert",
+    "SigmaOS-apt",
+    "SigmaOS-apt-file",
+    "SigmaOS-apt-mark",
+    "SigmaOS-apt-mint",
+    "SigmaOS-debconf",
+    "SigmaOS-mmdebstrap",
+    "SigmaOS-live-installer",
+    "SigmaOS-mint-drivers",
+    "SigmaOS-mintlocale",
+    "SigmaOS-mintstick",
+    "SigmaOS-timeshift",
+    "SigmaOS-udev",
+    "SigmaOS-changelog",
+    "SigmaOS-doctor",
+    "SigmaOS-welcome",
+)
+
+
+@dataclass
+class CheckResult:
+    name: str
+    passed: bool
+    detail: str
+
+
+def check_iso_debian_profile(fleet_root: Path) -> list[CheckResult]:
+    results: list[CheckResult] = []
+    iso_dir = fleet_root / "SigmaOS-ISO"
+    if not iso_dir.is_dir():
+        results.append(CheckResult("SigmaOS-ISO checkout", False, f"missing {iso_dir}"))
+        return results
+
+    build_script = iso_dir / "scripts" / "build_debian_live.sh"
+    auto_cfg = iso_dir / "iso" / "debian-live" / "auto" / "config"
+    for label, path in (("build_debian_live.sh", build_script), ("auto/config", auto_cfg)):
+        if not path.is_file():
+            results.append(CheckResult(f"ISO {label} exists", False, f"missing {path}"))
+            continue
+        text = path.read_text(encoding="utf-8", errors="ignore")
+        has_trixie = "trixie" in text
+        has_floating_stable = "--distribution stable" in text or '--distribution "stable"' in text
+        results.append(
+            CheckResult(
+                f"ISO {label} pins trixie",
+                has_trixie and not has_floating_stable,
+                "trixie pinned" if (has_trixie and not has_floating_stable) else "missing trixie or uses floating stable",
+            )
+        )
+
+    debian_live_dir = iso_dir / "iso" / "debian-live"
+    apt_key_hits: list[str] = []
+    if debian_live_dir.is_dir():
+        for p in debian_live_dir.rglob("*"):
+            if p.is_file() and p.suffix in {".sh", ".chroot", ".binary", ".list", ""}:
+                try:
+                    content = p.read_text(encoding="utf-8", errors="ignore")
+                except OSError:
+                    continue
+                if "apt-key" in content:
+                    apt_key_hits.append(str(p.relative_to(iso_dir)))
+    results.append(
+        CheckResult(
+            "ISO Debian profile avoids deprecated apt-key",
+            len(apt_key_hits) == 0,
+            "clean" if not apt_key_hits else f"found apt-key in {', '.join(apt_key_hits)}",
+        )
+    )
+
+    pkg_lists = list((debian_live_dir / "config" / "package-lists").glob("*.list*")) if debian_live_dir.is_dir() else []
+    pkg_text = "\n".join(p.read_text(encoding="utf-8", errors="ignore") for p in pkg_lists if p.is_file())
+    has_pipewire = "pipewire" in pkg_text and "wireplumber" in pkg_text
+    has_pulse = "pulseaudio" in pkg_text.splitlines()
+    results.append(
+        CheckResult(
+            "ISO Debian profile uses PipeWire + WirePlumber",
+            has_pipewire and not has_pulse,
+            "pipewire + wireplumber present" if (has_pipewire and not has_pulse) else "check audio package list",
+        )
+    )
+
+    cred_service = list(debian_live_dir.rglob("*sigmaos-live-credentials.service")) if debian_live_dir.is_dir() else []
+    results.append(
+        CheckResult(
+            "ISO Debian profile has ephemeral live-credentials service",
+            len(cred_service) > 0,
+            str(cred_service[0].relative_to(iso_dir)) if cred_service else "missing sigmaos-live-credentials.service",
+        )
+    )
+    return results
+
+
+def check_component_repo(repo_dir: Path) -> CheckResult:
+    name = repo_dir.name
+    if not (repo_dir / ".git").exists():
+        return CheckResult(name, False, "not checked out locally")
+
+    missing: list[str] = []
+    for req in ("COMPONENT.toml", "STATUS.md", "AGENTS.md", "LICENSE"):
+        if not (repo_dir / req).is_file():
+            missing.append(req)
+    if not list(repo_dir.glob(".agents/skills/*/SKILL.md")):
+        missing.append(".agents/skills/*/SKILL.md")
+
+    comp_toml = repo_dir / "COMPONENT.toml"
+    cargo_toml = repo_dir / "Cargo.toml"
+    lic = ""
+    if comp_toml.is_file():
+        try:
+            data = tomllib.loads(comp_toml.read_text(encoding="utf-8"))
+            comp = data.get("component", {})
+            lic = comp.get("license", "") or comp.get("metadata", {}).get("license", "")
+        except Exception as exc:
+            missing.append(f"invalid COMPONENT.toml ({exc})")
+    if not lic and cargo_toml.is_file():
+        try:
+            cdata = tomllib.loads(cargo_toml.read_text(encoding="utf-8"))
+            lic = cdata.get("package", {}).get("license", "")
+        except Exception:
+            pass
+    if lic and lic != "GPL-3.0-or-later":
+        missing.append(f"license={lic!r}")
+    elif not lic:
+        missing.append("missing GPL-3.0-or-later license")
+
+    if (repo_dir / "Cargo.toml").is_file():
+        rs_files = list((repo_dir / "src").rglob("*.rs")) if (repo_dir / "src").is_dir() else []
+        has_forbid_unsafe = any("forbid(unsafe_code)" in p.read_text(encoding="utf-8", errors="ignore") for p in rs_files)
+        if not has_forbid_unsafe:
+            missing.append("#![forbid(unsafe_code)]")
+        if not (repo_dir / "tests").is_dir() or not any((repo_dir / "tests").iterdir()):
+            missing.append("tests/")
+
+    if missing:
+        return CheckResult(name, False, f"missing/invalid: {', '.join(missing)}")
+    return CheckResult(name, True, "compliant")
+
+
+def check_connector_skills(sigma_root: Path) -> list[CheckResult]:
+    results: list[CheckResult] = []
+    for skill in ("sigmaos-debian-derivative-development", "sigmaos-debian-parity-and-packaging"):
+        path = sigma_root / "skills" / skill / "SKILL.md"
+        results.append(
+            CheckResult(
+                f"Skill {skill}",
+                path.is_file() and path.stat().st_size > 200,
+                str(path.relative_to(sigma_root)) if path.is_file() else "missing",
+            )
+        )
+    return results
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--json", action="store_true", help="Emit JSON report")
+    parser.add_argument("--fleet-root", type=Path, default=None, help="Override fleet root directory")
+    args = parser.parse_args()
+
+    sigma_root = Path(__file__).resolve().parents[1]
+    fleet_root = args.fleet_root.resolve() if args.fleet_root else sigma_root.parent
+
+    results: list[CheckResult] = []
+    results.extend(check_connector_skills(sigma_root))
+    results.extend(check_iso_debian_profile(fleet_root))
+    for comp in CANONICAL_DEBIAN_COMPONENTS:
+        results.append(check_component_repo(fleet_root / comp))
+
+    passed = sum(1 for r in results if r.passed)
+    failed = len(results) - passed
+
+    if args.json:
+        print(
+            json.dumps(
+                {
+                    "total": len(results),
+                    "passed": passed,
+                    "failed": failed,
+                    "checks": [asdict(r) for r in results],
+                },
+                indent=2,
+            )
+        )
+    else:
+        print("=== SigmaOS Debian & Derivative Parity Audit ===")
+        for r in results:
+            badge = "PASS" if r.passed else "FAIL"
+            print(f"  [{badge}] {r.name}: {r.detail}")
+        print(f"Summary: {passed}/{len(results)} passed, {failed} failed")
+
+    return 0 if failed == 0 else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

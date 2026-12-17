@@ -53,9 +53,9 @@ DOMAINS: dict[str, DomainSpec] = {
     ),
     "init_services": DomainSpec(
         name="Init System & Service Supervision",
-        benchmarks="systemd unit/socket activation, OpenRC dependency graphs, runit/s6 lightweight supervision, FreeBSD rc.d.",
+        benchmarks="Devuan init-freedom, systemd unit/socket activation, OpenRC dependency graphs, runit/s6 lightweight supervision, FreeBSD rc.d.",
         rules=(
-            "Separate mechanism (process supervision, socket activation) from policy (service enablement, targets).",
+            "Separate mechanism (process supervision, socket activation) from policy (service enablement, targets) without hardcoding PID-1 assumptions.",
             "Avoid deadlocks and priority inversion in dependency startup; fail fast on cyclic or missing service units.",
             "Enforce least-privilege service execution, clean signal/exit-code handling, and structured logging.",
             "Maintain swappable init unit parity across systemd, OpenRC, runit, and s6.",
@@ -68,26 +68,27 @@ DOMAINS: dict[str, DomainSpec] = {
     ),
     "package_mgmt": DomainSpec(
         name="Package Management & Distro Parity",
-        benchmarks="Arch pacman/libalpm + AUR, Debian dpkg/apt/deb822, NixOS declarative manifests, Fedora dnf, openSUSE zypper, FreeBSD pkg.",
+        benchmarks="Arch pacman/libalpm + AUR, Debian trixie dpkg/apt/deb822/sbuild/lintian/piuparts/autopkgtest, LMDE/Mint apt-mint, NixOS declarative manifests, Fedora dnf, openSUSE zypper, FreeBSD pkg.",
         rules=(
             "Validate package names, versions, architectures, and archive paths; reject `/` or `..` path traversal and untrusted symlinks.",
-            "Never bypass cryptographic signature or checksum verification by default.",
+            "Pin named suites (`trixie`, never floating `stable`), use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`), and record `SOURCE_DATE_EPOCH`.",
+            "Never bypass cryptographic signature or checksum verification by default; fail closed on malformed manifests or bad hashes.",
             "Use atomic temp-file + fsync + rename for package database and state mutations with RAII rollback on error.",
-            "Preserve `sigmaos-pm` dispatcher compatibility and fallback bridges across Arch/Debian/RHEL/SUSE/Nix/BSD.",
+            "Preserve `sigmaos-pm` dispatcher compatibility and fallback bridges across Arch/Debian/Mint/RHEL/SUSE/Nix/BSD.",
         ),
         gaps_checklist=(
-            "Verify lockfile/manifest parsing, checksum validation, and failure-path tests.",
+            "Verify lockfile/manifest/`deb822` parsing, checksum validation, and failure-path tests.",
             "Maintain CLI flag parity (`--dry-run`, `--arch`, `--json`, `-h/--help`).",
             "Keep `COMPONENT.toml` `[contract]` `provides`/`depends_on` synced with `SigmaOS/COMPONENTS.toml`.",
         ),
     ),
     "security_auth": DomainSpec(
         name="Security, Sandboxing & Identity",
-        benchmarks="Linux Landlock/seccomp, AppArmor/SELinux, OpenBSD pledge/unveil, FreeBSD Capsicum, KeePassXC/PAM.",
+        benchmarks="Tails/Parrot ephemeral live hardening, Kali isolated tooling, Linux Landlock/seccomp, AppArmor/SELinux, OpenBSD pledge/unveil, FreeBSD Capsicum, KeePassXC/PAM.",
         rules=(
-            "Zero hardcoded secrets, tokens, or default passwords; use environment variables or `SigmaOS-secret-manager`.",
+            "Zero hardcoded secrets, tokens, or default passwords; hold ephemeral live credentials in volatile `/run` and never copy live credentials to installed targets.",
             "Enforce `0700` config directories and `0600` secret/state files on Unix; reject symlinks on sensitive reads/writes.",
-            "Fail closed on authentication, permission, TLS/crypto, or policy parsing errors.",
+            "Fail closed on authentication, permission, TLS/crypto, or policy parsing errors; default to `nftables`/`ufw` inbound deny.",
             "Sanitize all untrusted inputs and redact secrets from logs and error messages.",
         ),
         gaps_checklist=(

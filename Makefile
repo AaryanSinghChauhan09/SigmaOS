@@ -1,4 +1,4 @@
-.PHONY: all verify registry-audit consolidation-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire
+.PHONY: all verify registry-audit consolidation-audit debian-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire
 
 PYTHON ?= python3
 BASH ?= bash
@@ -20,6 +20,10 @@ registry-audit:
 # Read-only validation of canonical suite mappings and unresolved constituents.
 consolidation-audit:
 	@$(PYTHON) scripts/audit_consolidation.py
+
+# Read-only validation of Debian & Debian-derivative parity across core components.
+debian-audit:
+	@$(PYTHON) scripts/audit_debian_derivative_parity.py
 
 # Component-repository hub: this repo is the connector for the SigmaOS-*
 # fleet. See scripts/sigma_hub.sh --help for the full command set.
