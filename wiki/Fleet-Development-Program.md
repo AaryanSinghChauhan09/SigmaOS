@@ -170,12 +170,12 @@ or unredacted sensitive logs here.
   to `SigmaOS`.
 - **GitHub Visibility & Quota Audit:** Made `SigmaOS-dpkg-deb` and
   `SigmaOS-chsh` public with Wikis enabled (`0` private, `0` archived SigmaOS
-  repos remaining). Confirmed GitHub secondary rate limit (`403`) on new repo
-  creation; queued 7 local-only repos (`SigmaOS-chfn`, `SigmaOS-mesg`,
-  `SigmaOS-msgfmt`, `SigmaOS-pinky`, `SigmaOS-script`, `SigmaOS-timer2`,
-  `SigmaOS-wall`) and 4 missing Linux/BSD components (`SigmaOS-seatd`,
-  `SigmaOS-elogind`, `SigmaOS-ufw`, `SigmaOS-mandoc`) in the consolidated Wiki
-  roadmap.
+  repos remaining). Created and pushed `SigmaOS-chfn` to GitHub (`origin/main`);
+  GitHub secondary rate limit (`403`) re-engaged after 1 creation, so 6
+  local-only repos (`SigmaOS-mesg`, `SigmaOS-msgfmt`, `SigmaOS-pinky`,
+  `SigmaOS-script`, `SigmaOS-timer2`, `SigmaOS-wall`) and 4 missing Linux/BSD
+  components (`SigmaOS-seatd`, `SigmaOS-elogind`, `SigmaOS-ufw`,
+  `SigmaOS-mandoc`) remain queued in the consolidated Wiki roadmap.
 - **In-Place Implementation (`SigmaOS-udev`):** Upgraded `SigmaOS-udev` from
   placeholder to a `#![forbid(unsafe_code)]` Rust crate with uevent parsing,
   udev rule parsing/evaluation, persistent symlink generation, and CLI. All 5
