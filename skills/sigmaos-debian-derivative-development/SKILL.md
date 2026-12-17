@@ -42,6 +42,7 @@ Use this skill when designing, implementing, refactoring, packaging, or maintain
 - **`deb822` & Signed Keyrings:** Use `.sources` (`deb822`) stanzas preserving field ordering and continuation-line folding (` ` / `\t`). Always use `signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg`; **never** use deprecated `apt-key`.
 - **Pure-Rust Archive & Index Handling:** Parse and emit `ar` + `tar` (`gzip`/`xz`/`zstd`) `.deb` archives, synthesize `MD5sum`/`SHA1`/`SHA256`/`Size` fields for `Packages`/`Sources`/`Release`/`InRelease`, index `Contents-<arch>`, and support `dpkg-divert` (`--local` / `--package`), `update-alternatives`, `dpkg-buildflags`, `apt-mark` (`auto`/`manual`/`hold`), and Debian override files (`<pkg> <priority> <section> [<maintainer>]`, including `old => new` rewrites) without brittle shell pipelines.
 - **Overlay Repository Discipline:** Manage `trixie-sigmaos` via `reprepro`/`aptly` pipelines (`incoming` → `lintian` → GPG-signed `InRelease`) with documented key custody (offline master key, scoped CI signing subkey).
+- **Maintainer-Script & Trigger Discipline:** Keep `preinst`/`postinst`/`prerm`/`postrm` strictly idempotent, respect `policy-rc.d` via `invoke-rc.d`/`deb-systemd-invoke`, preserve user-edited `conffiles`, and use `dpkg-trigger` instead of ad-hoc global hooks.
 
 ---
 
@@ -105,5 +106,5 @@ bash scripts/build_debian_live.sh --validate-only
 ```
 
 For `[contract]` (`provides` / `depends_on`) or `SigmaOS` control-plane changes:
-- Run `make verify` in `SigmaOS`.
+- Run `make verify` and `make debian-audit` in `SigmaOS`.
 - Sync `STATUS.md`, `COMPONENT.toml`, `CHANGELOG.md`, and `SigmaOS.wiki.git` before pushing to `origin/main`.

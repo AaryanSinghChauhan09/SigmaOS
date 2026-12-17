@@ -167,6 +167,21 @@ DOMAINS: dict[str, DomainSpec] = {
             "Document OCI/VM/Wine bridge compatibility in `wiki/`.",
         ),
     ),
+    "iso_installer": DomainSpec(
+        name="Live Image, Installer, Preseed & First-Run Polish",
+        benchmarks="Debian debian-installer/live-build/mmdebstrap, LMDE/Linux Mint welcome/mintstick/mintlocale, Ubuntu/Pop!_OS HWE & PipeWire, Tails ephemeral /run credentials, MX Linux live persistence.",
+        rules=(
+            "Pin named suites (`trixie`, never floating `stable`), record `SOURCE_DATE_EPOCH`, and validate image contents offline before ISO assembly.",
+            "Default destructive disk/partition/flash operations to `--dry-run`; require explicit confirmation (`--destructive --confirm-disk DEV`).",
+            "Support UEFI + BIOS dual-mode boot, LUKS2 encryption, and declarative unattended preseed (`PreseedConfig`) without copying live credentials to installed targets.",
+            "Hold per-boot live credentials in volatile `/run` only, disable SSH password auth, and ship PipeWire + WirePlumber audio defaults.",
+        ),
+        gaps_checklist=(
+            "Verify `--dry-run`, `--json`, and preseed/partition validation tests (including malformed inputs).",
+            "Confirm `make debian-audit` and `SigmaOS-ISO` hygiene checks pass.",
+            "Document QEMU UEFI/BIOS boot-to-install verification evidence in `STATUS.md` and `wiki/`.",
+        ),
+    ),
     "cli_devtools": DomainSpec(
         name="CLI Utilities, Coreutils, Developer Tools & Libraries",
         benchmarks="GNU/BSD coreutils, ripgrep/fd (zero-alloc streaming), git/Jujutsu, cargo-nextest, POSIX/SUSv4.",
@@ -186,6 +201,8 @@ DOMAINS: dict[str, DomainSpec] = {
 
 def classify_domain(name: str, category: str, desc: str) -> DomainSpec:
     text = f"{name} {category} {desc}".lower()
+    if any(k in text for k in ("iso", "installer", "preseed", "live-build", "mmdebstrap", "debootstrap", "calamares", "welcome", "mintstick", "mintlocale", "mint-drivers")):
+        return DOMAINS["iso_installer"]
     if any(k in text for k in ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
         return DOMAINS["kernel_boot"]
     if any(k in text for k in ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
@@ -444,6 +461,7 @@ def ensure_status_md(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--force", action="store_true", help="Overwrite existing SKILL.md for targeted repos")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("repos", nargs="*")
     args = parser.parse_args()
@@ -474,7 +492,7 @@ def main() -> int:
         domain = classify_domain(repo.name, category, desc)
         metrics = count_code_metrics(repo)
 
-        if existing_skills:
+        if existing_skills and not args.force:
             skills_preserved += 1
             skill_name = existing_skills[0].parent.name
         else:
