@@ -159,3 +159,28 @@ or unredacted sensitive logs here.
 - The `SigmaOS-postgresql` Wiki Git endpoint has not yet been initialized;
   reviewed Wiki staging pages remain in the component repository until the
   first hosted page is created through the repository Wiki interface.
+
+### 2026-12-17 — Fleet-wide Per-Repo Skills, Rules, Quota Audit & `SigmaOS-udev` Implementation
+
+- **Per-Repo Skills & Rules:** `scripts/generate_fleet_skills.py` generated
+  1,940 `.agents/skills/<repo>-maintenance/SKILL.md` files (preserving 5 existing
+  custom skills), updated 1,941 `AGENTS.md` files with skill-reading
+  directives, and created 23 missing `STATUS.md` files across 1,945 local
+  `SigmaOS-*` checkouts. Added `.agents/skills/sigmaos-connector-maintenance/SKILL.md`
+  to `SigmaOS`.
+- **GitHub Visibility & Quota Audit:** Made `SigmaOS-dpkg-deb` and
+  `SigmaOS-chsh` public with Wikis enabled (`0` private, `0` archived SigmaOS
+  repos remaining). Confirmed GitHub secondary rate limit (`403`) on new repo
+  creation; queued 7 local-only repos (`SigmaOS-chfn`, `SigmaOS-mesg`,
+  `SigmaOS-msgfmt`, `SigmaOS-pinky`, `SigmaOS-script`, `SigmaOS-timer2`,
+  `SigmaOS-wall`) and 4 missing Linux/BSD components (`SigmaOS-seatd`,
+  `SigmaOS-elogind`, `SigmaOS-ufw`, `SigmaOS-mandoc`) in the consolidated Wiki
+  roadmap.
+- **In-Place Implementation (`SigmaOS-udev`):** Upgraded `SigmaOS-udev` from
+  placeholder to a `#![forbid(unsafe_code)]` Rust crate with uevent parsing,
+  udev rule parsing/evaluation, persistent symlink generation, and CLI. All 5
+  tests (3 unit + 2 CLI integration), `cargo fmt --check`, `cargo clippy -- -D warnings`,
+  and `cargo build` passed.
+- **Central Wiki Consolidation:** Added `Competitor-Parity-And-Gap-Matrix.md`
+  and `Per-Repo-Skills-And-Agent-Governance.md` to `SigmaOS.wiki` and linked
+  from `Home.md`.

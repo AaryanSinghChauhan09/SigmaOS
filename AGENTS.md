@@ -1,3 +1,6 @@
-# AGENTS.md
-No unsafe code. GPL-3.0-or-later. SigmaOS identity only.
-AAA tests. Rolling release. No secrets in code. No tags/releases.
+# AGENTS.md — SigmaOS Connector
+
+- Read `.agents/skills/sigmaos-connector-maintenance/SKILL.md` before changing registry, scripts, templates, or documentation.
+- No unsafe code. GPL-3.0-or-later. SigmaOS identity only.
+- AAA tests. Rolling release (`main` only, no stale tags/releases). No secrets in code.
+- Run `make verify` before committing or pushing.

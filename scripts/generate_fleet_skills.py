@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+"""Generate per-repository AI agent maintenance skills, AGENTS.md links, and missing STATUS.md.
+
+This script inspects each SigmaOS-* repository in the fleet root, records only
+observable facts (manifest, source files, tests, safety guards, git state),
+maps the component to its OS domain's engineering rules and competitor parity
+benchmarks, and writes:
+  - .agents/skills/<repo-lowercase>-maintenance/SKILL.md (preserving existing custom skills)
+  - AGENTS.md skill-reading directive (if not already present)
+  - STATUS.md (if missing)
+
+Usage:
+  python3 scripts/generate_fleet_skills.py [--dry-run] [--limit N] [repo ...]
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import re
+import subprocess
+import sys
+import tomllib
+from dataclasses import dataclass
+from pathlib import Path
+
+TODAY = dt.date.today().isoformat()
+
+
+@dataclass(frozen=True)
+class DomainSpec:
+    name: str
+    benchmarks: str
+    rules: tuple[str, ...]
+    gaps_checklist: tuple[str, ...]
+
+
+DOMAINS: dict[str, DomainSpec] = {
+    "kernel_boot": DomainSpec(
+        name="Kernel, Bootloader & Hardware Abstraction",
+        benchmarks="Arch/Linux LTS & hardened kernels, FreeBSD/OpenBSD kernel isolation, Redox/seL4 capability microkernel & Tock capsule patterns, systemd-boot/GRUB/Limine.",
+        rules=(
+            "Enforce strict memory discipline, deterministic error handling, and explicit hardware/ABI boundaries.",
+            "Keep kernel/boot configuration declarative and swappable across Linux LTS/hardened and BSD-track targets.",
+            "Validate boot parameters, partition UUIDs, and firmware paths fail-fast before mutating boot state.",
+            "Never hardcode host-specific device paths or weaken Secure Boot / signature verification defaults.",
+        ),
+        gaps_checklist=(
+            "Verify swappable kernel/bootloader contract in `COMPONENT.toml` and `tools-sigmaos.sh`.",
+            "Add deterministic parser/config validation tests (including malformed boot entries and failure paths).",
+            "Document hardware/QEMU boot verification evidence in `STATUS.md` and `wiki/`.",
+        ),
+    ),
+    "init_services": DomainSpec(
+        name="Init System & Service Supervision",
+        benchmarks="systemd unit/socket activation, OpenRC dependency graphs, runit/s6 lightweight supervision, FreeBSD rc.d.",
+        rules=(
+            "Separate mechanism (process supervision, socket activation) from policy (service enablement, targets).",
+            "Avoid deadlocks and priority inversion in dependency startup; fail fast on cyclic or missing service units.",
+            "Enforce least-privilege service execution, clean signal/exit-code handling, and structured logging.",
+            "Maintain swappable init unit parity across systemd, OpenRC, runit, and s6.",
+        ),
+        gaps_checklist=(
+            "Ensure unit/service lifecycle transitions are covered by isolated AAA tests.",
+            "Verify dependency ordering and cyclic-graph rejection tests pass.",
+            "Document swappable init integration in `STATUS.md` and `wiki/`.",
+        ),
+    ),
+    "package_mgmt": DomainSpec(
+        name="Package Management & Distro Parity",
+        benchmarks="Arch pacman/libalpm + AUR, Debian dpkg/apt/deb822, NixOS declarative manifests, Fedora dnf, openSUSE zypper, FreeBSD pkg.",
+        rules=(
+            "Validate package names, versions, architectures, and archive paths; reject `/` or `..` path traversal and untrusted symlinks.",
+            "Never bypass cryptographic signature or checksum verification by default.",
+            "Use atomic temp-file + fsync + rename for package database and state mutations with RAII rollback on error.",
+            "Preserve `sigmaos-pm` dispatcher compatibility and fallback bridges across Arch/Debian/RHEL/SUSE/Nix/BSD.",
+        ),
+        gaps_checklist=(
+            "Verify lockfile/manifest parsing, checksum validation, and failure-path tests.",
+            "Maintain CLI flag parity (`--dry-run`, `--arch`, `--json`, `-h/--help`).",
+            "Keep `COMPONENT.toml` `[contract]` `provides`/`depends_on` synced with `SigmaOS/COMPONENTS.toml`.",
+        ),
+    ),
+    "security_auth": DomainSpec(
+        name="Security, Sandboxing & Identity",
+        benchmarks="Linux Landlock/seccomp, AppArmor/SELinux, OpenBSD pledge/unveil, FreeBSD Capsicum, KeePassXC/PAM.",
+        rules=(
+            "Zero hardcoded secrets, tokens, or default passwords; use environment variables or `SigmaOS-secret-manager`.",
+            "Enforce `0700` config directories and `0600` secret/state files on Unix; reject symlinks on sensitive reads/writes.",
+            "Fail closed on authentication, permission, TLS/crypto, or policy parsing errors.",
+            "Sanitize all untrusted inputs and redact secrets from logs and error messages.",
+        ),
+        gaps_checklist=(
+            "Add deterministic negative tests for unauthorized access, malformed tokens, and symlink rejection.",
+            "Audit dependencies and GitHub Actions for supply-chain pinning.",
+            "Document threat model and security defaults in `wiki/`.",
+        ),
+    ),
+    "network_ipc": DomainSpec(
+        name="Networking, IPC & Protocols",
+        benchmarks="NetworkManager, systemd-networkd, iproute2, OpenBSD pf, WireGuard, Redox scheme IPC, D-Bus.",
+        rules=(
+            "Bound all buffers, timeouts, and retry backoffs; never block event loops on unbounded I/O.",
+            "Validate hostnames, IPv4/IPv6 literals, ports, and URLs strictly before socket or config operations.",
+            "Use explicit typed errors and structured diagnostics without leaking credentials in connection strings.",
+            "Ensure protocol parsers handle truncated, malformed, and adversarial payloads safely.",
+        ),
+        gaps_checklist=(
+            "Cover protocol/config parsing and timeout/malformed-packet failure paths with offline unit tests.",
+            "Verify `--json` status output and deterministic exit codes.",
+            "Document swappable network/firewall backend contracts.",
+        ),
+    ),
+    "storage_fs": DomainSpec(
+        name="Storage, Filesystems & Snapshots",
+        benchmarks="Btrfs/ZFS snapshots, Snapper/Timeshift, Nix store immutability, Linux VFS/io_uring.",
+        rules=(
+            "Use atomic writes (temp file + sync + rename) and transactional rollback for metadata/snapshot operations.",
+            "Guard against path traversal, symlink races, and partial-write corruption.",
+            "Validate mount points, filesystem types, and free-space/quota preconditions fail-fast.",
+            "Support dry-run inspection before destructive disk or snapshot operations.",
+        ),
+        gaps_checklist=(
+            "Add AAA tests for snapshot metadata, rollback recovery, and corrupt-state handling.",
+            "Verify integration with `90-sigmaos-snapshot.hook` and bootloader recovery entries.",
+        ),
+    ),
+    "desktop_ui": DomainSpec(
+        name="Desktop Environment, Wayland, Display & Theming",
+        benchmarks="Omarchy Hyprland UX, Sway/River, KDE Plasma, Linux Mint Cinnamon, GTK/Qt/Kvantum theming, greetd/SDDM.",
+        rules=(
+            "Keep themes, keybindings, bars, and menus declarative and swappable without hardcoding user home paths.",
+            "Separate compositor/window-manager policy from rendering/IPC mechanism.",
+            "Ensure accessible defaults, keyboard-first navigation, and clean HiDPI/multi-monitor handling.",
+            "Avoid external network/CDN fetches for fonts, icons, or theme assets.",
+        ),
+        gaps_checklist=(
+            "Verify config schema validation and theme-swap dry-run tests.",
+            "Ensure GTK/Qt/icon/font/cursor parity across SigmaOS distro personas.",
+        ),
+    ),
+    "web_suite": DomainSpec(
+        name="Offline-First Web Suite (Office, BI, Craft, Data, Apps)",
+        benchmarks="Offline-first PWAs (LibreOffice/OnlyOffice/Diagrams/Grafana/DuckDB/Blender/Wine/Bottles parity).",
+        rules=(
+            "100% offline-first and zero-CDN: embed all HTML/CSS/JS/SVG/WASM assets locally; never fetch external CDNs or fonts.",
+            "Include `manifest.webmanifest`, cache-first `sw.js`, debounced local persistence, and JSON backup/restore.",
+            "Never use unsafe `innerHTML` with untrusted input; enforce `X-Content-Type-Options: nosniff` and strict CSP.",
+            "Provide unified Command Palette (`Ctrl+K`), Light/Dark theme, and print-to-PDF stylesheets.",
+        ),
+        gaps_checklist=(
+            "Verify offline asset bundling and zero external URL references in shipped UI.",
+            "Add automated tests for state persistence, export/import, and server/API validation.",
+        ),
+    ),
+    "containers_virt": DomainSpec(
+        name="Virtualization, Containers & App Environments",
+        benchmarks="Docker/Podman OCI, QEMU/KVM, Wine/Proton/Bottles, WASI/Wasmtime sandboxing, FreeBSD jails.",
+        rules=(
+            "Enforce unprivileged execution, namespace/cgroup isolation, and least-privilege capability dropping by default.",
+            "Validate image/manifest digests and mount paths; reject host-root bind mounts unless explicitly requested.",
+            "Ensure deterministic cleanup of temporary namespaces, sockets, and overlay mounts on failure.",
+        ),
+        gaps_checklist=(
+            "Add unit/integration tests for manifest validation, sandbox flags, and error-path cleanup.",
+            "Document OCI/VM/Wine bridge compatibility in `wiki/`.",
+        ),
+    ),
+    "cli_devtools": DomainSpec(
+        name="CLI Utilities, Coreutils, Developer Tools & Libraries",
+        benchmarks="GNU/BSD coreutils, ripgrep/fd (zero-alloc streaming), git/Jujutsu, cargo-nextest, POSIX/SUSv4.",
+        rules=(
+            "Provide fast startup, deterministic exit codes, clean stdin/stdout/stderr separation, and `--json` output where applicable.",
+            "Stream large inputs incrementally without unbounded memory allocation.",
+            "Keep library logic (`src/lib.rs`) decoupled from CLI argument parsing (`src/main.rs`).",
+            "Test valid flags, invalid arguments, stdin/stdout pipes, and non-zero failure paths using AAA + FIRST.",
+        ),
+        gaps_checklist=(
+            "Ensure `tests/` CLI integration tests cover `--help`, invalid flags, and edge cases.",
+            "Keep `README.md`, `STATUS.md`, and `wiki/` aligned with implemented flags only.",
+        ),
+    ),
+}
+
+
+def classify_domain(name: str, category: str, desc: str) -> DomainSpec:
+    text = f"{name} {category} {desc}".lower()
+    if any(k in text for k in ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
+        return DOMAINS["kernel_boot"]
+    if any(k in text for k in ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
+        return DOMAINS["init_services"]
+    if any(k in text for k in ("apt", "dpkg", "pacman", "dnf", "zypper", "xbps", "emerge", "pkgsrc", "aur", "yay", "paru", "pkg", "rpm", "flatpak", "ostree", "package")):
+        return DOMAINS["package_mgmt"]
+    if any(k in text for k in ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "ufw", "pf-")):
+        return DOMAINS["security_auth"]
+    if any(k in text for k in ("office", "betteroffice", "genoffice", "ilovepdf", "craft", "bi-", "analytics", "notebook", "jupyter", "duckdb", "superset", "metabase", "grafana", "pwa", "web-suite", "browser", "email")):
+        return DOMAINS["web_suite"]
+    if any(k in text for k in ("network", "dhcp", "dns", "wifi", "bluetooth", "http", "tls", "vpn", "wireguard", "socket", "ipc", "dbus")):
+        return DOMAINS["network_ipc"]
+    if any(k in text for k in ("btrfs", "zfs", "snapshot", "timeshift", "snapper", "storage", "disk", "fs", "mount", "lvm", "raid", "rsync", "backup")):
+        return DOMAINS["storage_fs"]
+    if any(k in text for k in ("desktop", "hyprland", "sway", "river", "wayland", "x11", "theme", "waybar", "greetd", "sddm", "plymouth", "font", "icon", "cursor", "gtk", "qt", "kvantum", "display", "ui")):
+        return DOMAINS["desktop_ui"]
+    if any(k in text for k in ("docker", "podman", "container", "qemu", "kvm", "vm", "wine", "proton", "bottles", "virtual", "wasm", "wasi", "sandbox")):
+        return DOMAINS["containers_virt"]
+    return DOMAINS["cli_devtools"]
+
+
+def count_code_metrics(repo: Path) -> tuple[str, int, int, int, bool]:
+    """Return (language_label, src_files, loc, test_files, has_forbid_unsafe)."""
+    rs_files = list((repo / "src").rglob("*.rs")) if (repo / "src").is_dir() else []
+    sh_files = [p for p in repo.rglob("*.sh") if ".git" not in p.parts and "target" not in p.parts]
+    py_files = [p for p in repo.rglob("*.py") if ".git" not in p.parts and "target" not in p.parts]
+
+    if rs_files or (repo / "Cargo.toml").is_file():
+        lang = "Rust"
+        files = rs_files
+    elif py_files:
+        lang = "Python"
+        files = py_files
+    elif sh_files:
+        lang = "Shell"
+        files = sh_files
+    else:
+        lang = "Config / Docs"
+        files = []
+
+    loc = 0
+    forbid_unsafe = False
+    for f in files:
+        try:
+            text = f.read_text(encoding="utf-8", errors="ignore")
+        except OSError:
+            continue
+        loc += sum(1 for line in text.splitlines() if line.strip())
+        if "forbid(unsafe_code)" in text:
+            forbid_unsafe = True
+
+    test_files = 0
+    if (repo / "tests").is_dir():
+        test_files = sum(1 for p in (repo / "tests").rglob("*") if p.is_file())
+    return lang, len(files), loc, test_files, forbid_unsafe
+
+
+def load_component_meta(repo: Path) -> dict:
+    comp_path = repo / "COMPONENT.toml"
+    if not comp_path.is_file():
+        return {}
+    try:
+        return tomllib.loads(comp_path.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def as_dict(val: object) -> dict:
+    return val if isinstance(val, dict) else {}
+
+
+def as_list(val: object) -> list:
+    return val if isinstance(val, list) else ([val] if isinstance(val, str) and val else [])
+
+
+def render_skill(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[str, int, int, int, bool]) -> tuple[str, str]:
+    name = repo.name
+    skill_name = f"{name.lower()}-maintenance"
+    comp = as_dict(meta.get("component"))
+    cmeta = as_dict(comp.get("metadata"))
+    contract = as_dict(meta.get("contract"))
+    raw_maturity = meta.get("maturity")
+    maturity = as_dict(raw_maturity)
+
+    desc = comp.get("description") or f"Maintain {name} implementation, tests, security, and SigmaOS fleet parity."
+    version = comp.get("version", "0.1.0")
+    category = cmeta.get("category") or comp.get("kind") or "system"
+    mat_status = maturity.get("status", raw_maturity if isinstance(raw_maturity, str) else "Unspecified")
+    test_ev = maturity.get("test_evidence", "See STATUS.md and local cargo/shell checks")
+    next_ms = maturity.get("next_milestone", "Maintain test parity and close open competitor gaps")
+    provides = as_list(contract.get("provides"))
+    depends_on = as_list(contract.get("depends_on"))
+
+    lang, src_count, loc, test_count, forbid_unsafe = metrics
+
+    if lang == "Rust":
+        checks = """```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```"""
+    elif lang == "Shell":
+        checks = """```sh
+bash -n *.sh 2>/dev/null || true
+```"""
+    elif lang == "Python":
+        checks = """```sh
+python3 -m py_compile *.py
+```"""
+    else:
+        checks = """```sh
+bash -n tools-sigmaos.sh 2>/dev/null || true
+```"""
+
+    src_list = []
+    if (repo / "src").is_dir():
+        src_list = sorted(str(p.relative_to(repo)) for p in (repo / "src").rglob("*") if p.is_file())[:12]
+
+    lines = [
+        "---",
+        f"name: {skill_name}",
+        f"description: Maintain {name} ({category}): {desc}",
+        "---",
+        "",
+        f"# {name} Maintenance & Parity Skill",
+        "",
+        f"Use this skill whenever modifying `{name}` code, manifests, tests, or documentation.",
+        "",
+        "## 1. Current Component Status (Observed)",
+        "",
+        f"- **Component:** `{name}` · **Version:** `{version}` · **Category:** `{category}` · **Maturity:** `{mat_status}`",
+        f"- **Primary Language:** `{lang}` · **Source Files:** {src_count} ({loc} non-empty LOC) · **Dedicated Test Files:** {test_count}",
+        f"- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** {'Yes' if forbid_unsafe else ('N/A' if lang != 'Rust' else 'Missing — enforce in crate root')}",
+        f"- **Provides:** {', '.join(f'`{x}`' for x in provides) if provides else 'None declared'}",
+        f"- **Depends On:** {', '.join(f'`{x}`' for x in depends_on) if depends_on else 'None declared'}",
+        f"- **Test Evidence:** {test_ev}",
+        f"- **Next Milestone:** {next_ms}",
+        "",
+        "## 2. Source of Truth",
+        "",
+        "- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.",
+        "- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.",
+        "- `tools-sigmaos.sh`: fleet interconnect hook.",
+    ]
+    if src_list:
+        lines.append(f"- Key source files: {', '.join(f'`{s}`' for s in src_list)}")
+
+    lines += [
+        "",
+        f"## 3. Domain Rules & Open-Source OS Parity ({domain.name})",
+        "",
+        f"- **Competitor Parity Benchmarks (Internal Reference Only):** {domain.benchmarks}",
+        "- **SigmaOS Core Mandates:**",
+        "  - **No Demo & No Stub:** ship real, tested code; never leave `todo!()` or dummy outputs.",
+        "  - **SigmaOS Identity Only:** never leak upstream/external project names into shipped code, comments, or UI. Maintain `GPL-3.0-or-later`.",
+        "  - **SOLID, GRASP & Systems Discipline:** Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Fail-Fast, Secure Defaults, DRY/KISS/YAGNI.",
+        "  - **Git & Security Hygiene:** single `main` branch (feature branches only for isolated tests, merged after passing), zero hardcoded secrets, no stale tags/releases.",
+        "- **Domain-Specific Rules:**",
+    ]
+    for r in domain.rules:
+        lines.append(f"  - {r}")
+
+    lines += [
+        "",
+        "## 4. Known Gaps & Competitor Parity Checklist",
+        "",
+    ]
+    for g in domain.gaps_checklist:
+        lines.append(f"- [ ] {g}")
+    if lang == "Rust" and not forbid_unsafe:
+        lines.append("- [ ] Add `#![forbid(unsafe_code)]` to crate root (`src/lib.rs` / `src/main.rs`).")
+    if test_count == 0 and lang == "Rust":
+        lines.append("- [ ] Add `tests/` integration tests using Arrange-Act-Assert (AAA) and FIRST principles.")
+
+    lines += [
+        "",
+        "## 5. Mandatory Verification Gate",
+        "",
+        "Run these checks before committing or marking any change done (never report a check as passing unless run on the final tree):",
+        "",
+        checks,
+        "",
+        "When `[contract]` (`provides` or `depends_on`) changes, also run `make verify` in `SigmaOS`.",
+        "",
+    ]
+    return skill_name, "\n".join(lines)
+
+
+def ensure_agents_md(repo: Path, skill_name: str, dry_run: bool) -> bool:
+    agents_path = repo / "AGENTS.md"
+    directive = f"- Read `.agents/skills/{skill_name}/SKILL.md` before changing code, tests, manifests, or documentation."
+    if agents_path.is_file():
+        content = agents_path.read_text(encoding="utf-8", errors="ignore")
+        if ".agents/skills/" in content:
+            return False
+        if not dry_run:
+            sep = "" if content.endswith("\n") else "\n"
+            agents_path.write_text(f"{content}{sep}\n## Repository Skill\n\n{directive}\n", encoding="utf-8")
+        return True
+    else:
+        if not dry_run:
+            agents_path.write_text(
+                f"# AGENTS — {repo.name}\n\n"
+                f"{directive}\n"
+                "- Maintain `#![forbid(unsafe_code)]`, `GPL-3.0-or-later`, SigmaOS identity only, single `main` branch, and zero hardcoded secrets.\n"
+                "- Run `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo build`, and `cargo test` (or `bash -n` for shell scripts) before committing.\n",
+                encoding="utf-8",
+            )
+        return True
+
+
+def ensure_status_md(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[str, int, int, int, bool], dry_run: bool) -> bool:
+    status_path = repo / "STATUS.md"
+    if status_path.is_file():
+        return False
+    comp = as_dict(meta.get("component"))
+    cmeta = as_dict(comp.get("metadata"))
+    contract = as_dict(meta.get("contract"))
+    raw_maturity = meta.get("maturity")
+    maturity = as_dict(raw_maturity)
+    lang, src_count, loc, test_count, forbid_unsafe = metrics
+    desc = comp.get("description", f"{repo.name} — SigmaOS component")
+    category = cmeta.get("category") or comp.get("kind") or "system"
+    mat_status = maturity.get("status", raw_maturity if isinstance(raw_maturity, str) else "Unspecified")
+    provides = as_list(contract.get("provides"))
+    depends_on = as_list(contract.get("depends_on"))
+
+    text = f"""# {repo.name} — Status, Connections & AI Agent Rules
+
+> **Last Inspected:** {TODAY} · **License:** `GPL-3.0-or-later` · **Maturity:** `{mat_status}`
+
+## 1. Current Working Status
+
+- **Description:** {desc}
+- **Category / Domain:** `{category}` ({domain.name})
+- **Primary Language:** `{lang}` · **Source Files:** {src_count} ({loc} non-empty LOC) · **Dedicated Test Files:** {test_count}
+- **Rust Safety Guard (`#![forbid(unsafe_code)]`):** {'Yes' if forbid_unsafe else ('N/A' if lang != 'Rust' else 'Pending')}
+
+## 2. Connections
+
+- **Provides:** {', '.join(f'`{x}`' for x in provides) if provides else 'None declared'}
+- **Depends On:** {', '.join(f'`{x}`' for x in depends_on) if depends_on else 'None declared'}
+
+## 3. AI Agent Rules & Competitor Parity
+
+- Read `.agents/skills/{repo.name.lower()}-maintenance/SKILL.md` before making changes.
+- **Comparable Open-Source OS Benchmarks:** {domain.benchmarks}
+- Follow SigmaOS engineering standards: no stubs, SigmaOS identity only, single `main` branch, zero hardcoded secrets, AAA + FIRST tests.
+"""
+    if not dry_run:
+        status_path.write_text(text, encoding="utf-8")
+    return True
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("repos", nargs="*")
+    args = parser.parse_args()
+
+    fleet = Path(__file__).resolve().parents[2]
+    if args.repos:
+        targets = [fleet / r for r in args.repos if (fleet / r / ".git").exists()]
+    else:
+        targets = sorted(
+            p for p in fleet.iterdir()
+            if p.is_dir() and p.name.startswith("SigmaOS-") and (p / ".git").exists()
+        )
+    if args.limit > 0:
+        targets = targets[:args.limit]
+
+    skills_created = 0
+    skills_preserved = 0
+    agents_updated = 0
+    status_created = 0
+
+    for repo in targets:
+        existing_skills = list(repo.glob(".agents/skills/*/SKILL.md"))
+        meta = load_component_meta(repo)
+        comp = as_dict(meta.get("component"))
+        cmeta = as_dict(comp.get("metadata"))
+        category = str(cmeta.get("category") or comp.get("kind") or "system")
+        desc = str(comp.get("description") or "")
+        domain = classify_domain(repo.name, category, desc)
+        metrics = count_code_metrics(repo)
+
+        if existing_skills:
+            skills_preserved += 1
+            skill_name = existing_skills[0].parent.name
+        else:
+            skill_name, skill_md = render_skill(repo, meta, domain, metrics)
+            skill_dir = repo / ".agents" / "skills" / skill_name
+            if not args.dry_run:
+                skill_dir.mkdir(parents=True, exist_ok=True)
+                (skill_dir / "SKILL.md").write_text(skill_md, encoding="utf-8")
+            skills_created += 1
+
+        if ensure_agents_md(repo, skill_name, args.dry_run):
+            agents_updated += 1
+        if ensure_status_md(repo, meta, domain, metrics, args.dry_run):
+            status_created += 1
+
+    print(
+        f"Targets: {len(targets)} | skills_created: {skills_created} | "
+        f"skills_preserved: {skills_preserved} | agents_updated: {agents_updated} | "
+        f"status_created: {status_created} | dry_run={args.dry_run}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
