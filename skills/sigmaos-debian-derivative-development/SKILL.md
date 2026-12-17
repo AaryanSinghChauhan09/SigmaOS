@@ -1,39 +1,93 @@
 ---
 name: sigmaos-debian-derivative-development
-description: Develop and maintain SigmaOS components inspired by Debian Linux and Debian derivatives (LMDE/Mint, Ubuntu, Pop!_OS, Devuan, MX Linux, Tails, Kali) with strict SigmaOS identity, safety, and verification gates.
+description: Develop and maintain SigmaOS components inspired by Debian Linux and Debian derivatives (LMDE/Linux Mint, Ubuntu, Pop!_OS, Devuan, MX Linux, antiX, Tails, Kali, Raspberry Pi OS, PureOS, Parrot, Proxmox) with strict SigmaOS identity, packaging, security, and verification gates.
 ---
 
 # SigmaOS Debian & Derivative-Inspired Component Development Skill
 
-Use this skill when designing, implementing, refactoring, packaging, or maintaining SigmaOS components that draw architectural inspiration from **Debian** (`trixie`/stable) and **Debian derivatives** (LMDE/Linux Mint, Ubuntu, Pop!_OS, Devuan, MX Linux, Tails, Kali).
+Use this skill when designing, implementing, refactoring, packaging, or maintaining SigmaOS components that draw architectural inspiration from **Debian Linux** (`trixie`/stable) and **Debian derivatives/forks** (LMDE/Linux Mint, Ubuntu, Pop!_OS, Devuan, MX Linux, antiX, Tails, Kali, Raspberry Pi OS, PureOS, Parrot, Proxmox).
 
-## 1. Core SigmaOS Mandates (Non-Negotiable)
+---
 
-- **SigmaOS Identity Only:** Never ship upstream distribution names, trademarks, or branding in user-facing UI, CLI output, or shipped code. Maintain `GPL-3.0-or-later`.
-- **No Demo & No Stub:** Upgrade placeholders to real, tested implementations. Enforce `#![forbid(unsafe_code)]` and `#![deny(clippy::all)]` in Rust crates.
-- **Security & Secrets:** Zero hardcoded secrets, tokens, or default passwords. Enforce `0700` config dirs / `0600` state files on Unix, reject path traversal (`/` and `..`) and untrusted symlinks, and fail closed on signature/checksum errors.
-- **Rolling `main` & Repo Hygiene:** Work on `main` (temporary feature branches only for isolated tests, merged after passing). Keep `COMPONENT.toml`, `AGENTS.md`, `.agents/skills/<repo>-maintenance/SKILL.md`, `STATUS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `tools-sigmaos.sh`, `.github/workflows/*.yml`, and `wiki/` synchronized.
+## 1. Non-Negotiable SigmaOS Mandates
 
-## 2. Debian & Derivative Engineering Patterns
+- **SigmaOS Identity Only:** Never ship upstream distribution names, trademarks, or branding in user-facing UI, CLI output, comments, or packaged metadata. Keep external distro names strictly in internal skills, gap matrices, and wiki benchmarks. Maintain `GPL-3.0-or-later`.
+- **No Demo, No Stub, No Unsafe:** Upgrade placeholders to real, tested implementations (`talk is cheap, show me the code`). Rust crates MUST enforce `#![forbid(unsafe_code)]` and `#![deny(clippy::all)]`.
+- **Security & Fail-Closed Defaults:**
+  - Zero hardcoded secrets, tokens, or default passwords; use environment variables or `SigmaOS-secret-manager`.
+  - Enforce `0700` config directories and `0600` secret/state files on Unix.
+  - Validate all paths (reject `/` and `..` traversal, reject untrusted symlinks); use atomic writes (temp file + `fsync` + `rename`) with RAII rollback guards on partial failure.
+  - Fail closed on signature, checksum, authentication, or policy parse errors.
+- **SOLID, GRASP & Systems Discipline:** Apply Single Responsibility, Interface Segregation, Separation of Mechanism & Policy, Law of Demeter, CQS/CQRS, Composition over Inheritance, DRY/KISS/YAGNI, Gall's Law, and Power of Ten.
+- **Rolling `main` & Repo Hygiene:** Work on `main` (temporary feature branches only for isolated tests, merged back after passing; no stale tags/releases). Keep `COMPONENT.toml`, `AGENTS.md`, `.agents/skills/<repo>-maintenance/SKILL.md`, `STATUS.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `SECURITY.md`, `tools-sigmaos.sh`, `.github/workflows/*.yml`, and `wiki/` synchronized.
 
-### 2.1 Debian Core (`dpkg`, `apt`, `debconf`, `mmdebstrap`, `live-build`)
-- **Pinned Suites & Reproducibility:** Pin named releases (e.g., `trixie`, never floating `stable`) and record build manifests (`dpkg-query -W`) and `SOURCE_DATE_EPOCH`.
-- **Archive & Metadata Fidelity:** Support `deb822` `.sources` stanzas, `Contents-<arch>` indices (`-i`, `-l`, `--json`), `dpkg-divert`, `dpkg-buildflags`, `apt-mark` (`auto`/`manual`/`hold`), and `ar`/`tar` (`gzip`/`xz`/`zstd`) archive handling in pure Rust without shelling out unnecessarily.
-- **Signed Overlay Repositories:** Use `signed-by=` keyrings (`/usr/share/keyrings/sigmaos-archive-keyring.gpg`); never use deprecated `apt-key`.
+---
 
-### 2.2 Derivative Inspirations (Adapted to SigmaOS)
-- **LMDE / Linux Mint:** Beginner-friendly live + installable desktop UX, graphical driver & firmware matching (`SigmaOS-mint-drivers`), locale management (`SigmaOS-mintlocale`), ordered USB/image writer (`SigmaOS-mintstick`), security-pocket update filtering (`SigmaOS-apt-mint`), and Btrfs/rsync snapshot rollback (`SigmaOS-timeshift`) without duplicating update/snapshot engines.
-- **Ubuntu & Pop!_OS:** Out-of-the-box hardware/firmware (`firmware-linux`, `firmware-sof-signed`), PipeWire + WirePlumber audio defaults, and recovery/refresh partitions.
-- **Devuan:** Init-freedom and swappable supervision (`systemd`, `OpenRC`, `runit`, `s6`) via `COMPONENT.toml` contracts (`tools-sigmaos.sh`).
-- **Tails:** Ephemeral per-boot live credentials (`sigmaos-live-credentials.service`) held in volatile `/run`, disabled SSH password auth, and `nftables`/`ufw` default-deny inbound firewalling.
-- **MX Linux / antiX:** Lightweight live-USB persistence, snapshot/remaster tooling, and responsive low-overhead system utilities.
+## 2. Debian Core Architecture & Packaging Discipline
 
-### 2.3 Clean-Install & Preseed Discipline
-- Support declarative unattended preseed (`PreseedConfig` in `SigmaOS-live-installer`), UEFI + BIOS firmware detection, LUKS2 encryption, and `--dry-run` safety defaults before any destructive disk operation (`--destructive --confirm-disk DEV`).
+### 2.1 Suite Pinning & Reproducible Builds
+- **Named Releases Only:** Pin explicit codenames (e.g., `trixie`, never floating `stable` or `testing`) in live-build configs, `deb822` sources, and overlay suites (`trixie-sigmaos`).
+- **Deterministic Build Provenance:** Record `SOURCE_DATE_EPOCH`, `snapshot.debian.org` timestamp (when pinned), `dpkg-query -W`, and `apt-cache policy` manifests alongside generated images/packages. Eliminate timestamp nondeterminism in `ar`/`tar`/squashfs/`xorriso` outputs.
+- **No Forked Core Packages:** Follow the minimal-overlay rule (`SigmaOS-pkgs-deb` / `trixie-sigmaos`): ship SigmaOS tools and meta-packages (`Depends`/`Recommends`) without forking upstream base packages or holding back security updates.
 
-## 3. Verification & Fleet Sync Gate
+### 2.2 Clean-Room Packaging & Debian QA Gates
+- **Standard `debian/` Layout:** Maintain valid `debian/control`, `debian/changelog` (`dpkg-parsechangelog`-clean, `UNRELEASED` → codename + urgency via `SigmaOS-changelog`), `debian/rules` (`dh`, compat ≥ 13), and DEP-5 `debian/copyright`.
+- **Isolated Chroot Builds:** Build `.deb` packages in clean chroots (`sbuild` / `pbuilder` / `SigmaOS-mmdebstrap`), never relying on dirty host state.
+- **Mandatory Packaging QA Gates:**
+  - `lintian` (treat errors as hard build failures).
+  - `piuparts` (verify clean install, upgrade from previous point release, and purge without leftover files).
+  - `autopkgtest` (smoke-test every shipped CLI for `--help`, `--json`, deterministic exit codes, and failure paths).
 
-Before marking any change done (never report a check as passing unless run on the final tree):
+### 2.3 Archive, Metadata & Tooling Fidelity
+- **`deb822` & Signed Keyrings:** Use `.sources` (`deb822`) stanzas preserving field ordering and continuation-line folding (` ` / `\t`). Always use `signed-by=/usr/share/keyrings/sigmaos-archive-keyring.gpg`; **never** use deprecated `apt-key`.
+- **Pure-Rust Archive & Index Handling:** Parse and emit `ar` + `tar` (`gzip`/`xz`/`zstd`) `.deb` archives, synthesize `MD5sum`/`SHA1`/`SHA256`/`Size` fields for `Packages`/`Sources`/`Release`/`InRelease`, index `Contents-<arch>`, and support `dpkg-divert` (`--local` / `--package`), `update-alternatives`, `dpkg-buildflags`, `apt-mark` (`auto`/`manual`/`hold`), and Debian override files (`<pkg> <priority> <section> [<maintainer>]`, including `old => new` rewrites) without brittle shell pipelines.
+- **Overlay Repository Discipline:** Manage `trixie-sigmaos` via `reprepro`/`aptly` pipelines (`incoming` → `lintian` → GPG-signed `InRelease`) with documented key custody (offline master key, scoped CI signing subkey).
+
+---
+
+## 3. Derivative-Inspired Engineering Patterns (Adapted to SigmaOS)
+
+| Inspiration | Pattern & Architectural Guidance for SigmaOS | Primary SigmaOS Components |
+|---|---|---|
+| **LMDE / Linux Mint** | Beginner-friendly live + installable desktop UX; graphical modalias/PCI/USB/DKMS/firmware driver matching; locale/input-method setup; ordered USB image writer; security-pocket / risk-filtered updates; Btrfs/rsync pre-update snapshots without duplicating `SigmaOS-update`. | `SigmaOS-welcome`, `SigmaOS-mint-drivers`, `SigmaOS-mintlocale`, `SigmaOS-mintstick`, `SigmaOS-apt-mint`, `SigmaOS-timeshift` |
+| **Ubuntu & Pop!_OS** | Out-of-the-box hardware enablement (`firmware-linux`, `firmware-sof-signed`), PipeWire + WirePlumber audio defaults (never legacy PulseAudio), laptop power/thermal profiles, and recovery/refresh partition workflows. | `SigmaOS-ISO`, `SigmaOS-udev`, `SigmaOS-live-installer`, `SigmaOS-doctor` |
+| **Devuan** | Init-freedom & strict separation of supervision mechanism from service policy; maintain swappable init contracts (`systemd`, `OpenRC`, `runit`, `s6`) in `COMPONENT.toml` and `tools-sigmaos.sh` without hardcoding PID-1 assumptions. | `SigmaOS-systemd`, `SigmaOS-openrc`, `SigmaOS-runit`, `SigmaOS-s6` |
+| **Tails & Parrot** | Ephemeral per-boot live credentials (`sigmaos-live-credentials.service`) held only in volatile `/run`, locked root, disabled SSH password auth, AppArmor enforcement, and `nftables`/`ufw` default-deny inbound firewalling. | `SigmaOS-ISO`, `SigmaOS-apparmor`, `SigmaOS-ufw`, `SigmaOS-nftables` |
+| **MX Linux / antiX** | Lightweight live-USB persistence, deterministic snapshot/remaster tooling, and responsive low-memory streaming utilities that avoid unbounded allocations. | `SigmaOS-ISO`, `SigmaOS-live-installer`, `SigmaOS-timeshift` |
+| **Kali** | Curated task/meta-package composition (`Depends`/`Recommends` only) and isolated least-privilege / sandboxed execution for diagnostic and security utilities. | `SigmaOS-pkgs`, `SigmaOS-apparmor`, `SigmaOS-doctor` |
+| **Raspberry Pi OS / Armbian & PureOS** | Multi-arch rootfs bootstrapping (`amd64`, `arm64`, `armhf`, `riscv64`) via `qemu-*-static` user-mode staging when host != target arch, plus clean separation of `main` vs `non-free-firmware` toggles. | `SigmaOS-mmdebstrap`, `SigmaOS-dpkg`, `SigmaOS-live-installer` |
+| **Proxmox** | Declarative QEMU/KVM, ZFS/Btrfs storage pools, and container/VM lifecycle contracts with pre-flight disk-space, mount, and quota validation. | `SigmaOS-qemu`, `SigmaOS-btrfs`, `SigmaOS-zfs` |
+
+---
+
+## 4. Canonical Component Map (Add Code Here — Avoid Fragmentation)
+
+Always extend existing canonical repositories rather than creating duplicate tools:
+
+- **Low-level `.deb` & build flags:** `SigmaOS-dpkg`, `SigmaOS-dpkg-deb`, `SigmaOS-dpkg-buildflags`, `SigmaOS-dpkg-divert`
+- **APT & repository metadata:** `SigmaOS-apt`, `SigmaOS-apt-file`, `SigmaOS-apt-mark`, `SigmaOS-apt-mint`, `SigmaOS-debconf`
+- **Rootfs, ISO & installation:** `SigmaOS-mmdebstrap`, `SigmaOS-live-installer`, `SigmaOS-ISO`
+- **Hardware, desktop polish & snapshots:** `SigmaOS-udev`, `SigmaOS-mint-drivers`, `SigmaOS-mintlocale`, `SigmaOS-mintstick`, `SigmaOS-timeshift`, `SigmaOS-welcome`, `SigmaOS-doctor`
+- **Changelog & release hygiene:** `SigmaOS-changelog` (supports both rolling JSON and `dpkg-parsechangelog`-valid `debian/changelog` output)
+
+---
+
+## 5. Clean-Install, Preseed & Testing Discipline
+
+### 5.1 Installer & Disk-Safety Rules
+- Support declarative unattended preseed (`PreseedConfig` in `SigmaOS-live-installer`), automatic UEFI + BIOS firmware detection, LUKS2 encryption, and guided/manual partitioning.
+- **Dry-Run Default:** Destructive disk/partition/flash operations MUST default to non-destructive `--dry-run` inspection and require explicit confirmation flags (`--destructive --confirm-disk DEV`).
+- **Credential Hygiene:** Never copy live-session credentials to the installed target; enforce fresh user creation or locked-root + explicit provisioning.
+
+### 5.2 CLI Parity & FIRST + AAA Testing
+- Maintain consistent CLI flags across tools: `-h`/`--help`, `--json`, `--dry-run`, `-a`/`--arch`, and deterministic exit codes; keep library logic (`src/lib.rs`) decoupled from CLI parsing (`src/main.rs`).
+- Every repo MUST provide unit tests and `tests/` CLI integration tests following **Arrange-Act-Assert (AAA)** and **FIRST** principles, including negative/failure-path tests (malformed `deb822`, bad checksums, path traversal, symlink rejection, missing args).
+
+---
+
+## 6. Mandatory Verification & Fleet Sync Gate
+
+Before committing or reporting any change as complete (never claim a check passes unless run on the final tree):
 
 ```sh
 cargo fmt --all -- --check
@@ -42,7 +96,7 @@ cargo build
 cargo test --offline
 ```
 
-For shell/ISO changes:
+For shell / ISO / live-build changes:
 
 ```sh
 bash -n scripts/*.sh scripts/ci/*.sh
@@ -50,4 +104,6 @@ bash scripts/ci/hygiene-checks.sh
 bash scripts/build_debian_live.sh --validate-only
 ```
 
-For registry/contract changes (`[contract]` `provides` or `depends_on`), run `make verify` in `SigmaOS` and sync `SigmaOS.wiki.git`.
+For `[contract]` (`provides` / `depends_on`) or `SigmaOS` control-plane changes:
+- Run `make verify` in `SigmaOS`.
+- Sync `STATUS.md`, `COMPONENT.toml`, `CHANGELOG.md`, and `SigmaOS.wiki.git` before pushing to `origin/main`.
