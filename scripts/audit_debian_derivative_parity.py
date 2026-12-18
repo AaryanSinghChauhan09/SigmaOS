@@ -142,6 +142,21 @@ def check_iso_debian_profile(fleet_root: Path) -> list[CheckResult]:
             str(unattended_cfg.relative_to(iso_dir)) if unattended_ok else "missing 50sigmaos-unattended-upgrades",
         )
     )
+
+    pkgs_overlay = fleet_root / "SigmaOS-pkgs" / "debian" / "sigmaos-meta" / "debian" / "control"
+    pkgs_dist = fleet_root / "SigmaOS-pkgs" / "debian" / "conf" / "distributions"
+    overlay_ok = (
+        pkgs_overlay.is_file()
+        and pkgs_dist.is_file()
+        and "Codename: trixie-sigmaos" in pkgs_dist.read_text(encoding="utf-8", errors="ignore")
+    )
+    results.append(
+        CheckResult(
+            "SigmaOS-pkgs ships trixie-sigmaos deb overlay",
+            overlay_ok,
+            "debian/sigmaos-meta + conf/distributions" if overlay_ok else "missing trixie-sigmaos overlay",
+        )
+    )
     return results
 
 
