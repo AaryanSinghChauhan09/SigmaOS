@@ -36,6 +36,7 @@ CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
     "SigmaOS-daemon-apt",
     "SigmaOS-debconf",
     "SigmaOS-mmdebstrap",
+    "SigmaOS-reprepro",
     "SigmaOS-live-installer",
     "SigmaOS-mint-drivers",
     "SigmaOS-mint-encryption-tool",
