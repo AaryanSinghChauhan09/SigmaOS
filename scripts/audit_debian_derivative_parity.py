@@ -35,8 +35,12 @@ CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
     "SigmaOS-apt-mint",
     "SigmaOS-daemon-apt",
     "SigmaOS-debconf",
+    "SigmaOS-debhelper",
     "SigmaOS-mmdebstrap",
+    "SigmaOS-needrestart",
+    "SigmaOS-preseed",
     "SigmaOS-reprepro",
+    "SigmaOS-tasksel",
     "SigmaOS-live-installer",
     "SigmaOS-mint-drivers",
     "SigmaOS-mint-encryption-tool",
@@ -141,6 +145,16 @@ def check_iso_debian_profile(fleet_root: Path) -> list[CheckResult]:
             "ISO Debian profile configures unattended security updates",
             unattended_ok,
             str(unattended_cfg.relative_to(iso_dir)) if unattended_ok else "missing 50sigmaos-unattended-upgrades",
+        )
+    )
+
+    preseed_cfg = debian_live_dir / "config" / "includes.installer" / "preseed.cfg"
+    preseed_ok = preseed_cfg.is_file() and "unattended-upgrades" in preseed_cfg.read_text(encoding="utf-8", errors="ignore")
+    results.append(
+        CheckResult(
+            "ISO Debian profile ships installer preseed.cfg",
+            preseed_ok,
+            str(preseed_cfg.relative_to(iso_dir)) if preseed_ok else "missing includes.installer/preseed.cfg",
         )
     )
 
