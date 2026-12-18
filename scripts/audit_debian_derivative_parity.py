@@ -116,6 +116,29 @@ def check_iso_debian_profile(fleet_root: Path) -> list[CheckResult]:
             str(cred_service[0].relative_to(iso_dir)) if cred_service else "missing sigmaos-live-credentials.service",
         )
     )
+
+    deb822_sources = debian_live_dir / "config" / "includes.chroot" / "etc" / "apt" / "sources.list.d" / "sigmaos-debian-trixie.sources"
+    deb822_ok = False
+    if deb822_sources.is_file():
+        stxt = deb822_sources.read_text(encoding="utf-8", errors="ignore")
+        deb822_ok = "Suites: trixie trixie-updates" in stxt and "trixie-security" in stxt and "Signed-By:" in stxt
+    results.append(
+        CheckResult(
+            "ISO Debian profile ships deb822 trixie + security sources",
+            deb822_ok,
+            str(deb822_sources.relative_to(iso_dir)) if deb822_ok else "missing or invalid deb822 trixie sources",
+        )
+    )
+
+    unattended_cfg = debian_live_dir / "config" / "includes.chroot" / "etc" / "apt" / "apt.conf.d" / "50sigmaos-unattended-upgrades"
+    unattended_ok = unattended_cfg.is_file() and 'Automatic-Reboot "false"' in unattended_cfg.read_text(encoding="utf-8", errors="ignore")
+    results.append(
+        CheckResult(
+            "ISO Debian profile configures unattended security updates",
+            unattended_ok,
+            str(unattended_cfg.relative_to(iso_dir)) if unattended_ok else "missing 50sigmaos-unattended-upgrades",
+        )
+    )
     return results
 
 
