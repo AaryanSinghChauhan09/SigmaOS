@@ -46,18 +46,18 @@ Use this skill when designing, implementing, refactoring, packaging, or maintain
 
 ---
 
-## 3. Derivative-Inspired Engineering Patterns (Adapted to SigmaOS)
+## 3. SigmaOS Subsystem Engineering Patterns (No External Origin Mapping)
 
-| Inspiration | Pattern & Architectural Guidance for SigmaOS | Primary SigmaOS Components |
-|---|---|---|
-| **LMDE / Linux Mint** | Beginner-friendly live + installable desktop UX; graphical modalias/PCI/USB/DKMS/firmware driver matching; locale/input-method setup; ordered USB image writer; security-pocket / risk-filtered updates; Btrfs/rsync pre-update snapshots without duplicating `SigmaOS-update`. | `SigmaOS-welcome`, `SigmaOS-mint-drivers`, `SigmaOS-mintlocale`, `SigmaOS-mintstick`, `SigmaOS-apt-mint`, `SigmaOS-timeshift` |
-| **Ubuntu & Pop!_OS** | Out-of-the-box hardware enablement (`firmware-linux`, `firmware-sof-signed`), PipeWire + WirePlumber audio defaults (never legacy PulseAudio), laptop power/thermal profiles, and recovery/refresh partition workflows. | `SigmaOS-ISO`, `SigmaOS-udev`, `SigmaOS-live-installer`, `SigmaOS-doctor` |
-| **Devuan** | Init-freedom & strict separation of supervision mechanism from service policy; maintain swappable init contracts (`systemd`, `OpenRC`, `runit`, `s6`) in `COMPONENT.toml` and `tools-sigmaos.sh` without hardcoding PID-1 assumptions. | `SigmaOS-systemd`, `SigmaOS-openrc`, `SigmaOS-runit`, `SigmaOS-s6` |
-| **Tails & Parrot** | Ephemeral per-boot live credentials (`sigmaos-live-credentials.service`) held only in volatile `/run`, locked root, disabled SSH password auth, AppArmor enforcement, and `nftables`/`ufw` default-deny inbound firewalling. | `SigmaOS-ISO`, `SigmaOS-apparmor`, `SigmaOS-ufw`, `SigmaOS-nftables` |
-| **MX Linux / antiX** | Lightweight live-USB persistence, deterministic snapshot/remaster tooling, and responsive low-memory streaming utilities that avoid unbounded allocations. | `SigmaOS-ISO`, `SigmaOS-live-installer`, `SigmaOS-timeshift` |
-| **Kali** | Curated task/meta-package composition (`Depends`/`Recommends` only) and isolated least-privilege / sandboxed execution for diagnostic and security utilities. | `SigmaOS-pkgs`, `SigmaOS-apparmor`, `SigmaOS-doctor` |
-| **Raspberry Pi OS / Armbian & PureOS** | Multi-arch rootfs bootstrapping (`amd64`, `arm64`, `armhf`, `riscv64`) via `qemu-*-static` user-mode staging when host != target arch, plus clean separation of `main` vs `non-free-firmware` toggles. | `SigmaOS-mmdebstrap`, `SigmaOS-dpkg`, `SigmaOS-live-installer` |
-| **Proxmox** | Declarative QEMU/KVM, ZFS/Btrfs storage pools, and container/VM lifecycle contracts with pre-flight disk-space, mount, and quota validation. | `SigmaOS-qemu`, `SigmaOS-btrfs`, `SigmaOS-zfs` |
+Describe and implement every capability as a native SigmaOS subsystem; never add comments, metadata, or docs that attribute a component to an external distribution:
+
+- **Desktop & Hardware Polish:** Beginner-friendly live + installable desktop UX; graphical modalias/PCI/USB/DKMS/firmware driver matching; locale/input-method setup; ordered USB image writer; security-pocket / risk-filtered updates; Btrfs/rsync pre-update snapshots without duplicating `SigmaOS-update`.
+- **Hardware Enablement & Audio:** Out-of-the-box firmware (`firmware-linux`, `firmware-sof-signed`), PipeWire + WirePlumber audio defaults (never legacy PulseAudio), laptop power/thermal profiles, and recovery/refresh partition workflows.
+- **Init-Freedom & Mechanism/Policy Separation:** Decouple process supervision mechanism from service policy; maintain swappable init contracts (`systemd`, `OpenRC`, `runit`, `s6`) in `COMPONENT.toml` and `tools-sigmaos.sh` without hardcoding PID-1 assumptions.
+- **Ephemeral Live Hardening:** Per-boot live credentials (`sigmaos-live-credentials.service`) held only in volatile `/run`, locked root, disabled SSH password auth, AppArmor enforcement, and `nftables`/`ufw` default-deny inbound firewalling.
+- **Low-Overhead Live Persistence & Remastering:** Lightweight live-USB persistence, deterministic snapshot/remaster tooling, and responsive low-memory streaming utilities that avoid unbounded allocations.
+- **Isolated Diagnostic & Security Tooling:** Curated task/meta-package composition (`Depends`/`Recommends` only) and isolated least-privilege / sandboxed execution for diagnostic and security utilities.
+- **Multi-Arch Rootfs & Firmware Separation:** Cross-architecture rootfs bootstrapping (`amd64`, `arm64`, `armhf`, `riscv64`) via `qemu-*-static` user-mode staging when host != target arch, plus clean separation of `main` vs `non-free-firmware` toggles.
+- **Virtualization & Storage Pools:** Declarative QEMU/KVM, ZFS/Btrfs storage pools, and container/VM lifecycle contracts with pre-flight disk-space, mount, and quota validation.
 
 ---
 

@@ -183,6 +183,15 @@ def check_component_repo(repo_dir: Path) -> CheckResult:
         if not (repo_dir / "tests").is_dir() or not any((repo_dir / "tests").iterdir()):
             missing.append("tests/")
 
+    origin_hints = ("inspired by linux mint", "linux mint timeshift", "linux mint repos", "ubuntu/mint-family")
+    for doc in ("COMPONENT.toml", "README.md", "STATUS.md"):
+        p = repo_dir / doc
+        if p.is_file():
+            low = p.read_text(encoding="utf-8", errors="ignore").lower()
+            for hint in origin_hints:
+                if hint in low:
+                    missing.append(f"origin hint {hint!r} in {doc}")
+
     if missing:
         return CheckResult(name, False, f"missing/invalid: {', '.join(missing)}")
     return CheckResult(name, True, "compliant")
