@@ -17401,7 +17401,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-sigma-system"
-description = "GitHub repository has no published branch; component scope remains unclassified."
+description = "SigmaOS sigma-system - modular Rust crate for the SigmaOS system"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sigma-system"
 engine = "sigmaos_component"
 category = "System Services"
