@@ -90,6 +90,9 @@ DOMAINS: dict[str, DomainSpec] = {
             "Enforce `0700` config directories and `0600` secret/state files on Unix; reject symlinks on sensitive reads/writes.",
             "Fail closed on authentication, permission, TLS/crypto, or policy parsing errors; default to `nftables`/`ufw` inbound deny.",
             "Sanitize all untrusted inputs and redact secrets from logs and error messages.",
+            "Ship debug/verbose modes opt-in only — production defaults have debugging disabled and no debug endpoints exposed.",
+            "Scope credentials for personal databases and cloud storage to the minimum required resource; never embed account-wide or wildcard keys.",
+            "Validate and fail closed on credential-bearing inputs; never log or echo secrets, tokens, or connection strings.",
         ),
         gaps_checklist=(
             "Add deterministic negative tests for unauthorized access, malformed tokens, and symlink rejection.",
