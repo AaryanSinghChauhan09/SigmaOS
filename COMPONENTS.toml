@@ -17102,16 +17102,6 @@ visibility = "public"
 depends_on = []
 
 [[component]]
-name = "SigmaOS-probe-delete-me"
-description = "GitHub repository has no published branch; component scope remains unclassified."
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-probe-delete-me"
-engine = "test_probe"
-category = "Testing"
-language = "unknown"
-visibility = "public"
-depends_on = []
-
-[[component]]
 name = "SigmaOS-procmail"
 description = "No GitHub description is set; component scope remains unclassified."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-procmail"
