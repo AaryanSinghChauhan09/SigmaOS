@@ -28,6 +28,8 @@ __pycache__/
 !README.md
 !CONTRIBUTING.md
 !AGENTS.md
+!SECURITY.md
+!CODE_OF_CONDUCT.md
 *.txt
 !docs/thread-manager.md
 !wiki/thread-manager.md
