@@ -8,6 +8,12 @@ Central sovereign operating system umbrella repository linking all ecosystem com
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
+SigmaOS ships on two base tracks: Arch-derived (pacman/libalpm) and
+Debian-derived (trixie via live-build + d-i preseed + `trixie-sigmaos`
+apt overlay). The Debian-edition release gate lives in `STATUS.md`
+("Debian-edition readiness"); per-component gates are in each repo's
+`STATUS.md` §4.1a.
+
 ## Component Contract
 
 See `COMPONENT.toml` for the machine-readable contract (`provides`,
