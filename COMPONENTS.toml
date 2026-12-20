@@ -45763,3 +45763,134 @@ visibility = "public"
 depends_on = []
 provides = ["dpkg-architecture", "sigmaos-dpkg-architecture"]
 note = "The SigmaOS library exposes architecture mapping helpers used by SigmaOS-dpkg-shlibs; 6 integration tests and fmt/build/test/Clippy gates pass."
+
+[[component]]
+name = "SigmaOS-pathchk"
+description = "pathchk(1)-compatible file name validity checker"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pathchk"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["pathchk"]
+
+[[component]]
+name = "SigmaOS-nproc"
+description = "nproc(1)-compatible processing unit counter"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-nproc"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["nproc"]
+
+[[component]]
+name = "SigmaOS-uname"
+description = "uname(1)-compatible system information printer"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-uname"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["uname"]
+
+[[component]]
+name = "SigmaOS-pwd"
+description = "pwd(1)-compatible print working directory"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pwd"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["pwd"]
+
+[[component]]
+name = "SigmaOS-sleep"
+description = "sleep(1)-compatible pause-for-interval tool"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sleep"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["sleep"]
+
+[[component]]
+name = "SigmaOS-basenc"
+description = "basenc(1)-compatible base32/base64-family encoder/decoder"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-basenc"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["basenc"]
+
+[[component]]
+name = "SigmaOS-chfn"
+description = "chfn(1)-compatible finger information changer"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-chfn"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["chfn"]
+
+[[component]]
+name = "SigmaOS-runcon"
+description = "runcon(1)-compatible run command with SELinux context"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-runcon"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["runcon"]
+
+[[component]]
+name = "SigmaOS-stdbuf"
+description = "stdbuf(1)-compatible stdio buffering setup"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-stdbuf"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["stdbuf"]
+
+[[component]]
+name = "SigmaOS-base32"
+description = "base32(1)-compatible RFC 4648 base32 encoder/decoder"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-base32"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["base32"]
+
+[[component]]
+name = "SigmaOS-kernel-arch"
+description = "SigmaOS kernel meta-component: installs linux from the SigmaOS repository and applies default SigmaOS boot parameters"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-arch"
+engine = "kernel_modules"
+category = "System Services"
+language = "unknown"
+inspirations = "Arch Linux"
+visibility = "public"
+depends_on = []
