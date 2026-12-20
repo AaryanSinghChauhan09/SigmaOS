@@ -432,10 +432,13 @@ def domain_rules(category: str, component_name: str = "") -> str:
     cat_lower = category.lower()
     name_lower = component_name.lower()
     # Match Debian-related repos by component name keywords (most specific)
-    debian_keywords = ("dpkg", "apt", "debconf", "mmdebstrap", "live-installer",
-                       "debian", "iso", "preseed", "trixie", "reprepro",
-                       "live-build", "installer-config")
-    if any(k in name_lower for k in debian_keywords):
+    debian_keywords = ("dpkg", "apt", "debconf", "mmdebstrap", "debootstrap",
+                       "live-installer", "debian", "iso", "preseed", "trixie",
+                       "reprepro", "live-build", "installer-config", "dget",
+                       "debhelper", "uscan", "piuparts", "lintian", "sbuild",
+                       "pbuilder", "aptly")
+    if any(re.search(r"(?<![a-z])" + re.escape(k) + r"(?![a-z])", name_lower)
+           for k in debian_keywords):
         return DOMAIN_RULES["debian"]
     # Exact key match first (by category)
     for key in DOMAIN_RULES:
