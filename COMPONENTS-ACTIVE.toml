@@ -40,6 +40,9 @@ language = "rust"
 visibility = "public"
 depends_on = []
 provides = ["kernel", "scheduler", "vfs", "syscall-gate", "memory"]
+swap_category = "kernel"
+swap_role = "variant"
+swap_default = true
 
 # ── Tier 1: system services ──────────────────────────────────────────────────
 [[component]]
@@ -52,6 +55,9 @@ language = "rust"
 visibility = "public"
 depends_on = ["SigmaOS-kernel"]
 provides = ["init", "service-management"]
+swap_category = "init"
+swap_role = "variant"
+swap_default = true
 
 [[component]]
 name = "SigmaOS-network"
@@ -86,6 +92,9 @@ language = "rust"
 visibility = "public"
 depends_on = ["SigmaOS-kernel", "SigmaOS-system"]
 provides = ["wayland-compositor", "desktop-shell"]
+swap_category = "desktop-environment"
+swap_role = "variant"
+swap_default = true
 
 [[component]]
 name = "SigmaOS-live-installer"
@@ -130,6 +139,9 @@ language = "rust"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["package-catalog", "dependency-planning", "package-metadata"]
+swap_category = "package-manager"
+swap_role = "variant"
+swap_default = true
 
 [[component]]
 name = "SigmaOS-compress"
@@ -274,6 +286,9 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sigmaconfigmanager", "sigmaconfig"]
+swap_category = "configuration"
+swap_role = "variant"
+swap_default = true
 
 [[component]]
 name = "SigmaOS-resource"
@@ -1258,6 +1273,9 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sigmasystemd"]
+swap_category = "init"
+swap_role = "variant"
+swap_default = false
 
 [[component]]
 name = "SigmaOS-parted"

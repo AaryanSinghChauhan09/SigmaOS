@@ -1,0 +1,334 @@
+# SigmaOS Swappable Component Manifest (SWAP.toml)
+#
+# Defines all swappable component categories and their available variants.
+# Each category defines a contract interface that all variants must implement.
+# Variants can be swapped at build/deploy time via `sigma_hub.sh swap`.
+#
+# Format:
+#   [[swap_category]]
+#     name = "<category-name>"
+#     description = "<human-readable description>"
+#     contract = "<interface-contract-name>"
+#     default = "<default-variant-component>"
+#     required = <true|false>
+#
+#   [[swap_category.variant]]
+#     component = "SigmaOS-<component-name>"
+#     version = "<version-constraint>"
+#     description = "<variant description>"
+#     default = <true|false>
+#     conflicts = ["<other-variant-component>", ...]
+#     requires = ["<other-category>:<variant-component>", ...]
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# KERNEL
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "kernel"
+description = "OS kernel core: scheduler, VFS, syscall gate, memory management"
+contract = "kernel-interface"
+default = "SigmaOS-kernel"
+required = true
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel"
+description = "SigmaOS monolithic kernel core (scheduler, VFS, syscall gate, memory)"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel-vanilla"
+description = "Vanilla Linux kernel build for SigmaOS"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel-hardened"
+description = "Hardened Linux kernel with security-focused configuration"
+default = false
+conflicts = ["SigmaOS-kernel-realtime"]
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel-lts"
+description = "Long-term support Linux kernel for stability-focused deployments"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel-rt"
+description = "Real-time Linux kernel for low-latency workloads"
+default = false
+conflicts = ["SigmaOS-kernel-hardened"]
+
+[[swap_category.variant]]
+component = "SigmaOS-kernel-xnu"
+description = "XNU kernel variant (Darwin/macOS-compatible)"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# INIT SYSTEM
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "init"
+description = "Init system: process supervision, service management, boot sequencing"
+contract = "init-interface"
+default = "SigmaOS-system"
+required = true
+
+[[swap_category.variant]]
+component = "SigmaOS-system"
+description = "SigmaOS native init system (service management, resource management)"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-systemd"
+description = "systemd init system with unit management and dependency ordering"
+default = false
+requires = ["bootloader:SigmaOS-systemd-boot"]
+
+[[swap_category.variant]]
+component = "SigmaOS-openrc"
+description = "OpenRC init system (Gentoo-style dependency-based init)"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-runit"
+description = "runit init system with service supervision and runlevels"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-s6-supervision"
+description = "s6 supervision suite for process and service management"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# DISPLAY SERVER
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "display"
+description = "Display server: Wayland compositor or X11 server"
+contract = "display-interface"
+default = "SigmaOS-desktop"
+required = false
+
+[[swap_category.variant]]
+component = "SigmaOS-desktop"
+description = "SigmaOS Wayland compositor shell (Hyprland-based live desktop configs)"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-sway"
+description = "Sway Wayland compositor (i3-compatible configuration)"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-river"
+description = "River dynamic Wayland compositor"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-xorg-server"
+description = "Xorg X11 server with legacy application support"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# DESKTOP ENVIRONMENT
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "desktop-environment"
+description = "Desktop environment: shell, panels, settings, integrated apps"
+contract = "desktop-interface"
+default = "SigmaOS-desktop"
+required = false
+
+[[swap_category.variant]]
+component = "SigmaOS-desktop"
+description = "SigmaOS desktop environment (Wayland compositor + shell primitives)"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-deskland"
+description = "Web browser-based desktop environment clone"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-cinnamon-desktop"
+description = "Cinnamon desktop environment integration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-kde-plasma"
+description = "KDE Plasma desktop environment integration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-gnome"
+description = "GNOME desktop environment integration"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# WINDOW MANAGER
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "window-manager"
+description = "Window manager: tiling, stacking, or dynamic window management"
+contract = "wm-interface"
+default = "SigmaOS-hyprland"
+required = false
+
+[[swap_category.variant]]
+component = "SigmaOS-hyprland"
+description = "Hyprland dynamic Wayland compositor/window manager"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-sway"
+description = "Sway i3-compatible Wayland compositor"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-i3"
+description = "i3 tiling window manager (X11/Wayland via XWayland)"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-river"
+description = "River dynamic Wayland compositor"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-labwc"
+description = "labwc Wayland compositor (Openbox-like configuration)"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# PACKAGE MANAGER
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "package-manager"
+description = "Package manager: install, remove, update, dependency resolution"
+contract = "package-manager-interface"
+default = "SigmaOS-packages"
+required = true
+
+[[swap_category.variant]]
+component = "SigmaOS-packages"
+description = "SigmaOS native package catalog and dependency planner"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-pacman"
+description = "Pacman package manager (Arch-style) wrapper"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-apt"
+description = "APT package manager (Debian-style) wrapper"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-dnf"
+description = "DNF package manager (Fedora/RHEL-style) wrapper"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-nix"
+description = "Nix declarative package manager"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-zypper"
+description = "Zypper package manager (openSUSE-style) wrapper"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# BOOTLOADER
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "bootloader"
+description = "Bootloader: GRUB, systemd-boot, Limine, etc."
+contract = "bootloader-interface"
+default = "SigmaOS-grub"
+required = true
+
+[[swap_category.variant]]
+component = "SigmaOS-grub"
+description = "GNU GRUB bootloader with configuration and boot entry management"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-systemd-boot"
+description = "systemd-boot (formerly gummiboot) EFI boot manager"
+default = false
+requires = ["init:SigmaOS-systemd"]
+
+[[swap_category.variant]]
+component = "SigmaOS-limine"
+description = "Limine bootloader with advanced features"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# CONFIGURATION / DOTFILES
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "configuration"
+description = "Configuration management: declarative config, dotfiles, system state"
+contract = "configuration-interface"
+default = "SigmaOS-config"
+required = false
+
+[[swap_category.variant]]
+component = "SigmaOS-config"
+description = "SigmaOS declarative system configurator"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-nixos-configuration"
+description = "NixOS-style declarative system configuration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-dots-configuration"
+description = "Dotfiles manager (dots-style) for user configuration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-declarative-operating-system-configuration"
+description = "Declarative operating system configuration framework"
+default = false
+
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+# SOFTWARE PACKAGES (APPLICATIONS)
+# ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+[[swap_category]]
+name = "software-packages"
+description = "Application software packages: office, creative, development, etc."
+contract = "software-package-interface"
+default = "SigmaOS-office"
+required = false
+
+[[swap_category.variant]]
+component = "SigmaOS-office"
+description = "SigmaOS unified productivity suite (office applications)"
+default = true
+
+[[swap_category.variant]]
+component = "SigmaOS-libreoffice"
+description = "LibreOffice productivity suite integration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-onlyoffice"
+description = "OnlyOffice document suite integration"
+default = false
+
+[[swap_category.variant]]
+component = "SigmaOS-craft-suite"
+description = "SigmaOS craft suite (vector, photo, video, 3D, CAD)"
+default = false

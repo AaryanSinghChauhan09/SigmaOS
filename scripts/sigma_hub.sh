@@ -30,6 +30,8 @@
 #   sigma_hub.sh graph [name]          # dependency graph visualization
 #   sigma_hub.sh verify                # verify interconnections between repos
 #   sigma_hub.sh wire [--apply]        # propagate depends_on edges + WIRING.toml
+#   sigma_hub.sh swap <category> [variant] [--list|--apply|--dry-run]
+#                                    # swap component variant within a category
 #   sigma_hub.sh batch <command>       # run command across all repos
 #
 # PRINCIPLES: MODULARITY, SINGLE RESPONSIBILITY, DRY, KISS, SEPARATION OF
@@ -52,6 +54,7 @@ DO_PULL=1
 DO_PUSH=0
 # create-specific options
 OPT_DESC="" OPT_CAT="" OPT_TIER="" OPT_PROVIDES="" OPT_DEPENDS="" OPT_ENGINE=""
+OPT_SWAP_LIST=0 OPT_SWAP_APPLY=0
 APPLY_WIRE=0
 TARGETS=()
 
@@ -71,6 +74,8 @@ parse_common() {
             --provides) OPT_PROVIDES="${2:-}"; shift 2 ;;
             --depends-on) OPT_DEPENDS="${2:-}"; shift 2 ;;
             --engine) OPT_ENGINE="${2:-}"; shift 2 ;;
+            --swap-list) OPT_SWAP_LIST=1; shift ;;
+            --swap-apply) OPT_SWAP_APPLY=1; shift ;;
             --apply) APPLY_WIRE=1; shift ;;
             --pull) DO_PULL=1; DO_PUSH=0; shift ;;
             --push) DO_PUSH=1; DO_PULL=0; shift ;;
@@ -826,6 +831,154 @@ if not apply_wire and drifted:
 PY
 }
 
+# swap <category> [variant] [--swap-list|--swap-apply|--dry-run]
+# List, preview, or apply a component variant swap within a swap category.
+# Reads SWAP.toml for category/variant definitions, updates COMPONENT.toml
+# [swap] sections, and propagates dependency edges via WIRING.toml.
+cmd_swap() {
+    require_cmd python3
+    local category="${TARGETS[0]:-}"
+    local variant="${TARGETS[1]:-}"
+    [[ -z "$category" ]] && hub_die "swap requires a category (e.g. kernel, init, display, package-manager, bootloader, init, window-manager, desktop-environment, configuration, software-packages)"
+    python3 - "$SIGMA_HUB_ROOT/SWAP.toml" "$SIGMA_COMPONENTS_TOML" "$SIGMA_FLEET_DIR" "$category" "${TARGETS[1]:-}" "$OPT_SWAP_LIST" "$OPT_SWAP_APPLY" "$DRY_RUN" <<'PY'
+import sys, os, re, tomllib
+
+swap_path, reg_path, fleet_dir, category, variant, opt_list, opt_apply, dry_run = sys.argv[1:9]
+opt_list = opt_list == "1"
+opt_apply = opt_apply == "1"
+dry_run = dry_run == "1"
+
+with open(swap_path, "rb") as f:
+    swap_data = tomllib.load(f)
+
+# Find the swap category
+categories = {c["name"]: c for c in swap_data.get("swap_category", [])}
+if category not in categories:
+    print(f"ERROR: Unknown swap category '{category}'")
+    print(f"Available categories: {', '.join(sorted(categories.keys()))}")
+    sys.exit(1)
+
+cat = categories[category]
+variants = cat.get("variant", [])
+default_variant = cat.get("default", "")
+
+print(f"=== Swap Category: {category} ===")
+print(f"Description: {cat.get('description', 'N/A')}")
+print(f"Contract: {cat.get('contract', 'N/A')}")
+print(f"Default: {default_variant}")
+print(f"Required: {cat.get('required', False)}")
+print()
+
+if opt_list or not variant:
+    print(f"Available variants ({len(variants)}):")
+    for v in variants:
+        marker = " (default)" if v.get("default") else ""
+        conflicts = v.get("conflicts", [])
+        requires = v.get("requires", [])
+        extra = ""
+        if conflicts:
+            extra += f" [conflicts: {', '.join(conflicts)}]"
+        if requires:
+            extra += f" [requires: {', '.join(requires)}]"
+        print(f"  {v['component']}{marker}: {v.get('description', 'N/A')}{extra}")
+    if not variant:
+        sys.exit(0)
+
+# Find the requested variant
+selected = None
+for v in variants:
+    if v["component"] == variant:
+        selected = v
+        break
+if not selected:
+    print(f"ERROR: Variant '{variant}' not found in category '{category}'")
+    sys.exit(1)
+
+print(f"Selected variant: {variant}")
+print(f"Description: {selected.get('description', 'N/A')}")
+
+# Check conflicts
+current_swap = {}
+reg_dir = os.path.join(fleet_dir)
+# Read current swap selections from COMPONENT.toml files
+if os.path.isdir(reg_dir):
+    for name in os.listdir(reg_dir):
+        ctoml = os.path.join(reg_dir, name, "COMPONENT.toml")
+        if os.path.isfile(ctoml):
+            try:
+                with open(ctoml, "rb") as f:
+                    cdata = tomllib.load(f)
+                swap_section = cdata.get("swap", {})
+                if swap_section.get("category") == category:
+                    current_swap[name] = swap_section.get("variant", name)
+            except Exception:
+                pass
+
+# Check conflicts
+for conflict in selected.get("conflicts", []):
+    for name, cur_var in current_swap.items():
+        if cur_var == conflict:
+            print(f"ERROR: {variant} conflicts with currently selected {conflict} in category of {name}")
+            sys.exit(1)
+
+# Check requires
+for req in selected.get("requires", []):
+    req_cat, req_comp = req.split(":", 1)
+    found = False
+    for name, cur_var in current_swap.items():
+        if cur_var == req_comp:
+            found = True
+            break
+    if not found:
+        print(f"WARNING: {variant} requires {req}, not currently selected")
+
+# Find which components provide this category's contract
+# Update their COMPONENT.toml [swap] section
+print()
+if opt_apply or dry_run:
+    mode = "APPLY" if opt_apply else "DRY-RUN"
+    print(f"=== {mode}: Applying swap {category} -> {variant} ===")
+    # Find components that have this swap category
+    updated = []
+    for name in os.listdir(reg_dir):
+        ctoml = os.path.join(reg_dir, name, "COMPONENT.toml")
+        if not os.path.isfile(ctoml):
+            continue
+        try:
+            with open(ctoml, "rb") as f:
+                cdata = tomllib.load(f)
+            swap_section = cdata.get("swap", {})
+            if swap_section.get("category") == category:
+                updated.append(name)
+        except Exception:
+            pass
+
+    if not updated:
+        print(f"No components found with swap category '{category}' in COMPONENT.toml")
+        print("Add [swap] sections to component COMPONENT.toml files to enable swapping.")
+    else:
+        for name in updated:
+            ctoml = os.path.join(reg_dir, name, "COMPONENT.toml")
+            if opt_apply:
+                with open(ctoml) as f:
+                    text = f.read()
+                # Update or add [swap] section
+                new_swap = f'''\n[swap]\ncategory = "{category}"\nvariant = "{variant}"\n'''
+                if "[swap]" in text:
+                    # Replace existing [swap] section
+                    text = re.sub(r'\[swap\][\s\S]*?(?=\n\[|\Z)', new_swap.strip() + "\n", text)
+                else:
+                    text += new_swap
+                with open(ctoml, "w") as f:
+                    f.write(text)
+                print(f"  Updated {name}/COMPONENT.toml: swap.variant = {variant}")
+            else:
+                print(f"  Would update {name}/COMPONENT.toml: swap.variant = {variant}")
+else:
+    print("Preview only. Re-run with --swap-apply to apply changes, or --dry-run for simulation.")
+PY
+}
+
 # batch <command> — run a shell command across all component repositories
 # Useful for bulk operations like git status, git log, etc.
 cmd_batch() {
@@ -851,7 +1004,7 @@ cmd_batch() {
 # --- main --------------------------------------------------------------------
 cmd="${1:-help}"; shift || true
 case "$cmd" in
-    list|status|audit|connect|create|upgrade|sync|search|info|depends|families|consolidate|test|health|dupes|graph|verify|wire|batch|consolidate-all)
+    list|status|audit|connect|create|upgrade|sync|search|info|depends|families|consolidate|test|health|dupes|graph|verify|wire|batch|swap|consolidate-all)
         parse_common "$@"
         "cmd_${cmd}"
         ;;

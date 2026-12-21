@@ -1,4 +1,4 @@
-.PHONY: all verify registry-audit consolidation-audit debian-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire
+.PHONY: all verify registry-audit consolidation-audit debian-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire hub-swap
 
 PYTHON ?= python3
 BASH ?= bash
@@ -80,6 +80,9 @@ hub-graph:
 hub-wire:
 	@$(BASH) scripts/sigma_hub.sh wire $(ARGS)
 
+hub-swap:
+	@$(BASH) scripts/sigma_hub.sh swap $(CATEGORY) $(VARIANT) $(SWAP_OPTS)
+
 # Shell syntax check across all connector scripts.
 lint:
 	@echo "==> bash -n on all shell scripts..."
@@ -129,6 +132,7 @@ help:
 	@echo "  make hub-health   - Fleet-health summary (coverage/scaffold/git)"
 	@echo "  make hub-dupes    - Duplicate-component analyzer"
 	@echo "  make hub-graph    - Graphviz dependency edges (ARGS=<out.dot>)"
+	@echo "  make hub-swap     - Swap component variant (CATEGORY=kernel VARIANT=SigmaOS-kernel-hardened [--swap-list|--swap-apply|--dry-run])"
 	@echo "  make sync-wiki    - Sync component wikis to GitHub wiki"
 	@echo "  make sync-github  - Push connector repo to origin/main"
 	@echo "  make clean        - Remove build artifacts"
