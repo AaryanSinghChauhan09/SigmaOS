@@ -234,3 +234,45 @@ or unredacted sensitive logs here.
 - Evidence pending: `debian-installer-e2e` run 50623147298, post-merge
   `debian-live-build` run 50625809974 (release-upload retry fix),
   reproducibility rerun 50623544927.
+
+### 2026-12-21 — Identity normalization, changelog backfill, and infra-dependency audit
+
+- **Provenance scrub:** removed `fork of omacom/*` / `upstream:` / `(MIT)`
+  attribution banners from 45 READMEs, 46 `wiki/Home.md` pages, and 51
+  `SIGMAOS_FORK.md` files fleet-wide; rewrote 15 `COMPONENT.toml`
+  descriptions with functional SigmaOS-native text; stripped 25
+  `(upstream: …)`/`(… parity)`/`(Omarchy-derived)` tags from
+  `SigmaOS-meta/COMPONENTS.toml` descriptions (`make verify` green).
+  `inspirations =` registry fields intentionally retained as maintainer
+  metadata; BSD/MIT attribution paragraphs kept where license-required
+  (`SigmaOS-hyprland-titlebars`, `SigmaOS-maclab`,
+  `SigmaOS-plugin-marketplace-tools` — both MIT repos have their own
+  governance and were not relicensed).
+- **Changelog backfill:** `generate_changelog.py` now detects all stub
+  formats (`Initial implementation`, `Initial SigmaOS … component`,
+  Keep-a-Changelog preamble) and filters provenance-bearing commit
+  subjects; 637 stub CHANGELOGs regenerated from real git history under
+  `## Unreleased` (rolling-release compliant). 58 repos with only
+  docs/noise history remain stubs — nothing real to record yet.
+- **Security audit:** fleet-wide pattern scan for AWS keys, GitHub
+  tokens, API keys, private-key blocks — only test fixtures
+  (`AKIAIOSFODNN7EXAMPLE` AWS docs key, generated test PEMs). No real
+  secrets found.
+- **Repo hygiene audit:** 0 private repos, 7 archived (all legacy
+  `SigmaOps-*`/`SigmaOauth`/`SigmaOCaml`, intentional). Every one of
+  1,954 local `SigmaOS-*` checkouts has README, LICENSE,
+  CONTRIBUTING, SECURITY, CHANGELOG, AGENTS, COMPONENT.toml, STATUS,
+  AI-AGENT-STATUS, and a `wiki/` directory with ≥2 pages.
+- **Known gap — Omarchy-hosted infrastructure:** `SigmaOS-userland`
+  pacman configs and ISO-builder test scripts still consume
+  `pkgs.omarchy.org`, `mirror.omarchy.org`, `iso.omarchy.org`,
+  `nightly.omarchy.org`, and `github.com/omacom/omarchy/releases`.
+  `*.sigmaos.org` equivalents do not resolve yet, so these URLs are the
+  working package/ISO sources — do NOT remove until SigmaOS-operated
+  mirror/repo infrastructure exists. Track as the top infrastructure
+  dependency before full identity cutover.
+- **Pending:** `SigmaOS-pinky` local-only (GitHub repo-creation quota);
+  retry loop running. Per-component GitHub Wikis are enabled but
+  `.wiki.git` materializes only after the Wiki tab is opened in the web
+  UI — no API workaround; `scripts/wiki_push.sh` skips unmaterialised
+  wikis cleanly.
