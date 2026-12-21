@@ -45894,3 +45894,88 @@ language = "unknown"
 inspirations = "Arch Linux"
 visibility = "public"
 depends_on = []
+
+
+[[component]]
+name = "SigmaOS-dep3changelog"
+description = "dep3changelog-compatible DEP3 patch-header changelog updater (devscripts)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dep3changelog.git"
+engine = "packaging"
+category = "Package Management"
+language = "rust"
+inspirations = ["devscripts dep3changelog"]
+visibility = "private"
+depends_on = []
+provides = ["dep3changelog", "sigmaos-dep3changelog"]
+
+[[component]]
+name = "SigmaOS-mesg"
+description = "mesg(1)-compatible terminal write-access control"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mesg.git"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = ["util-linux mesg"]
+visibility = "private"
+depends_on = []
+provides = ["mesg", "sigmaos-mesg"]
+
+[[component]]
+name = "SigmaOS-openssh"
+description = "SSH server and client for SigmaOS — secure remote access and file transfer"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-openssh.git"
+engine = "security"
+category = "Security"
+language = "rust"
+inspirations = ["OpenSSH"]
+visibility = "private"
+depends_on = []
+provides = ["ssh", "sshd", "scp", "sftp", "sigmaos-openssh"]
+
+[[component]]
+name = "SigmaOS-pinky"
+description = "pinky(1)-compatible lightweight finger user information reporter"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pinky.git"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = ["GNU coreutils pinky"]
+visibility = "private"
+depends_on = []
+provides = ["pinky", "sigmaos-pinky"]
+
+[[component]]
+name = "SigmaOS-shadow-utils"
+description = "shadow-utils tools: nologin, expiry, faillog, lastlog, chage, pwck, grpck, pwconv/pwunconv, grpconv/grpunconv, id, groups, vipw/vigr, groupadd, groupdel, groupmod, userdel, useradd, gpasswd — faithful ports of Debian shadow 4.13 semantics"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-shadow-utils.git"
+engine = "user_management"
+category = "User Management"
+language = "rust"
+inspirations = ["Debian shadow"]
+visibility = "private"
+depends_on = []
+provides = ["sigmaos-nologin", "sigmaos-expiry", "sigmaos-faillog", "sigmaos-lastlog", "nologin", "expiry", "faillog", "lastlog", "sigmaos-chage", "chage", "pwck", "grpck", "pwconv", "pwunconv", "grpconv", "grpunconv", "id", "groups", "groupadd", "groupdel", "groupmod", "userdel", "useradd", "gpasswd"]
+
+[[component]]
+name = "SigmaOS-upower"
+description = "Power management daemon for SigmaOS — battery, power source, and device power monitoring"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-upower.git"
+engine = "service_daemon"
+category = "System Services"
+language = "rust"
+inspirations = ["upower", "systemd-logind"]
+visibility = "private"
+depends_on = []
+provides = ["upower", "sigmaos-upower"]
+
+[[component]]
+name = "SigmaOS-wall"
+description = "wall(1)-compatible message broadcast to all users"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wall.git"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = ["util-linux wall"]
+visibility = "private"
+depends_on = []
+provides = ["wall", "sigmaos-wall"]
