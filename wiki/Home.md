@@ -101,6 +101,6 @@ See `COMPONENT.toml` for the machine-readable contract (`provides`,
 
 ## See Also
 
-- [Fleet Development Program](Fleet-Development-Program) — component, wiki, consolidation, and parity work plan
+- [Fleet Development Program](Fleet-Development-Program.md) — component, wiki, consolidation, and parity work plan
 - [SigmaOS-meta wiki](https://github.com/AaryanSinghChauhan09/SigmaOS-meta/wiki) — control-plane docs
 - [SigmaOS-ISO releases](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases)
