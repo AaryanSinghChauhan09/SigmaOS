@@ -29,6 +29,7 @@ __pycache__/
 !CONTRIBUTING.md
 !AGENTS.md
 !SECURITY.md
+!AI-AGENT-STATUS.md
 !CODE_OF_CONDUCT.md
 *.txt
 !docs/thread-manager.md
