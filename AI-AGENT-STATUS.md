@@ -8,10 +8,10 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 
 - **Component:** SigmaOS
 - **Description:** Central sovereign operating system umbrella repository linking all ecosystem components
-- **Implementation:** Rust — 404 source file(s), ~103436 LOC + 163 shell script(s), ~20193 LOC
+- **Implementation:** Rust — 404 source file(s), ~103436 LOC + 164 shell script(s), ~20271 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 12
-- **Last commit:** ci: add least-privilege permissions (contents: read) (2026-12-22)
+- **Last commit:** docs: add tools-sigmaos.sh and AI-AGENT-STATUS.md (2026-12-22)
 - **Working tree:** clean
 
 ## Connection status
@@ -19,7 +19,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Origin:** https://github.com/AaryanSinghChauhan09/SigmaOS.git
 - **Unpushed commits:** 0
 - **Registry:** NOT in COMPONENTS.toml
-- **Interconnect:** **MISSING** `tools-sigmaos.sh`
+- **Interconnect:** `tools-sigmaos.sh` present
 - **Provides:** component_registry, fleet_hub
 - **Depends on:** —
 
