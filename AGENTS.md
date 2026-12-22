@@ -5,6 +5,15 @@
 - AAA tests. Rolling release (`main` only, no stale tags/releases). No secrets in code.
 - Run `make verify` (and `make debian-audit` for Debian/derivative changes) before committing or pushing.
 
+## Build & Test
+
+```sh
+cargo build
+cargo test
+cargo clippy -- -D warnings
+cargo fmt --check
+```
+
 ## Repository Skill
 
 - Read `.agents/skills/sigmaos-connector-maintenance/SKILL.md` before changing code, tests, manifests, or documentation.
