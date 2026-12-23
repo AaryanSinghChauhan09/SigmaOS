@@ -6159,16 +6159,6 @@ status = "planned"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
-[[component]]
-name = "SigmaOS-layer"
-description = "Layer component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-layer"
-engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-visibility = "public"
-depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-system-call"
@@ -6452,27 +6442,7 @@ status = "planned"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
-[[component]]
-name = "SigmaOS-user-feature"
-description = "User feature component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-user-feature"
-engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-visibility = "public"
-depends_on = ["SigmaOS-system"]
 
-[[component]]
-name = "SigmaOS-core-feature"
-description = "Core feature component for SigmaOS"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-core-feature"
-engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-visibility = "public"
-depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-pacman"
@@ -42243,17 +42213,6 @@ visibility = "public"
 depends_on = []
 provides = ["oci-runtime", "container-lifecycle"]
 
-[[component]]
-name = "SigmaOS-core-feature-58"
-description = "SigmaOS sigmaos-core-feature-58 component"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-core-feature-58"
-engine = "-core-feature-58"
-category = "sigmaos"
-language = "rust"
-inspirations = "native"
-visibility = "public"
-depends_on = []
-provides = ["component"]
 
 [[component]]
 name = "SigmaOS-craft"
@@ -45051,17 +45010,6 @@ visibility = "public"
 depends_on = []
 provides = ["component"]
 
-[[component]]
-name = "SigmaOS-system-feature-57"
-description = "SigmaOS sigmaos-system-feature-57 component"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system-feature-57"
-engine = "-system-feature-57"
-category = "sigmaos"
-language = "rust"
-inspirations = "native"
-visibility = "public"
-depends_on = []
-provides = ["component"]
 
 [[component]]
 name = "SigmaOS-system-monitor2"
@@ -45411,17 +45359,6 @@ visibility = "public"
 depends_on = []
 provides = ["component"]
 
-[[component]]
-name = "SigmaOS-user-feature-58"
-description = "SigmaOS sigmaos-user-feature-58 component"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-user-feature-58"
-engine = "-user-feature-58"
-category = "sigmaos"
-language = "rust"
-inspirations = "native"
-visibility = "public"
-depends_on = []
-provides = ["component"]
 
 [[component]]
 name = "SigmaOS-utils"
