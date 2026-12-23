@@ -29,6 +29,8 @@ CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
     "SigmaOS-dpkg-buildflags",
     "SigmaOS-dpkg-buildpackage",
     "SigmaOS-dpkg-divert",
+    "SigmaOS-dpkg-maintscript-helper",
+    "SigmaOS-dpkg-mergechangelogs",
     "SigmaOS-dpkg-parsechangelog",
     "SigmaOS-dpkg-repack",
     "SigmaOS-dpkg-scan",
@@ -63,6 +65,7 @@ CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
     "SigmaOS-debtags",
     "SigmaOS-mmdebstrap",
     "SigmaOS-needrestart",
+    "SigmaOS-pkgs-deb",
     "SigmaOS-preseed",
     "SigmaOS-quilt",
     "SigmaOS-reprepro",
@@ -349,7 +352,7 @@ def check_component_repo(repo_dir: Path) -> CheckResult:
             missing.append("tests/")
 
     origin_hints = ("inspired by linux mint", "linux mint timeshift", "linux mint repos", "ubuntu/mint-family")
-    for doc in ("COMPONENT.toml", "README.md", "STATUS.md"):
+    for doc in ("COMPONENT.toml", "README.md", "STATUS.md", "wiki/Home.md"):
         p = repo_dir / doc
         if p.is_file():
             low = p.read_text(encoding="utf-8", errors="ignore").lower()
