@@ -281,6 +281,86 @@ def as_list(val: object) -> list:
     return val if isinstance(val, list) else ([val] if isinstance(val, str) and val else [])
 
 
+def verification_commands(lang: str) -> str:
+    if lang == "Rust":
+        return """```sh
+cargo fmt --all -- --check
+cargo clippy --all-targets --all-features -- -D warnings
+cargo build
+cargo test
+```"""
+    if lang == "Shell":
+        return """```sh
+bash -n *.sh 2>/dev/null || true
+```"""
+    if lang == "Python":
+        return """```sh
+python3 -m py_compile *.py
+```"""
+    return """```sh
+bash -n tools-sigmaos.sh 2>/dev/null || true
+```"""
+
+
+DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
+    "Kernel, Bootloader & Hardware Abstraction": (
+        "Debian `linux-image` / `initramfs-tools` / GRUB2 `trixie` packaging & `usrmerge` layout",
+        "Linux Mint hardware-enablement (`mintdrivers` / Driver Manager) and friendly boot/recovery defaults",
+        "Validate partition UUIDs, kernel cmdlines, and initramfs hooks fail-fast; support swappable boot entries.",
+    ),
+    "Init System & Service Supervision": (
+        "Debian `systemd` / `sysvinit` / Devuan `openrc`/`runit` unit separation and `policy-rc.d` discipline",
+        "Linux Mint desktop session service readiness, non-blocking startup, and clear service diagnostics",
+        "Keep unit mechanism separate from policy; avoid PID-1 lock-in and test cyclic dependency rejection.",
+    ),
+    "Package Management & Distro Parity": (
+        "Debian `trixie` `dpkg`, `apt` 3.0 EDSP, `deb822` `.sources` with `signed-by=`, `sbuild`, `lintian`, and `SOURCE_DATE_EPOCH`",
+        "Linux Mint `mintupdate` safety levels, `apt-mint` policy pinning, and `mintinstall` curated catalog UX",
+        "Never use `apt-key` or floating `stable`; reject path traversal (`..`), enforce checksum/signature verification, and use atomic state updates.",
+    ),
+    "Security, Sandboxing & Identity": (
+        "Debian Hardening (`-fPIE`, `_FORTIFY_SOURCE=3`, AppArmor/Landlock) and Tails/Parrot ephemeral `/run` live hardening",
+        "Linux Mint `mintnanny`/firewall (`ufw`) sane defaults and zero-prompt-clutter security hygiene",
+        "Enforce `0700`/`0600` secret file modes, zero hardcoded credentials, opt-in debug modes, and fail-closed auth.",
+    ),
+    "Networking, IPC & Protocols": (
+        "Debian `NetworkManager` / `systemd-networkd` / `iproute2` / `nftables` clean separation",
+        "Linux Mint zero-config Wi-Fi/Bluetooth tray UX and offline-friendly diagnostics",
+        "Bound timeouts and buffers; validate IPv4/IPv6/URLs strictly and redact credentials from logs.",
+    ),
+    "Storage, Filesystems & Snapshots": (
+        "Debian `btrfs-progs` / `e2fsprogs` / `cryptsetup` LUKS2 FHS & initramfs integration",
+        "Linux Mint `timeshift` Btrfs/rsync pre-upgrade snapshot policy and `mintstick` safe USB flashing",
+        "Default destructive disk operations to `--dry-run`; use temp-file + fsync + rename for metadata.",
+    ),
+    "Desktop Environment, Wayland, Display & Theming": (
+        "Debian Desktop Tasks (`tasksel`), XDG Base Directory compliance, and PipeWire + WirePlumber audio",
+        "Linux Mint Cinnamon/XApp ergonomics, `mintdesktop`, `mintwelcome` first-run polish, and cohesive Mint-Y theming",
+        "Keep themes/keybindings declarative and swappable; bundle assets offline without external CDNs.",
+    ),
+    "Offline-First Web Suite (Office, BI, Craft, Data, Apps)": (
+        "Debian DFSG-free offline packaging (`reproducible-builds`) and strict local MIME/CSP handling",
+        "Linux Mint `webapp-manager` isolated web-app sandboxing and consistent desktop launcher integration",
+        "Ship 100% offline-first HTML/CSS/JS/WASM with `manifest.webmanifest`, `sw.js`, and zero external CDN fetches.",
+    ),
+    "Virtualization, Containers & App Environments": (
+        "Debian unprivileged user namespaces, `qemu-system`/`libvirt`, and OCI container isolation",
+        "Linux Mint sandboxed app-runner ergonomics and safe host-mount defaults",
+        "Drop capabilities by default, validate image digests/paths, and clean up overlay/namespace state on failure.",
+    ),
+    "Live Image, Installer, Preseed & First-Run Polish": (
+        "Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning",
+        "Linux Mint `live-installer`, `mintwelcome`, `mintlocale`, and `mintstick` guided user experience",
+        "Pin `trixie`, hold live credentials only in volatile `/run`, support UEFI+BIOS dual boot, and default disk writes to `--dry-run`.",
+    ),
+    "CLI Utilities, Coreutils, Developer Tools & Libraries": (
+        "Debian `coreutils` / `util-linux` / `debianutils` POSIX/SUSv4 flag, exit-code, and manpage discipline",
+        "Linux Mint clear human-readable diagnostics, `--help`/`--json` consistency, and safe defaults",
+        "Stream large inputs with bounded memory, decouple `lib.rs` from `main.rs`, and test invalid flags/pipes.",
+    ),
+}
+
+
 def render_skill(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[str, int, int, int, bool]) -> tuple[str, str]:
     name = repo.name
     skill_name = f"{name.lower()}-maintenance"
@@ -300,26 +380,7 @@ def render_skill(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[str,
     depends_on = as_list(contract.get("depends_on"))
 
     lang, src_count, loc, test_count, forbid_unsafe = metrics
-
-    if lang == "Rust":
-        checks = """```sh
-cargo fmt --all -- --check
-cargo clippy --all-targets --all-features -- -D warnings
-cargo build
-cargo test
-```"""
-    elif lang == "Shell":
-        checks = """```sh
-bash -n *.sh 2>/dev/null || true
-```"""
-    elif lang == "Python":
-        checks = """```sh
-python3 -m py_compile *.py
-```"""
-    else:
-        checks = """```sh
-bash -n tools-sigmaos.sh 2>/dev/null || true
-```"""
+    checks = verification_commands(lang)
 
     src_list = []
     if (repo / "src").is_dir():
@@ -395,22 +456,144 @@ bash -n tools-sigmaos.sh 2>/dev/null || true
     return skill_name, "\n".join(lines)
 
 
+def render_supplementary_skills(
+    repo: Path,
+    meta: dict,
+    domain: DomainSpec,
+    metrics: tuple[str, int, int, int, bool],
+) -> list[tuple[str, str]]:
+    """Return repo-tailored (skill_dir_name, markdown) pairs for Debian/Mint parity, QA, and docs/security."""
+    name = repo.name
+    comp = as_dict(meta.get("component"))
+    cmeta = as_dict(comp.get("metadata"))
+    contract = as_dict(meta.get("contract"))
+    category = str(cmeta.get("category") or comp.get("kind") or "system")
+    provides = as_list(contract.get("provides"))
+    depends_on = as_list(contract.get("depends_on"))
+    lang, src_count, loc, test_count, forbid_unsafe = metrics
+    checks = verification_commands(lang)
+
+    deb_ref, mint_ref, dom_rule = DEBIAN_MINT_DOMAIN_RULES.get(
+        domain.name,
+        DEBIAN_MINT_DOMAIN_RULES["CLI Utilities, Coreutils, Developer Tools & Libraries"],
+    )
+
+    parity_md = "\n".join([
+        "---",
+        "name: sigmaos-debian-mint-parity",
+        f"description: Debian trixie and Linux Mint parity rules for {name} ({category}, {lang}).",
+        "---",
+        "",
+        f"# {name} — Debian & Linux Mint Parity Skill",
+        "",
+        f"Apply this skill when aligning `{name}` (`{domain.name}`) with Debian `trixie` and Linux Mint (`LMDE`/`Wilma`) engineering quality while preserving strict SigmaOS identity.",
+        "",
+        "## 1. Domain Parity Benchmarks (Internal Reference Only)",
+        "",
+        f"- **Debian Benchmark:** {deb_ref}",
+        f"- **Linux Mint Benchmark:** {mint_ref}",
+        f"- **Contract:** `provides`: {', '.join(f'`{x}`' for x in provides) if provides else 'none'} · `depends_on`: {', '.join(f'`{x}`' for x in depends_on) if depends_on else 'none'}",
+        "",
+        "## 2. Packaging, FHS & Identity Rules",
+        "",
+        f"- {dom_rule}",
+        "- Follow Debian Policy / `usrmerge` FHS paths (`/usr/bin`, `/usr/lib`, `/etc/sigmaos`) and support `SOURCE_DATE_EPOCH` for reproducible builds.",
+        "- Use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`) and pin `trixie` (never floating `stable`).",
+        "- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md`.",
+        "- Keep `COMPONENT.toml` and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.",
+        "",
+    ])
+
+    testing_md = "\n".join([
+        "---",
+        "name: sigmaos-testing-and-verification",
+        f"description: Isolated autopkgtest-style verification, AAA tests, and safety checks for {name} ({lang}).",
+        "---",
+        "",
+        f"# {name} — Testing & Verification Skill",
+        "",
+        f"Apply this skill before finalizing any code, config, or script change in `{name}` (inspired by Debian `autopkgtest`, `piuparts`, and `sbuild` clean-room gates).",
+        "",
+        "## 1. Observed Baseline",
+        "",
+        f"- **Language:** `{lang}` · **Source Files:** {src_count} ({loc} LOC) · **Dedicated Test Files:** {test_count}",
+        f"- **Rust `#![forbid(unsafe_code)]`:** {'Enabled' if forbid_unsafe else ('N/A' if lang != 'Rust' else 'Required — add to crate root')}",
+        "",
+        "## 2. Test Design Standards (AAA + FIRST)",
+        "",
+        "- Structure every test with explicit **Arrange / Act / Assert** phases and keep tests Fast, Isolated, Repeatable, Self-validating, and Timely (offline, no network).",
+        "- Test both happy paths and negative/failure paths: malformed inputs, invalid CLI flags, missing files, permission errors, and boundary values.",
+        "- Never add `todo!()`, `unimplemented!()`, or placeholder assertions; every check must execute real implementation code.",
+        "",
+        "## 3. Mandatory Verification Gate",
+        "",
+        "Run on the final tree before committing or reporting pass:",
+        "",
+        checks,
+        "",
+    ])
+
+    docs_files = [f for f in ("README.md", "STATUS.md", "wiki/Home.md", "COMPONENT.toml", "AGENTS.md", "LICENSE", "CHANGELOG.md", "tools-sigmaos.sh") if (repo / f).exists()]
+    docs_md = "\n".join([
+        "---",
+        "name: sigmaos-docs-wiki-and-security",
+        f"description: Documentation, GitHub Wiki sync, and lintian-style security hygiene for {name}.",
+        "---",
+        "",
+        f"# {name} — Docs, Wiki & Security Hygiene Skill",
+        "",
+        f"Apply this skill when updating documentation, manifests, or CI/workflow files in `{name}` (inspired by Debian Policy, `lintian`, and `debsums`).",
+        "",
+        "## 1. Present Repo Surfaces",
+        "",
+        f"- **Tracked Docs & Manifests:** {', '.join(f'`{f}`' for f in docs_files) if docs_files else 'Check root directory'}",
+        "",
+        "## 2. Documentation & Wiki Sync",
+        "",
+        "- Keep `README.md`, `STATUS.md`, and `wiki/Home.md` factual and aligned with actual implemented features and test counts.",
+        "- Maintain `GPL-3.0-or-later` in `LICENSE`, `COMPONENT.toml`, and `Cargo.toml` (where present).",
+        "- Document cross-repo connections (`tools-sigmaos.sh` and `COMPONENT.toml` `[contract]`) and keep `SigmaOS.wiki` consistent.",
+        "",
+        "## 3. Security & Git Hygiene",
+        "",
+        "- **Zero Hardcoded Secrets:** never commit API keys, tokens, passwords, or private endpoints; read from environment variables or `SigmaOS-secret-manager`.",
+        "- **Single `main` Branch:** commit directly to `main` (or merge & delete feature branches after tests pass); rolling-release model (no stale tags/releases).",
+        "- **Origin-Leak Audit:** ensure `README.md`, `STATUS.md`, and `wiki/Home.md` contain SigmaOS-native descriptions only.",
+        "",
+    ])
+
+    return [
+        ("sigmaos-debian-mint-parity", parity_md),
+        ("sigmaos-testing-and-verification", testing_md),
+        ("sigmaos-docs-wiki-and-security", docs_md),
+    ]
+
+
 def ensure_agents_md(repo: Path, skill_name: str, dry_run: bool) -> bool:
     agents_path = repo / "AGENTS.md"
     directive = f"- Read `.agents/skills/{skill_name}/SKILL.md` before changing code, tests, manifests, or documentation."
+    multi_directive = "- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`."
     if agents_path.is_file():
         content = agents_path.read_text(encoding="utf-8", errors="ignore")
-        if ".agents/skills/" in content:
-            return False
-        if not dry_run:
-            sep = "" if content.endswith("\n") else "\n"
-            agents_path.write_text(f"{content}{sep}\n## Repository Skill\n\n{directive}\n", encoding="utf-8")
-        return True
+        updated = content
+        changed = False
+        if ".agents/skills/" not in updated:
+            sep = "" if updated.endswith("\n") else "\n"
+            updated = f"{updated}{sep}\n## Repository Skill\n\n{directive}\n"
+            changed = True
+        if "sigmaos-debian-mint-parity" not in updated:
+            sep = "" if updated.endswith("\n") else "\n"
+            updated = f"{updated}{sep}{multi_directive}\n"
+            changed = True
+        if changed and not dry_run:
+            agents_path.write_text(updated, encoding="utf-8")
+        return changed
     else:
         if not dry_run:
             agents_path.write_text(
                 f"# AGENTS — {repo.name}\n\n"
                 f"{directive}\n"
+                f"{multi_directive}\n"
                 "- Maintain `#![forbid(unsafe_code)]`, `GPL-3.0-or-later`, SigmaOS identity only, single `main` branch, and zero hardcoded secrets.\n"
                 "- Run `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo build`, and `cargo test` (or `bash -n` for shell scripts) before committing.\n",
                 encoding="utf-8",
@@ -482,11 +665,12 @@ def main() -> int:
 
     skills_created = 0
     skills_preserved = 0
+    supp_skills_written = 0
     agents_updated = 0
     status_created = 0
 
     for repo in targets:
-        existing_skills = list(repo.glob(".agents/skills/*/SKILL.md"))
+        existing_skills = list(repo.glob(".agents/skills/*-maintenance/SKILL.md")) or list(repo.glob(".agents/skills/*/SKILL.md"))
         meta = load_component_meta(repo)
         comp = as_dict(meta.get("component"))
         cmeta = as_dict(comp.get("metadata"))
@@ -506,6 +690,14 @@ def main() -> int:
                 (skill_dir / "SKILL.md").write_text(skill_md, encoding="utf-8")
             skills_created += 1
 
+        for supp_name, supp_md in render_supplementary_skills(repo, meta, domain, metrics):
+            supp_path = repo / ".agents" / "skills" / supp_name / "SKILL.md"
+            if args.force or not supp_path.is_file():
+                if not args.dry_run:
+                    supp_path.parent.mkdir(parents=True, exist_ok=True)
+                    supp_path.write_text(supp_md, encoding="utf-8")
+                supp_skills_written += 1
+
         if ensure_agents_md(repo, skill_name, args.dry_run):
             agents_updated += 1
         if ensure_status_md(repo, meta, domain, metrics, args.dry_run):
@@ -513,8 +705,8 @@ def main() -> int:
 
     print(
         f"Targets: {len(targets)} | skills_created: {skills_created} | "
-        f"skills_preserved: {skills_preserved} | agents_updated: {agents_updated} | "
-        f"status_created: {status_created} | dry_run={args.dry_run}"
+        f"skills_preserved: {skills_preserved} | supp_skills_written: {supp_skills_written} | "
+        f"agents_updated: {agents_updated} | status_created: {status_created} | dry_run={args.dry_run}"
     )
     return 0
 
