@@ -18360,6 +18360,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-coreutils"
@@ -18382,6 +18383,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-openrc"
@@ -18393,6 +18395,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-runit"
@@ -18415,6 +18418,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gnome-desktop"
@@ -18426,6 +18430,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dinit"
@@ -18437,6 +18442,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gnu-shepherd"
@@ -18459,6 +18465,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dumb-init"
@@ -18470,6 +18477,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-upstart"
@@ -18492,6 +18500,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-xfce-desktop"
@@ -18503,6 +18512,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-bash"
@@ -18525,6 +18535,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-freebsd-kernel"
@@ -18536,6 +18547,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-netbsd-kernel"
@@ -18547,6 +18559,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-openbsd-kernel"
@@ -18558,6 +18571,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dragonfly-kernel"
@@ -18569,6 +18583,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-haiku-kernel"
@@ -18580,6 +18595,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-minix-kernel"
@@ -18591,6 +18607,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-reactos-kernel"
@@ -18602,6 +18619,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-redox-kernel"
@@ -18613,6 +18631,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-serenityos-kernel"
@@ -18635,6 +18654,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-zircon-kernel"
@@ -18646,6 +18666,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-illumos-kernel"
@@ -18657,6 +18678,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-genode-kernel"
@@ -18668,6 +18690,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-hurd-kernel"
@@ -18679,6 +18702,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-freertos-kernel"
@@ -18690,6 +18714,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-zephyr-kernel"
@@ -18701,6 +18726,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-nuttx-kernel"
@@ -18712,6 +18738,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-openharmony-kernel"
@@ -18723,6 +18750,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-plan9-kernel"
@@ -18734,6 +18762,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-linux-libre-kernel"
@@ -18745,6 +18774,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-betteroffice"
@@ -18778,6 +18808,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-apache-spark"
@@ -18789,6 +18820,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-apache-hadoop"
@@ -18800,6 +18832,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-postgresql"
@@ -18835,6 +18868,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-tauri"
@@ -18901,6 +18935,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-deepseek-coder"
@@ -18956,6 +18991,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-command-code"
@@ -18979,6 +19015,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-chromium4"
@@ -18990,6 +19027,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-brave-browser"
@@ -19001,6 +19039,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-edge-browser"
@@ -19012,6 +19051,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-safari-browser"
@@ -19023,6 +19063,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-opera-browser"
@@ -19034,6 +19075,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-vivaldi-browser"
@@ -19045,6 +19087,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-arc-browser"
@@ -19067,6 +19110,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-librewolf"
@@ -19089,6 +19133,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-waterfox"
@@ -19111,6 +19156,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-zen-browser"
@@ -19133,6 +19179,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-lightworks"
@@ -19144,6 +19191,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-openshot"
@@ -19155,6 +19203,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-pitivi"
@@ -19166,6 +19215,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-wireshark"
@@ -19177,6 +19227,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-nmap"
@@ -19287,6 +19338,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-sas"
@@ -19331,6 +19383,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-eclipse"
@@ -19342,6 +19395,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-atom-editor"
@@ -19364,6 +19418,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gitkraken"
@@ -19375,6 +19430,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-postman"
@@ -19386,6 +19442,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-insomnia"
@@ -19419,6 +19476,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-tableplus"
@@ -19430,6 +19488,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-redis-commander"
@@ -19441,6 +19500,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-jira"
@@ -19452,6 +19512,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-trello"
@@ -19463,6 +19524,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-slack"
@@ -19474,6 +19536,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-discord"
@@ -19485,6 +19548,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-zoom"
@@ -19496,6 +19560,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-teams"
@@ -19507,6 +19572,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gmail"
@@ -19518,6 +19584,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-outlook"
@@ -19529,6 +19596,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-evolution"
@@ -19551,6 +19619,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-asana"
@@ -19573,6 +19642,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-endnote"
@@ -19584,6 +19654,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dictionary"
@@ -19595,6 +19666,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-translate"
@@ -19606,6 +19678,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-weather"
@@ -19617,6 +19690,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-clock"
@@ -19628,6 +19702,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-timer"
@@ -19650,6 +19725,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-pomodoro"
@@ -19661,6 +19737,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-disk-manager"
@@ -19672,6 +19749,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-screen-reader"
@@ -19683,6 +19761,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-magnifier"
@@ -19694,6 +19773,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-voice-control"
@@ -19705,6 +19785,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-on-screen-keyboard"
@@ -19716,6 +19797,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-accessibility-manager"
@@ -19738,6 +19820,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gpu-manager"
@@ -19771,6 +19854,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-software-updater"
@@ -19782,6 +19866,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-vmware"
@@ -19815,6 +19900,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-waydroid"
@@ -19848,6 +19934,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-game-engine"
@@ -19859,6 +19946,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-unreal-engine"
@@ -19870,6 +19958,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-unity"
@@ -19881,6 +19970,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-godot"
@@ -19903,6 +19993,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-security-scanner"
@@ -19925,6 +20016,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-ssh-server"
@@ -19947,6 +20039,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-ftp-server"
@@ -19958,6 +20051,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-ftp-client"
@@ -19969,6 +20063,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-web-server"
@@ -19980,6 +20075,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-database-server"
@@ -19991,6 +20087,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-mail-server"
@@ -20002,6 +20099,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-proxy-server"
@@ -20013,6 +20111,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-wayland-display-server"
@@ -20024,6 +20123,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-x11-display-server"
@@ -20035,6 +20135,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-unix-shell"
@@ -20046,6 +20147,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-busybox"
@@ -20057,6 +20159,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-toybox"
@@ -20068,6 +20171,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-bash-shell"
@@ -20079,6 +20183,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-zsh-shell"
@@ -20090,6 +20195,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-fish-shell"
@@ -20101,6 +20207,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-pcre"
@@ -20112,6 +20219,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-oniguruma"
@@ -20123,6 +20231,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-readline"
@@ -20134,6 +20243,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-glib"
@@ -20145,6 +20255,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-gobject"
@@ -20167,6 +20278,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-ghostbsd"
@@ -20178,6 +20290,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-furybsd"
@@ -20189,6 +20302,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-karmabsd"
@@ -20200,6 +20314,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-libertybsd"
@@ -20211,6 +20326,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-midnightbsd"
@@ -20222,6 +20338,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-nomadbsd"
@@ -20233,6 +20350,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-starbsd"
@@ -20244,6 +20362,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-cachyos"
@@ -20255,6 +20374,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-endeavouros"
@@ -20266,6 +20386,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-kali"
@@ -20277,6 +20398,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-parrot"
@@ -20288,6 +20410,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-slackware"
@@ -20299,6 +20422,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-suse"
@@ -20310,6 +20434,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-opensuse"
@@ -20321,6 +20446,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-elementaryos"
@@ -20332,6 +20458,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-mint"
@@ -20354,6 +20481,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-astrodon"
@@ -20365,6 +20493,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-avalonia"
@@ -20387,6 +20516,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-kivy"
@@ -20409,6 +20539,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-godot-rust"
@@ -20442,6 +20573,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-java"
@@ -20464,6 +20596,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dotnet"
@@ -20475,6 +20608,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-csharp"
@@ -20486,6 +20620,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-fsharp"
@@ -20497,6 +20632,7 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
 
 [[component]]
 name = "SigmaOS-vbnet"
@@ -20508,6 +20644,8 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
+status = "planned"
+
 [[component]]
 name = "SigmaOS-ebpf"
 description = "eBPF subsystem: verified program loading, maps, and attachment points"
@@ -45831,7 +45969,7 @@ language = "unknown"
 inspirations = "Arch Linux"
 visibility = "public"
 depends_on = []
-
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dep3changelog"
@@ -45927,7 +46065,7 @@ inspirations = "debian-installer / calamares"
 visibility = "public"
 depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
 note = "Consolidated into SigmaOS-install; repository not published."
-
+status = "planned"
 
 [[component]]
 name = "SigmaOS-dpkg-genchanges"
@@ -45953,7 +46091,7 @@ inspirations = "None"
 visibility = "public"
 depends_on = []
 note = "Consolidated into SigmaOS-meta; repository not published."
-
+status = "planned"
 
 [[component]]
 name = "SigmaOS-launch"
