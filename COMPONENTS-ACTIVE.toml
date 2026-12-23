@@ -142,6 +142,7 @@ provides = ["package-catalog", "dependency-planning", "package-metadata"]
 swap_category = "package-manager"
 swap_role = "variant"
 swap_default = true
+status = "planned"
 
 [[component]]
 name = "SigmaOS-compress"
@@ -214,6 +215,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["component"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-stall"
@@ -262,6 +264,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["component"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-restart"
@@ -313,6 +316,7 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["component"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-menu"
@@ -385,6 +389,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["component"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-refresh"
@@ -433,6 +438,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["sigmapackageupdates"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-backup-tool"
@@ -589,6 +595,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaword"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-system-monitor"
@@ -673,6 +680,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaservicemanager3"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-microphone"
@@ -733,6 +741,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["sigmafilesystemmanager"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-scanner-backend"
@@ -889,6 +898,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["sigmadesign"]
+status = "planned"
 
 [[component]]
 name = "SigmaOS-driver-manager"
@@ -1360,3 +1370,55 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["component"]
+
+[[component]]
+name = "SigmaOS-sbuild"
+description = "Clean-room Debian package chroot builder for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sbuild.git"
+engine = "sbuild"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sbuild", "chroot-builder"]
+status = "planned"
+
+[[component]]
+name = "SigmaOS-piuparts"
+description = "Package install, upgrade, and purge verification engine for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-piuparts.git"
+engine = "piuparts"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["piuparts", "deb-qa"]
+status = "planned"
+
+[[component]]
+name = "SigmaOS-autopkgtest"
+description = "DEP-8 isolated package test runner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-autopkgtest.git"
+engine = "autopkgtest"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["autopkgtest", "dep8-runner"]
+status = "planned"
+
+[[component]]
+name = "SigmaOS-ufw"
+description = "Uncomplicated firewall policy frontend over nftables for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ufw.git"
+engine = "ufw"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["ufw", "firewall-cli"]
+status = "planned"
