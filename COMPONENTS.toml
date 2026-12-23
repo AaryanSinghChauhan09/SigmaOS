@@ -48313,7 +48313,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-distribution-testing-infrastructure"
 archived = true
-
+status = "archived"
 
 [[component]]
 name = "SigmaOps-devops"
@@ -48327,7 +48327,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-dev-tools"
 archived = true
-
+status = "archived"
 
 [[component]]
 name = "SigmaOps-pipeline"
@@ -48341,7 +48341,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-ci-release"
 archived = true
-
+status = "archived"
 
 [[component]]
 name = "SigmaOps-infrastructure"
@@ -48355,7 +48355,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-system-service"
 archived = true
-
+status = "archived"
 
 [[component]]
 name = "SigmaOps-fluentd"
@@ -48369,7 +48369,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-log"
 archived = true
-
+status = "archived"
 
 [[component]]
 name = "SigmaOauth"
