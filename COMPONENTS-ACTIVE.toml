@@ -1470,3 +1470,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sigmaos-mintsources"]
+
+[[component]]
+name = "SigmaOS-mintbackup"
+description = "Mint-inspired backup: manifest-based file backup sets, snapshot create/list/verify, and retention pruning"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mintbackup.git"
+engine = "mintbackup"
+category = "Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sigmaos-mintbackup"]
