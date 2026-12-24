@@ -1458,3 +1458,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sigmaos-mintupdate"]
+
+[[component]]
+name = "SigmaOS-mintsources"
+description = "Mint-inspired software source management: deb822 .sources parse/validate, mirror selection, and source list lifecycle; no package operations"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mintsources.git"
+engine = "mintsources"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sigmaos-mintsources"]
