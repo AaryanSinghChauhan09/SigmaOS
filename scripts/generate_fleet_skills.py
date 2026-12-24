@@ -335,7 +335,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Desktop Environment, Wayland, Display & Theming": (
         "Debian Desktop Tasks (`tasksel`), XDG Base Directory compliance, and PipeWire + WirePlumber audio",
-        "Linux Mint Cinnamon/XApp ergonomics (`mintwelcome`) and Pop!_OS `COSMIC`/`pop-shell` auto-tiling + `hidpi-daemon` scaling",
+        "Linux Mint Cinnamon/XApp (`mintwelcome`), Pop!_OS `COSMIC`/`pop-shell`/`hidpi-daemon`, and Bodhi `Moksha`/low-RAM ergonomics",
         "Keep themes/keybindings declarative and swappable; bundle assets offline without external CDNs.",
     ),
     "Offline-First Web Suite (Office, BI, Craft, Data, Apps)": (
@@ -350,7 +350,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Live Image, Installer, Preseed & First-Run Polish": (
         "Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning",
-        "Linux Mint `live-installer`/`mintstick` and Pop!_OS `popsicle` / non-destructive recovery-partition refresh UX",
+        "Linux Mint `live-installer`/`mintstick`, Pop!_OS `popsicle`/recovery refresh, and Bodhi minimal low-RAM live profile",
         "Pin `trixie`, hold live credentials only in volatile `/run`, support UEFI+BIOS dual boot, and default disk writes to `--dry-run`.",
     ),
     "CLI Utilities, Coreutils, Developer Tools & Libraries": (
