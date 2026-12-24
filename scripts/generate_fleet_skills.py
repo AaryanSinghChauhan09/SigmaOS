@@ -305,8 +305,8 @@ bash -n tools-sigmaos.sh 2>/dev/null || true
 DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     "Kernel, Bootloader & Hardware Abstraction": (
         "Debian `linux-image` / `initramfs-tools` / GRUB2 `trixie` packaging & `usrmerge` layout",
-        "Linux Mint hardware-enablement (`mintdrivers`) and Pop!_OS `kernelstub` / `system76-power` ESP & hybrid-GPU defaults",
-        "Validate partition UUIDs, kernel cmdlines, and initramfs hooks fail-fast; support swappable boot entries and power/GPU profiles.",
+        "Arch `mkinitcpio`/UKI, CachyOS BORE/LTO scheduler tuning, Mint `mintdrivers`, Pop!_OS `kernelstub`/`system76-power`, and Gentoo `dist-kernel`",
+        "Validate partition UUIDs, kernel cmdlines, and initramfs hooks fail-fast; support swappable boot entries and power/GPU/scheduler profiles.",
     ),
     "Init System & Service Supervision": (
         "Debian `systemd` / `sysvinit` / Devuan `openrc`/`runit` unit separation and `policy-rc.d` discipline",
@@ -314,13 +314,13 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
         "Keep unit mechanism separate from policy; avoid PID-1 lock-in and test cyclic dependency rejection.",
     ),
     "Package Management & Distro Parity": (
-        "Debian `trixie` `dpkg`, `apt` 3.0 EDSP, `deb822` `.sources` with `signed-by=`, `sbuild`, `lintian`, and `SOURCE_DATE_EPOCH`",
-        "Linux Mint `mintupdate` safety levels, `apt-mint` policy pinning, and `mintinstall` curated catalog UX",
+        "Debian `trixie` `dpkg`, `apt` 3.0 EDSP, `deb822` `.sources` with `signed-by=`, `sbuild`, `piuparts`, `autopkgtest`, and `SOURCE_DATE_EPOCH`",
+        "Arch `pacman`/`libalpm`, Mint `mintupdate`/`apt-mint`, Fedora `dnf5`/`rpm-ostree`, Gentoo `portage`/`USE` flags, and CachyOS `x86-64-v3` repo tuning",
         "Never use `apt-key` or floating `stable`; reject path traversal (`..`), enforce checksum/signature verification, and use atomic state updates.",
     ),
     "Security, Sandboxing & Identity": (
         "Debian Hardening (`-fPIE`, `_FORTIFY_SOURCE=3`, AppArmor/Landlock) and Tails/Parrot ephemeral `/run` live hardening",
-        "Linux Mint `mintnanny`/firewall (`ufw`) sane defaults and zero-prompt-clutter security hygiene",
+        "Fedora SELinux enforcing, Qubes `qrexec`/compartment isolation, and Linux Mint `ufw` sane defaults",
         "Enforce `0700`/`0600` secret file modes, zero hardcoded credentials, opt-in debug modes, and fail-closed auth.",
     ),
     "Networking, IPC & Protocols": (
@@ -335,7 +335,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Desktop Environment, Wayland, Display & Theming": (
         "Debian Desktop Tasks (`tasksel`), XDG Base Directory compliance, and PipeWire + WirePlumber audio",
-        "Linux Mint Cinnamon/XApp (`mintwelcome`), Pop!_OS `COSMIC`/`pop-shell`/`hidpi-daemon`, and Bodhi `Moksha`/low-RAM ergonomics",
+        "Mint Cinnamon/XApp, Pop!_OS `COSMIC`/`pop-shell`/`hidpi-daemon`, elementary Pantheon HIG, and Bodhi `Moksha`/low-RAM ergonomics",
         "Keep themes/keybindings declarative and swappable; bundle assets offline without external CDNs.",
     ),
     "Offline-First Web Suite (Office, BI, Craft, Data, Apps)": (
@@ -345,7 +345,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Virtualization, Containers & App Environments": (
         "Debian unprivileged user namespaces, `qemu-system`/`libvirt`, and OCI container isolation",
-        "Linux Mint sandboxed app-runner ergonomics and safe host-mount defaults",
+        "Qubes OS compartment/disposable-VM isolation (`sys-net`/`sys-firewall`/`qrexec`), Fedora Toolbox/Podman, and Mint sandboxed app-runner ergonomics",
         "Drop capabilities by default, validate image digests/paths, and clean up overlay/namespace state on failure.",
     ),
     "Live Image, Installer, Preseed & First-Run Polish": (
