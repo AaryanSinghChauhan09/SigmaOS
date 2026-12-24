@@ -11,8 +11,8 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 404 source file(s), ~103436 LOC + 164 shell script(s), ~20271 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 12
-- **Last commit:** docs: add Build & Test section to AGENTS.md (2026-12-23)
-- **Working tree:** clean
+- **Last commit:** registry: replace 523 degenerate descriptions with canonical text (2026-12-23)
+- **Working tree:** 1 uncommitted change(s)
 
 ## Connection status
 
