@@ -1446,3 +1446,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["unattended-upgrades", "security-updates"]
+
+[[component]]
+name = "SigmaOS-mintupdate"
+description = "Mint-inspired update policy and backend-reported update lifecycle; no repository or package operations"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mintupdate.git"
+engine = "update_checker"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sigmaos-mintupdate"]
