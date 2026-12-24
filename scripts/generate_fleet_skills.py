@@ -320,12 +320,12 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Security, Sandboxing & Identity": (
         "Debian Hardening (`-fPIE`, `_FORTIFY_SOURCE=3`, AppArmor/Landlock) and Tails/Parrot ephemeral `/run` live hardening",
-        "Fedora SELinux enforcing, Qubes `qrexec`/compartment isolation, and Linux Mint `ufw` sane defaults",
+        "Fedora SELinux enforcing, Kali forensic/audit isolation (`kali-tweaks`, non-root capture), Qubes `qrexec`, and Mint `ufw` defaults",
         "Enforce `0700`/`0600` secret file modes, zero hardcoded credentials, opt-in debug modes, and fail-closed auth.",
     ),
     "Networking, IPC & Protocols": (
         "Debian `NetworkManager` / `systemd-networkd` / `iproute2` / `nftables` clean separation",
-        "Linux Mint zero-config Wi-Fi/Bluetooth tray UX and offline-friendly diagnostics",
+        "Linux Mint zero-config Wi-Fi/Bluetooth tray UX and Kali unprivileged/bounded packet-capture & network-audit diagnostics",
         "Bound timeouts and buffers; validate IPv4/IPv6/URLs strictly and redact credentials from logs.",
     ),
     "Storage, Filesystems & Snapshots": (
@@ -350,7 +350,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Live Image, Installer, Preseed & First-Run Polish": (
         "Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning",
-        "Linux Mint `live-installer`/`mintstick`, Pop!_OS `popsicle`/recovery refresh, and Bodhi minimal low-RAM live profile",
+        "Mint `live-installer`/`mintstick`, Pop!_OS `popsicle`/recovery refresh, Bodhi minimal low-RAM, and Kali read-only forensic boot",
         "Pin `trixie`, hold live credentials only in volatile `/run`, support UEFI+BIOS dual boot, and default disk writes to `--dry-run`.",
     ),
     "CLI Utilities, Coreutils, Developer Tools & Libraries": (
