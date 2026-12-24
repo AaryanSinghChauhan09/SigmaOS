@@ -305,8 +305,8 @@ bash -n tools-sigmaos.sh 2>/dev/null || true
 DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     "Kernel, Bootloader & Hardware Abstraction": (
         "Debian `linux-image` / `initramfs-tools` / GRUB2 `trixie` packaging & `usrmerge` layout",
-        "Linux Mint hardware-enablement (`mintdrivers` / Driver Manager) and friendly boot/recovery defaults",
-        "Validate partition UUIDs, kernel cmdlines, and initramfs hooks fail-fast; support swappable boot entries.",
+        "Linux Mint hardware-enablement (`mintdrivers`) and Pop!_OS `kernelstub` / `system76-power` ESP & hybrid-GPU defaults",
+        "Validate partition UUIDs, kernel cmdlines, and initramfs hooks fail-fast; support swappable boot entries and power/GPU profiles.",
     ),
     "Init System & Service Supervision": (
         "Debian `systemd` / `sysvinit` / Devuan `openrc`/`runit` unit separation and `policy-rc.d` discipline",
@@ -335,7 +335,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Desktop Environment, Wayland, Display & Theming": (
         "Debian Desktop Tasks (`tasksel`), XDG Base Directory compliance, and PipeWire + WirePlumber audio",
-        "Linux Mint Cinnamon/XApp ergonomics, `mintdesktop`, `mintwelcome` first-run polish, and cohesive Mint-Y theming",
+        "Linux Mint Cinnamon/XApp ergonomics (`mintwelcome`) and Pop!_OS `COSMIC`/`pop-shell` auto-tiling + `hidpi-daemon` scaling",
         "Keep themes/keybindings declarative and swappable; bundle assets offline without external CDNs.",
     ),
     "Offline-First Web Suite (Office, BI, Craft, Data, Apps)": (
@@ -350,7 +350,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
     ),
     "Live Image, Installer, Preseed & First-Run Polish": (
         "Debian `live-build`, `mmdebstrap`, `debian-installer` `preseed.cfg`, and `trixie` suite pinning",
-        "Linux Mint `live-installer`, `mintwelcome`, `mintlocale`, and `mintstick` guided user experience",
+        "Linux Mint `live-installer`/`mintstick` and Pop!_OS `popsicle` / non-destructive recovery-partition refresh UX",
         "Pin `trixie`, hold live credentials only in volatile `/run`, support UEFI+BIOS dual boot, and default disk writes to `--dry-run`.",
     ),
     "CLI Utilities, Coreutils, Developer Tools & Libraries": (
