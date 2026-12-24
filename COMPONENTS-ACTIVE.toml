@@ -1422,3 +1422,27 @@ visibility = "private"
 depends_on = []
 provides = ["ufw", "firewall-cli"]
 status = "planned"
+
+[[component]]
+name = "SigmaOS-apparmor"
+description = "Mandatory Access Control profile parser and mode manager for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-apparmor.git"
+engine = "apparmor"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["apparmor", "mac-profiles"]
+
+[[component]]
+name = "SigmaOS-unattended-upgrades"
+description = "Automated security upgrade scheduler and origin-pattern validator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-unattended-upgrades.git"
+engine = "unattended-upgrades"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["unattended-upgrades", "security-updates"]
