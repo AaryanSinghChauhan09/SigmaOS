@@ -1957,3 +1957,17 @@ visibility = "public"
 depends_on = []
 provides = ["syscall-table", "syscall-dispatch", "syscall-audit"]
 note = "Implemented locally; 8 tests green; CLI e2e verified (demo dispatch sequence with ENOSYS, names --filter); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-kernel-module"
+description = "kmod-style kernel module database tooling: modules.dep/alias/builtin parsing, dependency load ordering, modalias resolution"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-module"
+engine = "kernel-module"
+category = "Kernel"
+language = "rust"
+inspirations = ["kmod"]
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["modules-dep-parser", "module-load-planner", "modalias-resolver", "kmod-data"]
+note = "Implemented locally; 24 tests green; CLI e2e verified (dep/plan/unload/alias, exit codes); GitHub repo creation pending (rate limit)."

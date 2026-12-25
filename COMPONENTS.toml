@@ -2846,10 +2846,12 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-timeshift"
+archived = true
+note = "Consolidated into SigmaOS-timeshift (published; owns system snapshot + restore). Do not implement separately."
 [[component]]
 name = "SigmaOS-clone-manager"
 description = "Clone manager component for SigmaOS"
@@ -3396,16 +3398,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-kernel-module"
-description = "Kernel module component for SigmaOS"
+description = "kmod-style kernel module database tooling: modules.dep/alias/builtin parsing, dependency load ordering, modalias resolution"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-module"
 engine = "kernel_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+note = "Implemented locally; 24 tests green; CLI e2e verified (dep/plan/unload/alias, exit codes); GitHub repo creation pending (rate limit)."
 [[component]]
 name = "SigmaOS-driver-manager"
 description = "Validated device-driver registration, exact PCI matching, and in-memory lifecycle state"
@@ -18300,10 +18302,11 @@ engine = "common_lib"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-kernel-module"
+note = "Consolidated into SigmaOS-kernel-module (local implementation; kmod database tooling). Do not implement separately."
 [[component]]
 name = "SigmaOS-aur-helper"
 description = "AUR helper for Arch Linux package management with yay/parcli equivalent functionality"
