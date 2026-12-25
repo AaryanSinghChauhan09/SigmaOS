@@ -49703,3 +49703,17 @@ visibility = "public"
 depends_on = ["SigmaOS-kernel"]
 provides = ["power-profiles", "gpu-mode-switching", "platform-profile"]
 note = "Local implementation complete (11 AAA tests, fixture-sysfs verified); GitHub repo pending creation rate limit."
+
+[[component]]
+name = "SigmaOS-kernelstub"
+description = "Atomic ESP kernel/initrd/cmdline sync and systemd-boot entry management"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernelstub"
+engine = "boot"
+category = "System"
+language = "rust"
+inspirations = "kernelstub (Pop!_OS), kernel-install"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-systemd-boot"]
+provides = ["esp-kernel-sync", "boot-entries", "kernelstub"]
+note = "Local implementation complete (10 AAA tests, fixture-ESP verified); GitHub repo pending creation rate limit."

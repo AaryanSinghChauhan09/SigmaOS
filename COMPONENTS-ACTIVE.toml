@@ -1506,3 +1506,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-kernel"]
 provides = ["power-profiles", "gpu-mode-switching", "platform-profile"]
+
+[[component]]
+name = "SigmaOS-kernelstub"
+description = "Atomic ESP kernel/initrd/cmdline sync and systemd-boot entry management for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernelstub.git"
+engine = "kernelstub"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-systemd-boot"]
+provides = ["esp-kernel-sync", "boot-entries", "kernelstub"]
