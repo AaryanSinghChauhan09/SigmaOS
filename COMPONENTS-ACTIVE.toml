@@ -1518,3 +1518,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-systemd-boot"]
 provides = ["esp-kernel-sync", "boot-entries", "kernelstub"]
+
+[[component]]
+name = "SigmaOS-firmware-manager"
+description = "User-facing firmware update manager — guided install/verify/rollback workflows, update policy, and journal over the fwupd mechanism"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-firmware-manager.git"
+engine = "firmware-manager"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-fwupd"]
+provides = ["firmware-manager", "update-policy", "firmware-journal"]

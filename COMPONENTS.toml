@@ -19846,15 +19846,17 @@ inspirations = "None"
 
 [[component]]
 name = "SigmaOS-firmware-manager"
-description = "Firmware Manager firmware manager compatibility layer for SigmaOS"
+description = "User-facing firmware update manager — guided install/verify/rollback workflows, update policy, and journal over the fwupd mechanism"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-firmware-manager"
-engine = "app_integration"
+engine = "firmware-manager"
 category = "System"
-languages = ["Rust"]
-dependencies = []
-public = true
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "fwupd, firmware-manager"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-fwupd"]
+provides = ["firmware-manager", "update-policy", "firmware-journal"]
+note = "Implemented locally; 14 tests green; e2e-verified against fake fwupd. GitHub repo pending rate-limit cooldown."
 
 [[component]]
 name = "SigmaOS-software-updater"
