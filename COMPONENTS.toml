@@ -8347,10 +8347,11 @@ engine = "power_profiles"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-power-profiles-daemon"
+note = "Consolidated into SigmaOS-power-profiles-daemon (published; now covers profiles + boost + governors + triggers). Do not implement separately."
 [[component]]
 name = "SigmaOS-help-center"
 description = "In-app help and documentation browser"
@@ -25324,7 +25325,7 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-power-profiles-daemon"
-description = "Power profile CLI"
+description = "Power profile daemon: power-saver/balanced/performance profiles via platform_profile or cpufreq, turbo boost control, governor management, AC/battery/thermal triggers with dwell hysteresis"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-power-profiles-daemon"
 engine = "component"
 category = "Components"
@@ -25332,7 +25333,8 @@ language = "rust"
 inspirations = "None"
 visibility = "public"
 depends_on = []
-
+note = "Published; 19 tests green; e2e verified on intel_pstate host (boost status, governor list, trigger mapping)."
+status = "implemented"
 [[component]]
 name = "SigmaOS-qrencode"
 description = "QR code generator CLI"
