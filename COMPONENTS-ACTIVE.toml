@@ -1530,3 +1530,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-fwupd"]
 provides = ["firmware-manager", "update-policy", "firmware-journal"]
+
+[[component]]
+name = "SigmaOS-macchanger"
+description = "MAC address inspection and spoofing for SigmaOS network interfaces — random locally-administered addresses, permanent restore, dry-run and JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-macchanger.git"
+engine = "macchanger"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["macchanger", "mac-spoofing", "interface-mac"]

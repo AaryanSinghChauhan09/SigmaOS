@@ -49719,3 +49719,17 @@ visibility = "public"
 depends_on = ["SigmaOS-systemd-boot"]
 provides = ["esp-kernel-sync", "boot-entries", "kernelstub"]
 note = "Published to GitHub; 10 AAA tests green; fixture-ESP verified end-to-end."
+
+[[component]]
+name = "SigmaOS-macchanger"
+description = "MAC address inspection and spoofing for SigmaOS network interfaces — random locally-administered addresses, permanent restore, dry-run and JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-macchanger"
+engine = "macchanger"
+category = "System"
+language = "rust"
+inspirations = "macchanger, Kali/Qubes MAC isolation"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["macchanger", "mac-spoofing", "interface-mac"]
+note = "Local implementation complete (16 tests green, fake ip/ethtool e2e verified); GitHub repo pending creation rate limit."
