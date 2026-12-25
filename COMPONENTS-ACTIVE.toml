@@ -2111,3 +2111,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-packages", "SigmaOS-apt-cache"]
 provides = ["dpkg-dev", "dpkg-buildpackage", "dpkg-source", "dpkg-gencontrol", "dpkg-genchanges"]
+
+[[component]]
+name = "SigmaOS-lxc"
+description = "SigmaOS unprivileged system container manager & rootfs lifecycle controller"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lxc.git"
+engine = "lxc"
+category = "Virtualization"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-bubblewrap", "SigmaOS-cgroups"]
+provides = ["lxc", "lxc-create", "lxc-start", "lxc-stop", "unprivileged-containers"]
+
+[[component]]
+name = "SigmaOS-mintinstall"
+description = "SigmaOS curated software catalog & Flatpak/deb installer frontend"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mintinstall.git"
+engine = "mintinstall"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-packages", "SigmaOS-apt-cache"]
+provides = ["mintinstall", "software-catalog", "flatpak-deb-frontend"]
