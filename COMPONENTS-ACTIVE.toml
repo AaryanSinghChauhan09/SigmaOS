@@ -1775,3 +1775,31 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-pve-manager"]
 note = "Implemented locally; 8 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-session-logger"
+description = "Session and command audit logger — login/logout journal, session tracking, filtered event queries (auditd-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-session-logger"
+engine = "session_logger"
+category = "System Services"
+language = "rust"
+inspirations = "auditd, systemd-logind"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-session-logger"]
+note = "Implemented locally; 8 tests green; CLI e2e verified (open/log/close/sessions/summary/events); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-task-scheduler"
+description = "Task scheduler — cron-style recurring jobs and at-style one-shot jobs with persistent job store (cron/systemd-timer-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-task-scheduler"
+engine = "task_scheduler"
+category = "System Services"
+language = "rust"
+inspirations = "cron, systemd-timer"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-task-scheduler"]
+note = "Implemented locally; 18 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."

@@ -8509,16 +8509,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-session-logger"
-description = "Session and command audit logger"
+description = "Session and command audit logger — login/logout journal, session tracking, filtered event queries (auditd-inspired)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-session-logger"
 engine = "session_logger"
-category = "Utilities"
+category = "System Services"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "auditd, systemd-logind"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+note = "Implemented locally; 8 tests green; CLI e2e verified (open/log/close/sessions/summary/events); GitHub repo creation pending (rate limit)."
 [[component]]
 name = "SigmaOS-log-rotator"
 description = "Log rotation engine (size/time policies, generations)"
