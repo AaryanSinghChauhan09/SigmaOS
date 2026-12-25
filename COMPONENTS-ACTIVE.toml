@@ -1633,3 +1633,17 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-power"]
 note = "Implemented locally; 11 tests green; live sysfs smoke test verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-notify"
+description = "Desktop notifications — daemon, client spool, dunst-style rules engine, append-only history"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-notify"
+engine = "notify"
+category = "Desktop/UI"
+language = "rust"
+inspirations = "dunst, mako, freedesktop Desktop Notifications spec"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-notify"]
+note = "Implemented locally; 15 tests green; e2e send/daemon/history verified; GitHub repo creation pending (rate limit)."
