@@ -14,6 +14,31 @@
 
 
 [[component]]
+name = "SigmaOS-archpath"
+description = "archpath-compatible tla/Bazaar archive-name helper (devscripts)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archpath"
+engine = "packaging"
+category = "Package Management"
+language = "rust"
+inspirations = "archpath (devscripts)"
+visibility = "public"
+depends_on = []
+provides = ["archpath", "sigmaos-archpath"]
+note = "Published to GitHub; 6 AAA integration tests green; 11/11 differential cases byte-identical vs devscripts archpath."
+
+[[component]]
+name = "SigmaOS-autopkgtest"
+description = "DEP-8 isolated package test runner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-autopkgtest"
+engine = "system"
+category = "Package Management"
+language = "rust"
+inspirations = "autopkgtest (Debian)"
+visibility = "public"
+depends_on = []
+provides = ["autopkgtest", "dep8-runner"]
+
+[[component]]
 name = "SigmaOS-kernel"
 description = "SigmaOS microkernel core (scheduler, VFS, syscall gate, memory)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel"
@@ -49,6 +74,42 @@ visibility = "private"
 depends_on = ["SigmaOS-kernel"]
 
 [[component]]
+name = "SigmaOS-piuparts"
+description = "Package install, upgrade, and purge verification engine for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-piuparts"
+engine = "system"
+category = "Package Management"
+language = "rust"
+inspirations = "piuparts (Debian)"
+visibility = "public"
+depends_on = []
+provides = ["piuparts", "deb-qa"]
+
+[[component]]
+name = "SigmaOS-pkg"
+description = "Package management component for SigmaOS — package database, install, remove, and dependency resolution"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pkg"
+engine = "component"
+category = "System Services"
+language = "rust"
+visibility = "public"
+status = "scaffold"
+depends_on = []
+provides = ["sigmaos-pkg"]
+
+[[component]]
+name = "SigmaOS-sbuild"
+description = "Clean-room Debian package chroot builder for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sbuild"
+engine = "system"
+category = "Package Management"
+language = "rust"
+inspirations = "sbuild (Debian)"
+visibility = "public"
+depends_on = []
+provides = ["sbuild", "chroot-builder"]
+
+[[component]]
 name = "SigmaOS-security"
 description = "Privilege separation, LSM hooks, secure defaults"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-security"
@@ -58,6 +119,19 @@ language = "rust"
 inspirations = "None"
 visibility = "private"
 depends_on = ["SigmaOS-kernel"]
+
+[[component]]
+name = "SigmaOS-svnpath"
+description = "svnpath-compatible Subversion URL helper (devscripts)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-svnpath"
+engine = "vcs"
+category = "Version Control"
+language = "rust"
+inspirations = "svnpath (devscripts)"
+visibility = "public"
+depends_on = []
+provides = ["svnpath", "sigmaos-svnpath"]
+note = "Published to GitHub; 7 AAA integration tests green; differential suite byte-identical vs devscripts svnpath.pl (stubbed svn/svk)."
 
 [[component]]
 name = "SigmaOS-system"
@@ -203,6 +277,18 @@ language = "shell"
 inspirations = "None"
 visibility = "public"
 depends_on = ["SigmaOS-common", "SigmaOS-packages", "SigmaOS-system"]
+
+[[component]]
+name = "SigmaOS-ufw"
+description = "Uncomplicated firewall policy frontend over nftables for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ufw"
+engine = "firewall"
+category = "Security"
+language = "rust"
+inspirations = "ufw (Debian/Ubuntu)"
+visibility = "public"
+depends_on = []
+provides = ["ufw", "firewall-cli"]
 
 [[component]]
 name = "SigmaOS-update"
@@ -498,6 +584,19 @@ language = "rust"
 inspirations = "None"
 visibility = "public"
 depends_on = ["SigmaOS-desktop", "SigmaOS-system"]
+
+[[component]]
+name = "SigmaOS-whodepends"
+description = "whodepends-compatible dependent-maintainer reporter (devscripts)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-whodepends"
+engine = "packaging"
+category = "Package Management"
+language = "rust"
+inspirations = "whodepends (devscripts)"
+visibility = "public"
+depends_on = []
+provides = ["whodepends", "sigmaos-whodepends"]
+note = "Published to GitHub; 7 AAA integration tests green; differential suite byte-identical vs devscripts whodepends (stubbed apt-cache)."
 
 [[component]]
 name = "SigmaOS-window-management-library"
