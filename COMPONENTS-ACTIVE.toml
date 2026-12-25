@@ -1831,3 +1831,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-binutils"]
 note = "Implemented locally; 7 tests green; GNU ar interop verified both directions; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-qos"
+description = "Token-bucket policer and strict-priority/DRR schedulers for SigmaOS (tc tbf/prio/drr-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-qos"
+engine = "qos"
+category = "Network"
+language = "rust"
+inspirations = "tc, drr"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-qos"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (police + sp/drr schedule); GitHub repo creation pending (rate limit)."

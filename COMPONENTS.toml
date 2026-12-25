@@ -18218,15 +18218,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-qos"
-description = "Token-bucket policer and strict-priority/DRR schedulers for SigmaOS"
+description = "Token-bucket policer and strict-priority/DRR schedulers for SigmaOS (tc tbf/prio/drr-inspired)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-qos"
-engine = "common_lib"
+engine = "qos"
 category = "Network"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "tc, drr"
+status = "implemented"
 visibility = "public"
-depends_on = []
+depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (police + sp/drr schedule); GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-traffic"
