@@ -2888,16 +2888,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-icon-theme"
-description = "Icon theme component for SigmaOS"
+description = "Icon theme component for SigmaOS (consolidated into SigmaOS-theme-icon)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-icon-theme"
 engine = "theme_engine"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-theme-icon"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-cursor-theme"
 description = "Cursor theme component for SigmaOS"
@@ -9547,16 +9548,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-creative"
-description = "Part of SigmaOS architecture: SigmaOS-creative"
+description = "Part of SigmaOS architecture: SigmaOS-creative (consolidated into SigmaOS-creative-tools-complete)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-creative"
 engine = "common_lib"
 category = "Developer Tools"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-creative-tools-complete"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-crypto"
 description = "Cryptographic primitives and libraries for the SigmaOS project."
@@ -11040,15 +11042,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-ansible"
-description = "SigmaOS-ansible \u2014 Virtualization component for SigmaOS, inspired by Debian ansible. Declared scope; repository pending publication."
+description = "SigmaOS-ansible \u2014 Virtualization component for SigmaOS, inspired by Debian ansible. Declared scope; repository pending publication. (consolidated into SigmaOS-ansible-bootstrap)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ansible"
 engine = "virtualization"
 category = "Virtualization"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-ansible-bootstrap"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-ant"
 description = "SigmaOS-ant \u2014 DevOps component for SigmaOS, inspired by Debian ant. Declared scope; repository pending publication."
@@ -18726,7 +18729,7 @@ status = "planned"
 
 [[component]]
 name = "SigmaOS-minix-kernel"
-description = "Minix kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
+description = "Minix kernel compatibility layer for SigmaOS with kernel abstractions and system calls (consolidated into SigmaOS-kernel-minix)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-minix-kernel"
 engine = "Rust"
 category = "Kernel"
@@ -18734,11 +18737,12 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-kernel-minix"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-reactos-kernel"
-description = "ReactOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
+description = "ReactOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls (consolidated into SigmaOS-kernel-reactos)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-reactos-kernel"
 engine = "Rust"
 category = "Kernel"
@@ -18746,8 +18750,9 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-kernel-reactos"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-redox-kernel"
 description = "RedoxOS kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
@@ -18773,7 +18778,7 @@ inspirations = "None"
 
 [[component]]
 name = "SigmaOS-xnu-kernel"
-description = "XNU kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
+description = "XNU kernel compatibility layer for SigmaOS with kernel abstractions and system calls (consolidated into SigmaOS-kernel-xnu)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xnu-kernel"
 engine = "Rust"
 category = "Kernel"
@@ -18781,8 +18786,9 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-kernel-xnu"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-zircon-kernel"
 description = "Zircon kernel compatibility layer for SigmaOS with kernel abstractions and system calls"
@@ -20137,7 +20143,7 @@ inspirations = "None"
 
 [[component]]
 name = "SigmaOS-vpn"
-description = "VPN vpn compatibility layer for SigmaOS"
+description = "VPN vpn compatibility layer for SigmaOS (consolidated into SigmaOS-vpn-manager)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-vpn"
 engine = "app_integration"
 category = "Network"
@@ -20145,8 +20151,9 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-vpn-manager"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-ssh-server"
 description = "SSH Server ssh server compatibility layer for SigmaOS"
@@ -27049,16 +27056,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-desktop-remote"
-description = " desktop remote"
+description = " desktop remote (consolidated into SigmaOS-remote-desktop)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-desktop-remote"
 engine = "desktop"
 category = "Desktop"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-remote-desktop"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-desktop-search"
 description = " desktop search"
@@ -28172,16 +28180,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-xdg-desktop-portal"
-description = " xdg desktop portal"
+description = " xdg desktop portal (consolidated into SigmaOS-desktop-portal)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xdg-desktop-portal"
 engine = "desktop"
 category = "Desktop"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-desktop-portal"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-xdg-desktop-portal-gtk"
 description = " xdg desktop portal gtk"
@@ -37754,15 +37763,17 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-volume"
-description = "SigmaOS integration for SigmaOS volume control: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for SigmaOS volume control: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-volume-manager)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-volume"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS volume control"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-volume-manager"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-winter"
 description = "SigmaOS integration for Winter theme: package management, config deployment, and CLI helpers."
@@ -37853,15 +37864,17 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-system-update"
-description = "SigmaOS integration for SigmaOS system updater: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for SigmaOS system updater: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-update-system)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system-update"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS system updater"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-update-system"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-trizen"
 description = "SigmaOS integration for trizen AUR helper: package management, config deployment, and CLI helpers."
