@@ -87,15 +87,16 @@ provides = ["piuparts", "deb-qa"]
 
 [[component]]
 name = "SigmaOS-pkg"
-description = "Package management component for SigmaOS — package database, install, remove, and dependency resolution"
+description = "Package management component for SigmaOS — consolidated into SigmaOS-packages (pkg-core/pkg-solver cover format+solver)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pkg"
 engine = "component"
 category = "System Services"
 language = "rust"
 visibility = "public"
-status = "scaffold"
+status = "archived"
 depends_on = []
 provides = ["sigmaos-pkg"]
+consolidated_into = "SigmaOS-packages"
 
 [[component]]
 name = "SigmaOS-sbuild"
