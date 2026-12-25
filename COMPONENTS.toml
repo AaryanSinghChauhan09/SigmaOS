@@ -6318,9 +6318,11 @@ engine = "kernel_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (demo filters, JSONL replay, strace-style render); GitHub repo creation pending (rate limit)."
+provides = ["syscall-tracer", "trace-filter", "strace-renderer"]
 
 [[component]]
 name = "SigmaOS-library-call"

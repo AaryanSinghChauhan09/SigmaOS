@@ -2039,3 +2039,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["waybar-themes", "waybar-css-renderer", "waybar-config"]
+
+[[component]]
+name = "SigmaOS-kernel-call"
+description = "Strace-inspired syscall tracer: enter/exit trace events, -e trace class/name filters, strace-style rendering"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-call.git"
+engine = "kernel-call"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["syscall-tracer", "trace-filter", "strace-renderer"]
