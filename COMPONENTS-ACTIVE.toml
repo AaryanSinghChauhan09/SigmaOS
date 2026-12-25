@@ -1873,3 +1873,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-state-of-components"]
 note = "Implemented locally; 5 tests green; e2e verified on live registry (4375 components, 10 pending publish, 0 drift); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-ethernet"
+description = "Ethernet II frame codec and ARP packet encode/decode for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ethernet"
+engine = "ethernet"
+category = "Network"
+language = "rust"
+inspirations = "IEEE 802.3, RFC 826"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-ethernet"]
+note = "Implemented locally; 9 tests green; CLI e2e verified (arp-request→encode-eth→decode round-trip); GitHub repo creation pending (rate limit)."

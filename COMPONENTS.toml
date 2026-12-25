@@ -18215,13 +18215,14 @@ depends_on = []
 name = "SigmaOS-ethernet"
 description = "Ethernet II frame codec and ARP packet encode/decode for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ethernet"
-engine = "common_lib"
+engine = "ethernet"
 category = "Network"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "IEEE 802.3, RFC 826"
+status = "implemented"
 visibility = "public"
-depends_on = []
+depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 9 tests green; CLI e2e verified (arp-request→encode-eth→decode round-trip); GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-qos"
