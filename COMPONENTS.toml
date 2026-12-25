@@ -3031,16 +3031,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-text-effects"
-description = "Text effects component for SigmaOS"
+description = "Text effects component for SigmaOS (consolidated into SigmaOS-terminal-text-effects)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-text-effects"
 engine = "tte"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-terminal-text-effects"
 [[component]]
 name = "SigmaOS-image-editor"
 description = "Image editor component for SigmaOS"
@@ -4071,16 +4071,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-creative-tools"
-description = "Creative tools component for SigmaOS"
+description = "Creative tools component for SigmaOS (consolidated into SigmaOS-creative-tools-complete)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-creative-tools"
 engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-creative-tools-complete"
 [[component]]
 name = "SigmaOS-monitoring-tools"
 description = "Monitoring tools component for SigmaOS"
@@ -5729,16 +5729,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-interface"
-description = "Interface component for SigmaOS"
+description = "Interface component for SigmaOS (consolidated into SigmaOS-network-interface)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-interface"
 engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-network-interface"
 [[component]]
 name = "SigmaOS-driver"
 description = "Driver component for SigmaOS"
@@ -5764,16 +5764,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-component"
-description = "Component component for SigmaOS"
+description = "Component component for SigmaOS (consolidated into SigmaOS-component-core)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-component"
 engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-component-core"
 [[component]]
 name = "SigmaOS-module"
 description = "Module component for SigmaOS"
@@ -6713,16 +6713,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-dependency-resolver"
-description = "Dependency resolution component for SigmaOS"
+description = "Dependency resolution component for SigmaOS (consolidated into SigmaOS-pkg-solver)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dependency-resolver"
 engine = "resolver"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-pkg-solver"
 [[component]]
 name = "SigmaOS-grub-themes"
 description = "GRUB themes component for SigmaOS"
@@ -9723,16 +9723,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-input"
-description = "Input device management (keyboard, mouse, touch) for the SigmaOS project."
+description = "Input device management (keyboard, mouse, touch) for the SigmaOS project. (consolidated into SigmaOS-input-manager)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-input"
 engine = "dev_tools"
 category = "Developer Tools"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-input-manager"
 [[component]]
 name = "SigmaOS-integration"
 description = "SigmaOS component integration layer and glue code"
@@ -10985,15 +10985,15 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-animation"
-description = "SigmaOS-animation \u2014 Graphics component for SigmaOS. Declared scope; repository pending publication."
+description = "SigmaOS-animation \u2014 Graphics component for SigmaOS. Declared scope; repository pending publication. (consolidated into SigmaOS-animation-tool)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-animation"
 engine = "graphics_lib"
 category = "Graphics"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-animation-tool"
 [[component]]
 name = "SigmaOS-anjuta"
 description = "SigmaOS-anjuta \u2014 Development Tools component for SigmaOS, inspired by Debian Anjuta. Declared scope; repository pending publication."
@@ -15626,10 +15626,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-emacs-typescript"
 engine = "text_editor"
 category = "Text Editors"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-emacs-config-directory"
 [[component]]
 name = "SigmaOS-emacs-typography-theme-directory"
 description = "Emacs theme-directory scaffold Consolidated into SigmaOS-emacs-config-directory (stub removal 2026-12-08)"
@@ -15677,10 +15677,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-emacs-yasnippet"
 engine = "text_editor"
 category = "Text Editors"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-emacs-config-directory"
 [[component]]
 name = "SigmaOS-emacs-zooming-theme-directory"
 description = "Emacs theme-directory scaffold Consolidated into SigmaOS-emacs-config-directory (stub removal 2026-12-08)"
@@ -16804,10 +16804,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-Node-js-Binary"
 engine = "language_runtime"
 category = "Languages"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-Node.js-Binary"
 [[component]]
 name = "SigmaOS-office-integration"
 description = "SigmaOS-office-integration \u2014 Office component for SigmaOS, inspired by LibreOffice UNO."
@@ -17306,15 +17306,15 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-release"
-description = "test"
+description = "test (consolidated into SigmaOS-release-promotion)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-release"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-release-promotion"
 [[component]]
 name = "SigmaOS-releng"
 description = "SigmaOS releng component (Arch Linux inspired) (upstream: archlinux/releng)"
@@ -20507,7 +20507,7 @@ status = "planned"
 
 [[component]]
 name = "SigmaOS-endeavouros"
-description = "EndeavourOS distribution compatibility layer for SigmaOS"
+description = "EndeavourOS distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-endeavouros)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-endeavouros"
 engine = "Rust"
 category = "Distribution"
@@ -20515,11 +20515,11 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-endeavouros"
 [[component]]
 name = "SigmaOS-kali"
-description = "Kali distribution compatibility layer for SigmaOS"
+description = "Kali distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-kali)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kali"
 engine = "Rust"
 category = "Distribution"
@@ -20527,11 +20527,11 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-kali"
 [[component]]
 name = "SigmaOS-parrot"
-description = "Parrot distribution compatibility layer for SigmaOS"
+description = "Parrot distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-parrot)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-parrot"
 engine = "Rust"
 category = "Distribution"
@@ -20539,11 +20539,11 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-parrot"
 [[component]]
 name = "SigmaOS-slackware"
-description = "Slackware distribution compatibility layer for SigmaOS"
+description = "Slackware distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-slackware)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-slackware"
 engine = "Rust"
 category = "Distribution"
@@ -20551,11 +20551,11 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-slackware"
 [[component]]
 name = "SigmaOS-suse"
-description = "SUSE distribution compatibility layer for SigmaOS"
+description = "SUSE distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-suse)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-suse"
 engine = "Rust"
 category = "Distribution"
@@ -20563,8 +20563,8 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-suse"
 [[component]]
 name = "SigmaOS-opensuse"
 description = "openSUSE distribution compatibility layer for SigmaOS"
@@ -20579,7 +20579,7 @@ status = "planned"
 
 [[component]]
 name = "SigmaOS-elementaryos"
-description = "elementaryOS distribution compatibility layer for SigmaOS"
+description = "elementaryOS distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-elementaryos)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-elementaryos"
 engine = "Rust"
 category = "Distribution"
@@ -20587,8 +20587,8 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-linux-elementaryos"
 [[component]]
 name = "SigmaOS-mint"
 description = "Mint distribution compatibility layer for SigmaOS"
@@ -22425,16 +22425,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-nspawn"
-description = "systemd-nspawn integration for SigmaOS (systemd-nspawn inspired)"
+description = "systemd-nspawn integration for SigmaOS (systemd-nspawn inspired) (consolidated into SigmaOS-systemd-nspawn)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-nspawn"
 engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-systemd-nspawn"
 [[component]]
 name = "SigmaOS-ocaml"
 description = "ocaml integration for SigmaOS (Debian ocaml inspired)"
@@ -26095,16 +26095,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-kernel-version"
-description = "kernel version component"
+description = "kernel version component (consolidated into SigmaOS-kernel-version-selection)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-version"
 engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-kernel-version-selection"
 [[component]]
 name = "SigmaOS-recovery-boot"
 description = "recovery boot component"
@@ -34587,15 +34587,16 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-emacs-vterm"
-description = "SigmaOS integration for Emacs vterm: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for Emacs vterm: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-emacs-config-directory)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-emacs-vterm"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Emacs vterm"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-emacs-config-directory"
 [[component]]
 name = "SigmaOS-featherpad"
 description = "SigmaOS integration for FeatherPad editor: package management, config deployment, and CLI helpers."
@@ -37219,15 +37220,16 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-gtk-theme"
-description = "SigmaOS integration for SigmaOS GTK theme: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for SigmaOS GTK theme: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-theme-gtk)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gtk-theme"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS GTK theme"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-theme-gtk"
 [[component]]
 name = "SigmaOS-hack"
 description = "SigmaOS integration for Hack font: package management, config deployment, and CLI helpers."
@@ -37817,15 +37819,16 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-hyprland"
-description = "SigmaOS integration for SigmaOS Hyprland compositor: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for SigmaOS Hyprland compositor: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-hyprland-config)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hyprland"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS Hyprland compositor"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-hyprland-config"
 [[component]]
 name = "SigmaOS-swayidle"
 description = "SigmaOS integration for swayidle: package management, config deployment, and CLI helpers."
@@ -38112,15 +38115,16 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-emacs-gtk"
-description = "SigmaOS integration for GNU Emacs: package management, config deployment, and CLI helpers."
+description = "SigmaOS integration for GNU Emacs: package management, config deployment, and CLI helpers. (consolidated into SigmaOS-emacs-config-directory)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-emacs-gtk"
 engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS-emacs-gtk"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-emacs-config-directory"
 [[component]]
 name = "SigmaOS-enum4linux"
 description = "SigmaOS integration for enum4linux-ng: package management, config deployment, and CLI helpers."
@@ -46206,9 +46210,9 @@ language = "shell"
 inspirations = "debian-installer / calamares"
 visibility = "public"
 depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
-note = "Consolidated into SigmaOS-install; repository not published."
-status = "planned"
-
+note = "Consolidated into published component; do not implement separately."
+status = "archived"
+consolidated_into = "SigmaOS-install"
 [[component]]
 name = "SigmaOS-dpkg-genchanges"
 description = "dpkg-genchanges-compatible .changes file generator (deb-changes(5): Changes/Files/Checksums fields) + .deb overlay packaging"
@@ -46232,9 +46236,9 @@ language = "rust"
 inspirations = "None"
 visibility = "public"
 depends_on = []
-note = "Consolidated into SigmaOS-meta; repository not published."
-status = "planned"
-
+note = "Consolidated into published component; do not implement separately."
+status = "archived"
+consolidated_into = "SigmaOS-meta"
 [[component]]
 name = "SigmaOS-launch"
 description = "XDG .desktop application launcher — find, launch, and manage installed apps."
