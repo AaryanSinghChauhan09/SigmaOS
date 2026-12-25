@@ -2075,3 +2075,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["uapi-parser", "symbol-index", "header-renderer"]
+
+[[component]]
+name = "SigmaOS-kernel-arch"
+description = "Arch Linux kernel meta-component: package plan, mkinitcpio hooks, kernel cmdline"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-arch.git"
+engine = "kernel-arch"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["arch-kernel-profile", "mkinitcpio-plan", "kernel-cmdline"]

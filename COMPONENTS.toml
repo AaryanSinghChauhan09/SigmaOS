@@ -46254,7 +46254,9 @@ language = "unknown"
 inspirations = "Arch Linux"
 visibility = "public"
 depends_on = []
-status = "planned"
+status = "implemented"
+note = "Implemented locally; 16 tests green; CLI e2e verified (params/plan/hooks/conf/packages/demo); GitHub repo creation pending (rate limit)."
+provides = ["arch-kernel-profile", "mkinitcpio-plan", "kernel-cmdline"]
 
 [[component]]
 name = "SigmaOS-dep3changelog"
