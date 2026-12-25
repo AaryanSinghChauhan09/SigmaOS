@@ -2027,3 +2027,15 @@ visibility = "public"
 depends_on = []
 provides = ["network-bringup-planner", "network-rollback", "iproute2-renderer"]
 note = "Implemented locally; 17 tests green; CLI e2e verified (plan→file→rollback roundtrip); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-waybar-themes"
+description = "Waybar theme engine: palette tokens to style.css + config.jsonc, SigmaOS persona themes"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-waybar-themes.git"
+engine = "waybar-themes"
+category = "Desktop Environment"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["waybar-themes", "waybar-css-renderer", "waybar-config"]

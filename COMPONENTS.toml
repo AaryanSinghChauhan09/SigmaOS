@@ -14531,10 +14531,12 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-docker"
 engine = "virtualization"
 category = "Virtualization"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-container-runtime"
+archived = true
+note = "Consolidated into SigmaOS-container-runtime + SigmaOS-container (published; OCI runtime + docker/podman wrapper). Do not implement separately."
 [[component]]
 name = "SigmaOS-documentation"
 description = "Documentation hub: user guide, developer docs, API reference, troubleshooting"
@@ -18351,10 +18353,12 @@ engine = "theming"
 category = "Desktop Environment"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-theme-pack"
+archived = true
+note = "Consolidated into SigmaOS-theme-pack (published; Wallust-style dynamic theme engine). Do not implement separately."
 [[component]]
 name = "SigmaOS-quickshell"
 description = "Quickshell aesthetic bar for SigmaOS persona with system monitoring, application launcher, and workspace management"
@@ -18374,9 +18378,11 @@ engine = "config"
 category = "Desktop Environment"
 language = "css"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
+note = "Implemented locally; 17 tests green; CLI e2e verified (demo all themes, css/config/vars render); GitHub repo creation pending (rate limit)."
+provides = ["waybar-themes", "waybar-css-renderer", "waybar-config"]
 
 [[component]]
 name = "SigmaOS-dpkg-compat"
@@ -18386,10 +18392,12 @@ engine = "package_manager"
 category = "Package Management"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-dpkg"
+archived = true
+note = "Consolidated into SigmaOS-dpkg + SigmaOS-apt (both published; cover dpkg/apt/repo management). Do not implement separately."
 [[component]]
 name = "SigmaOS-portage"
 description = "Gentoo Portage package management compatibility layer with ebuild support, USE flags, and source-based compilation"
@@ -18588,8 +18596,10 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-s6-supervision"
+archived = true
+note = "Consolidated into SigmaOS-s6-supervision (published). Do not implement separately."
 [[component]]
 name = "SigmaOS-gnome-desktop"
 description = "GNOME desktop environment compatibility layer (session, shell, windows, applications, settings, notifications, workspaces, panels, docks)"
