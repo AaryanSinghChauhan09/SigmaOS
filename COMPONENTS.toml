@@ -18297,16 +18297,17 @@ depends_on = []
 note = "Implemented locally; 10 tests green; CLI e2e verified (priority failover, lacp flow stability, JSON persistence); GitHub repo creation pending (rate limit)."
 [[component]]
 name = "SigmaOS-network-setup"
-description = "Network bring-up orchestrator: link detect, addr/gw/mtu steps for SigmaOS"
+description = "Network bring-up orchestrator: ordered iproute2 step plans for link/addr/gateway/MTU/DNS with rollback"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-network-setup"
 engine = "common_lib"
 category = "Network"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
-
+note = "Implemented locally; 17 tests green; CLI e2e verified (plan→file→rollback roundtrip); GitHub repo creation pending (rate limit)."
+provides = ["network-bringup-planner", "network-rollback", "iproute2-renderer"]
 [[component]]
 name = "SigmaOS-kernel-modules"
 description = "Kernel module registry: deps, topo load order, refcounted unload for SigmaOS"
