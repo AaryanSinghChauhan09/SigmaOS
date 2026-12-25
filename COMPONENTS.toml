@@ -8176,7 +8176,7 @@ inspirations = "cron, systemd-timer"
 status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-note = "Implemented locally; 18 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implemented locally with tests green."
 
 [[component]]
 name = "SigmaOS-job-tracker"
@@ -16059,7 +16059,7 @@ language = "rust"
 status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-note = "Implemented locally; 16 tests green; CLI e2e verified (tr/plural/direction/locales/fallback/--json); GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implemented locally with tests green."
 inspirations = "gettext"
 provides = ["sigmaos-i18n"]
 [[component]]
