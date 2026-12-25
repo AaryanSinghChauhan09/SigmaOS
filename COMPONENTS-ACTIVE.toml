@@ -2207,3 +2207,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-live-build", "SigmaOS-debian-installer"]
 provides = ["mx-tools", "mx-boot-repair", "mx-snapshot", "mx-live-usb-maker"]
+
+[[component]]
+name = "SigmaOS-hidpi-daemon"
+description = "SigmaOS Wayland/X11 per-display fractional scaling & mixed-DPI policy daemon"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hidpi-daemon.git"
+engine = "hidpi-daemon"
+category = "Desktop & Display"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-display-manager"]
+provides = ["hidpi-daemon", "fractional-scaling", "per-monitor-dpi"]
+
+[[component]]
+name = "SigmaOS-repoman"
+description = "SigmaOS unified deb822 APT/PPA and Flatpak repository source manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-repoman.git"
+engine = "repoman"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-apt-cache", "SigmaOS-mintinstall"]
+provides = ["repoman", "deb822-sources", "flatpak-remotes"]
