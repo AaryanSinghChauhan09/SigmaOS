@@ -105,7 +105,7 @@ category = "Platform"
 language = "rust"
 visibility = "public"
 depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
-provides = ["component"]
+provides = ["live-installer", "preseed-planner"]
 
 [[component]]
 name = "SigmaOS-system-tools"
@@ -154,7 +154,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["file_compression"]
 
 [[component]]
 name = "SigmaOS-cron"
@@ -190,7 +190,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["log_management"]
 
 [[component]]
 name = "SigmaOS-command"
@@ -202,7 +202,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["command_dispatch", "shell_integration"]
 
 [[component]]
 name = "SigmaOS-updatemanager2"
@@ -227,7 +227,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["system_monitoring"]
 
 [[component]]
 name = "SigmaOS-remote"
@@ -239,7 +239,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["remote_management"]
 
 [[component]]
 name = "SigmaOS-device"
@@ -276,7 +276,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["service_management"]
 
 [[component]]
 name = "SigmaOS-config"
@@ -303,7 +303,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["resource_management"]
 
 [[component]]
 name = "SigmaOS-restore"
@@ -328,7 +328,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["sigmaos-menu"]
 
 [[component]]
 name = "SigmaOS-hardware"
@@ -340,7 +340,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["hardware_info"]
 
 [[component]]
 name = "SigmaOS-cleaner"
@@ -352,7 +352,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["maintenance"]
 
 [[component]]
 name = "SigmaOS-toggle"
@@ -364,7 +364,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["hardware_control"]
 
 [[component]]
 name = "SigmaOS-launch"
@@ -376,7 +376,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["application_launch"]
 
 [[component]]
 name = "SigmaOS-kernel-manager"
@@ -401,7 +401,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["config_refresh"]
 
 [[component]]
 name = "SigmaOS-integrity"
@@ -1078,7 +1078,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["storage_maintenance"]
 
 [[component]]
 name = "SigmaOS-craft-film"
@@ -1333,7 +1333,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["storage_maintenance"]
 
 [[component]]
 name = "SigmaOS-nfs"
@@ -1345,7 +1345,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["network_sharing"]
 
 [[component]]
 name = "SigmaOS-dns"
@@ -1357,7 +1357,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "public"
 depends_on = []
-provides = ["component"]
+provides = ["network_management"]
 
 [[component]]
 name = "SigmaOS-theme-set"
@@ -1369,7 +1369,7 @@ language = "rust"
 inspirations = ["native"]
 visibility = "private"
 depends_on = []
-provides = ["component"]
+provides = ["theme-set", "palette-engine"]
 
 [[component]]
 name = "SigmaOS-sbuild"
