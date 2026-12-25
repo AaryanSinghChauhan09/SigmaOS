@@ -8307,10 +8307,12 @@ engine = "code_editor"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-text-editor"
+archived = true
+note = "Consolidated into SigmaOS-text-editor (published; covers editing engine buffer/search/replace). Do not implement separately."
 [[component]]
 name = "SigmaOS-pdf-viewer"
 description = "PDF Viewer for SigmaOS"
@@ -8331,10 +8333,12 @@ engine = "printer_manager"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-printing"
+archived = true
+note = "Consolidated into SigmaOS-printing (published; covers printer queues, drivers, jobs, IPP/IPLS/LPD). Do not implement separately."
 [[component]]
 name = "SigmaOS-volume-controller"
 description = "Volume Controller for SigmaOS"
@@ -9982,11 +9986,13 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-monitoring"
 engine = "monitoring"
 category = "System Services"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-metrics-collection"
+archived = true
+note = "Consolidated into SigmaOS-metrics-collection (published; metrics collection backend-dispatch) + SigmaOS-prometheus. Do not implement separately."
 [[component]]
 name = "SigmaOS-networking"
 description = "SigmaOS networking stack and protocol implementations"
