@@ -1971,3 +1971,17 @@ visibility = "public"
 depends_on = []
 provides = ["modules-dep-parser", "module-load-planner", "modalias-resolver", "kmod-data"]
 note = "Implemented locally; 24 tests green; CLI e2e verified (dep/plan/unload/alias, exit codes); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-cli-router"
+description = "Command-routing model: command registry, argv resolution with prefix matching, flag/positional parsing, conflict detection, help generation"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cli-router"
+engine = "cli-router"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["Debian exiftool"]
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["cli-router", "command-registry", "argv-resolver", "cli-help"]
+note = "Implemented locally; 19 tests green; CLI e2e verified (demo ok=true, mixed flag forms); GitHub repo creation pending (rate limit)."
