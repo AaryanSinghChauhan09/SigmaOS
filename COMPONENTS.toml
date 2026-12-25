@@ -49986,3 +49986,17 @@ canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-files"]
 note = "Implemented locally; 26 tests green; e2e ls/search/trash/bookmarks verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-seatd"
+description = "Seat management — seats, sessions, device tagging, VT activation (seatd/logind-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-seatd"
+engine = "seatd"
+category = "System Services"
+language = "rust"
+inspirations = "seatd, logind"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-seatd"]
+note = "Implemented locally; 14 tests green; e2e seat/device/session/activate/reap verified; GitHub repo creation pending (rate limit)."
