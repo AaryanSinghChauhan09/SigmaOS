@@ -1675,3 +1675,17 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-files"]
 note = "Implemented locally; 26 tests green; e2e ls/search/trash/bookmarks verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-image-viewer"
+description = "Image metadata engine — decoder-free format detection + header dimensions (PNG/JPEG/GIF/WebP/BMP/SVG/TIFF/AVIF)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-image-viewer"
+engine = "image-viewer"
+category = "Graphics"
+language = "rust"
+inspirations = "gwenview, eog, gthumb, file, exiftool"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-image-viewer"]
+note = "Implemented locally; 12 tests green; live probe on system PNGs verified; GitHub repo creation pending (rate limit)."

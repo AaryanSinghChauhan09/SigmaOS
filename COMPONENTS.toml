@@ -2517,15 +2517,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-image-viewer"
-description = "Image viewer component for SigmaOS"
+description = "Image metadata engine — decoder-free format detection + header dimensions (PNG/JPEG/GIF/WebP/BMP/SVG/TIFF/AVIF)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-image-viewer"
-engine = "media_player"
-category = "Creative"
-language = "unknown"
-inspirations = "None"
-status = "planned"
+engine = "image-viewer"
+category = "Graphics"
+language = "rust"
+inspirations = "gwenview, eog, gthumb, file, exiftool"
 visibility = "public"
+status = "implemented"
 depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-image-viewer"]
+note = "Implemented locally; 12 tests green; live probe on system PNGs verified; GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-screenshot-tool"
