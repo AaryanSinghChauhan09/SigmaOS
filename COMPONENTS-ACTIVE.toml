@@ -1591,3 +1591,17 @@ depends_on = ["SigmaOS-system"]
 provides = ["cloud-init", "cloud-config", "nocloud", "first-boot-provisioning"]
 note = "Implemented locally; 33 tests green; GitHub repo creation pending (rate limit)."
 
+[[component]]
+name = "SigmaOS-archive"
+description = "Archive engine — tar/tar.gz/zip create/list/extract with zip-slip-safe extraction"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archive"
+engine = "archive"
+category = "Utilities"
+language = "rust"
+inspirations = "GNU tar, Info-ZIP, bsdtar, 7-Zip"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-archive"]
+note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+
