@@ -1689,3 +1689,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-image-viewer"]
 note = "Implemented locally; 12 tests green; live probe on system PNGs verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-media-player"
+description = "Playlist/queue engine — M3U/PLS parsing, repeat modes, deterministic seeded shuffle, persistent state"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-media-player"
+engine = "media-player"
+category = "Multimedia"
+language = "rust"
+inspirations = "amarok, exaile, vlc playlist model, mpv"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-media-player"]
+note = "Implemented locally; 18 tests green; e2e load/status/next/shuffle/repeat verified; GitHub repo creation pending (rate limit)."

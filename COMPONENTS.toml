@@ -4686,15 +4686,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-media-player"
-description = "Media player component for SigmaOS"
+description = "Playlist/queue engine — M3U/PLS parsing, repeat modes, deterministic seeded shuffle, persistent state"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-media-player"
-engine = "media_player"
-category = "Creative"
-language = "unknown"
-inspirations = "None"
-status = "planned"
+engine = "media-player"
+category = "Multimedia"
+language = "rust"
+inspirations = "amarok, exaile, vlc playlist model, mpv"
 visibility = "public"
+status = "implemented"
 depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-media-player"]
+note = "Implemented locally; 18 tests green; e2e load/status/next/shuffle/repeat verified; GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-productivity"
