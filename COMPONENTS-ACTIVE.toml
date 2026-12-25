@@ -2051,3 +2051,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["syscall-tracer", "trace-filter", "strace-renderer"]
+
+[[component]]
+name = "SigmaOS-pacman-alternatives"
+description = "update-alternatives model: link groups, priority-based selection, auto/manual mode"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pacman-alternatives.git"
+engine = "pacman-alternatives"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["alternatives-db", "link-group", "priority-selection"]

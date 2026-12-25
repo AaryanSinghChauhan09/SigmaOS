@@ -2055,9 +2055,12 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-dpkg"
+note = "Consolidated into SigmaOS-dpkg (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-github-actions"
@@ -4009,9 +4012,12 @@ engine = "kernel_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-kernel-headers"
+note = "Consolidated into SigmaOS-kernel-headers (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-library-apis"
@@ -4385,9 +4391,12 @@ engine = "system_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-systemd"
+note = "Consolidated into SigmaOS-systemd (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-service-files"
@@ -6616,9 +6625,12 @@ engine = "kernel_optimization"
 category = "System Services"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-sysctl"
+note = "Consolidated into SigmaOS-sysctl (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-aur"
@@ -7191,9 +7203,12 @@ engine = "package_manager"
 category = "Package Management"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-pacman"
+note = "Consolidated into SigmaOS-pacman (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-grub-configurator"
@@ -7307,9 +7322,12 @@ engine = "package_manager"
 category = "Package Management"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-pacman-contrib"
+note = "Consolidated into SigmaOS-pacman-contrib (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-artwork-share"
@@ -7518,9 +7536,11 @@ engine = "package_manager"
 category = "Package Management"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (install/remove/auto/manual/show/list, slave links, JSON persistence); GitHub repo creation pending (rate limit)."
+provides = ["alternatives-db", "link-group", "priority-selection"]
 
 [[component]]
 name = "SigmaOS-repo-manager"
@@ -9355,10 +9375,13 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-boot-config"
 engine = "kernel_core"
 category = "System Services"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-grub"
+note = "Consolidated into SigmaOS-grub (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-boot_config"
@@ -9367,10 +9390,13 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-boot_config"
 engine = "kernel_core"
 category = "System Services"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
+archived = true
+consolidated_into = "SigmaOS-grub"
+note = "Consolidated into SigmaOS-grub (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-branding"
@@ -11653,9 +11679,12 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-aptitude-states"
 engine = "package_manager"
 category = "Package Management"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-aptitude"
+note = "Consolidated into SigmaOS-aptitude (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-ar"
