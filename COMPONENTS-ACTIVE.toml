@@ -1999,3 +1999,17 @@ visibility = "public"
 depends_on = []
 provides = ["inittab-parser", "runlevel-planner", "init-actions"]
 note = "Implemented locally; 19 tests green; CLI e2e verified (demo plans, parse/plan/default); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-job-control"
+description = "POSIX job-control table: foreground/background/stopped jobs, terminal fg pgid, SIGTSTP/SIGTTIN/SIGTTOU/SIGCONT routing decisions"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-job-control"
+engine = "job-control"
+category = "System Services"
+language = "rust"
+inspirations = ["POSIX job control"]
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["job-table", "job-control-model", "signal-routing"]
+note = "Implemented locally; 20 tests green; CLI e2e verified (demo lifecycle); GitHub repo creation pending (rate limit)."
