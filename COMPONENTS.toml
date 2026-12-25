@@ -5892,15 +5892,18 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-disk"
-description = "Disk component for SigmaOS"
+description = "Disk/block-device inspection — lsblk device tree, findmnt mounts, smartctl SMART health"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-disk"
-engine = "common_lib"
-category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-status = "planned"
+engine = "disk"
+category = "System"
+language = "rust"
+inspirations = "gnome-disk-utility, lsblk, findmnt, smartmontools, udisks2"
+status = "implemented"
 visibility = "public"
+canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-disk"]
+note = "Implemented locally; 13 tests green; live lsblk/findmnt verified; GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-ssd"

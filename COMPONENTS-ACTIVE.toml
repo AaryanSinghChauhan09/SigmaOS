@@ -1647,3 +1647,17 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-notify"]
 note = "Implemented locally; 15 tests green; e2e send/daemon/history verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-disk"
+description = "Disk/block-device inspection — lsblk device tree, findmnt mounts, smartctl SMART health"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-disk"
+engine = "disk"
+category = "System"
+language = "rust"
+inspirations = "gnome-disk-utility, lsblk, findmnt, smartmontools, udisks2"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-disk"]
+note = "Implemented locally; 13 tests green; live lsblk/findmnt verified; GitHub repo creation pending (rate limit)."
