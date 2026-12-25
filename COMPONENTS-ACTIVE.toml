@@ -1929,3 +1929,17 @@ visibility = "public"
 depends_on = []
 provides = ["team-model", "link-aggregation", "failover"]
 note = "Implemented locally; 10 tests green; CLI e2e verified (priority failover, lacp flow stability, JSON persistence); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-io-uring"
+description = "io_uring SQ/CQ ring protocol model: SQE/CQE queues, power-of-two rings, overflow and completion-matching semantics"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-io-uring"
+engine = "io-uring"
+category = "System Services"
+language = "rust"
+inspirations = "io_uring, Linux AIO"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["io-uring-model", "async-io-protocol"]
+note = "Implemented locally; 8 tests green; CLI e2e verified (demo ops-consume-complete-drain, user_data matching, bad sizes rejected); GitHub repo creation pending (rate limit)."
