@@ -202,27 +202,35 @@ DOMAINS: dict[str, DomainSpec] = {
 }
 
 
+def _kw(text: str, keys: tuple) -> bool:
+    def _match(k: str) -> bool:
+        tail = "" if k.endswith("-") else r"(?![a-z0-9])"
+        return re.search(r"(?<![a-z0-9])" + re.escape(k) + tail, text) is not None
+
+    return any(_match(k) for k in keys)
+
+
 def classify_domain(name: str, category: str, desc: str) -> DomainSpec:
     text = f"{name} {category} {desc}".lower()
-    if any(k in text for k in ("iso", "installer", "preseed", "live-build", "mmdebstrap", "debootstrap", "calamares", "welcome", "mintstick", "mintlocale", "mint-drivers")):
+    if _kw(text, ("iso", "installer", "preseed", "live-build", "mmdebstrap", "debootstrap", "calamares", "welcome", "mintstick", "mintlocale", "mint-drivers")):
         return DOMAINS["iso_installer"]
-    if any(k in text for k in ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
+    if _kw(text, ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
         return DOMAINS["kernel_boot"]
-    if any(k in text for k in ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
+    if _kw(text, ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
         return DOMAINS["init_services"]
-    if any(k in text for k in ("apt", "dpkg", "pacman", "dnf", "zypper", "xbps", "emerge", "pkgsrc", "aur", "yay", "paru", "pkg", "rpm", "flatpak", "ostree", "package")):
+    if _kw(text, ("apt", "dpkg", "pacman", "dnf", "zypper", "xbps", "emerge", "pkgsrc", "aur", "yay", "paru", "pkg", "rpm", "flatpak", "ostree", "package")):
         return DOMAINS["package_mgmt"]
-    if any(k in text for k in ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "ufw", "pf-")):
+    if _kw(text, ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "ufw", "pf-")):
         return DOMAINS["security_auth"]
-    if any(k in text for k in ("office", "betteroffice", "genoffice", "ilovepdf", "craft", "bi-", "analytics", "notebook", "jupyter", "duckdb", "superset", "metabase", "grafana", "pwa", "web-suite", "browser", "email")):
+    if _kw(text, ("office", "betteroffice", "genoffice", "ilovepdf", "craft", "bi-", "analytics", "notebook", "jupyter", "duckdb", "superset", "metabase", "grafana", "pwa", "web-suite", "browser", "email")):
         return DOMAINS["web_suite"]
-    if any(k in text for k in ("network", "dhcp", "dns", "wifi", "bluetooth", "http", "tls", "vpn", "wireguard", "socket", "ipc", "dbus")):
+    if _kw(text, ("network", "dhcp", "dns", "wifi", "bluetooth", "http", "tls", "vpn", "wireguard", "socket", "ipc", "dbus")):
         return DOMAINS["network_ipc"]
-    if any(k in text for k in ("btrfs", "zfs", "snapshot", "timeshift", "snapper", "storage", "disk", "fs", "mount", "lvm", "raid", "rsync", "backup")):
+    if _kw(text, ("btrfs", "zfs", "snapshot", "timeshift", "snapper", "storage", "disk", "fs", "mount", "lvm", "raid", "rsync", "backup")):
         return DOMAINS["storage_fs"]
-    if any(k in text for k in ("desktop", "hyprland", "sway", "river", "wayland", "x11", "theme", "waybar", "greetd", "sddm", "plymouth", "font", "icon", "cursor", "gtk", "qt", "kvantum", "display", "ui")):
+    if _kw(text, ("desktop", "hyprland", "sway", "river", "wayland", "x11", "theme", "waybar", "greetd", "sddm", "plymouth", "font", "icon", "cursor", "gtk", "qt", "kvantum", "display", "ui")):
         return DOMAINS["desktop_ui"]
-    if any(k in text for k in ("docker", "podman", "container", "qemu", "kvm", "vm", "wine", "proton", "bottles", "virtual", "wasm", "wasi", "sandbox")):
+    if _kw(text, ("docker", "podman", "container", "qemu", "kvm", "vm", "wine", "proton", "bottles", "virtual", "wasm", "wasi", "sandbox")):
         return DOMAINS["containers_virt"]
     return DOMAINS["cli_devtools"]
 

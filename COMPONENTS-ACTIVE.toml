@@ -1542,3 +1542,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["macchanger", "mac-spoofing", "interface-mac"]
+
+[[component]]
+name = "SigmaOS-tor"
+description = "Tor daemon lifecycle and stream-isolation controller — torrc management, control-port auth, circuit/stream status, bootstrap monitoring, SOCKS reachability checks"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tor.git"
+engine = "tor"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["tor", "sigmaos-tor", "stream-isolation"]
