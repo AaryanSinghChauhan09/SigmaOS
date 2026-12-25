@@ -216,10 +216,10 @@ def classify_domain(name: str, category: str, desc: str) -> DomainSpec:
         return DOMAINS["iso_installer"]
     if _kw(text, ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
         return DOMAINS["kernel_boot"]
-    if _kw(text, ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
-        return DOMAINS["init_services"]
     if _kw(text, ("apt", "dpkg", "pacman", "dnf", "zypper", "xbps", "emerge", "pkgsrc", "aur", "yay", "paru", "pkg", "rpm", "flatpak", "ostree", "package")):
         return DOMAINS["package_mgmt"]
+    if _kw(text, ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
+        return DOMAINS["init_services"]
     if _kw(text, ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "ufw", "pf-", "sandbox", "seccomp", "landlock", "firejail", "bubblewrap")):
         return DOMAINS["security_auth"]
     if _kw(text, ("office", "betteroffice", "genoffice", "ilovepdf", "craft", "bi-", "analytics", "notebook", "jupyter", "duckdb", "superset", "metabase", "grafana", "pwa", "web-suite", "browser", "email")):

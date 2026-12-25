@@ -1566,3 +1566,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-bubblewrap"]
 provides = ["firejail", "sandbox", "seccomp-profiles"]
+
+[[component]]
+name = "SigmaOS-apt-cacher-ng"
+description = "APT package-cache daemon — pull-through proxy for Debian repositories with local .deb cache, IPv6/IPv4 listener, preseed-able config"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-apt-cacher-ng.git"
+engine = "apt-cacher-ng"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["apt-cacher", "package-cache", "apt-proxy"]
