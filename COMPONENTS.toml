@@ -4635,7 +4635,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
 provides = ["cloud-init", "cloud-config", "nocloud", "first-boot-provisioning"]
-note = "Implemented locally; 33 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-cloud-features"
@@ -6011,7 +6011,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-disk"]
-note = "Implemented locally; 13 tests green; live lsblk/findmnt verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-ssd"
@@ -19982,7 +19982,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-fwupd"]
 provides = ["firmware-manager", "update-policy", "firmware-journal"]
-note = "Implemented locally; 14 tests green; e2e-verified against fake fwupd. GitHub repo pending rate-limit cooldown."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-software-updater"
@@ -47809,7 +47809,7 @@ inspirations = "which (debianutils)"
 visibility = "public"
 depends_on = []
 provides = ["which", "sigmaos-which"]
-note = "Local implementation complete (8 tests green, verified vs debianutils which); GitHub repo creation rate-limited, push pending."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -48355,7 +48355,7 @@ inspirations = "udev (systemd)"
 visibility = "public"
 depends_on = []
 provides = ["udev", "sigmaos-udev"]
-note = "GitHub repo created empty (placeholder); implementation pending."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49759,7 +49759,7 @@ inspirations = "script (util-linux)"
 visibility = "private"
 depends_on = []
 provides = ["script", "sigmaos-script"]
-note = "Local implementation complete (13 tests green, typescript byte-identical vs util-linux script); GitHub repo creation rate-limited, push pending."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49773,7 +49773,7 @@ inspirations = "GNU gettext msgfmt (gettext-tools)"
 visibility = "public"
 depends_on = []
 provides = ["msgfmt", "sigmaos-msgfmt"]
-note = "Committed locally; push pending (GitHub repo-creation rate limit). 14 tests green, .mo byte-identical vs msgfmt 0.21."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49787,7 +49787,7 @@ inspirations = "diff2patches (devscripts)"
 visibility = "public"
 depends_on = []
 provides = ["diff2patches", "sigmaos-diff2patches"]
-note = "Local implementation complete; 5 AAA integration tests green; 12/12 differential cases byte-identical vs devscripts diff2patches; GitHub repo pending (creation rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49801,7 +49801,7 @@ inspirations = "dpkg-genbuilddeps (devscripts)"
 visibility = "public"
 depends_on = []
 provides = ["dpkg-genbuilddeps", "sigmaos-dpkg-genbuilddeps"]
-note = "Local implementation complete; 5 AAA integration tests green; 13/13 differential cases byte-identical vs devscripts dpkg-genbuilddeps; GitHub repo pending (creation rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49815,7 +49815,7 @@ inspirations = "suspicious-source (devscripts)"
 visibility = "public"
 depends_on = []
 provides = ["suspicious-source", "sigmaos-suspicious-source"]
-note = "Local implementation complete; 7 AAA integration tests green; 34/34 differential cases byte-identical vs devscripts suspicious-source; GitHub repo pending (creation rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49858,7 +49858,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["macchanger", "mac-spoofing", "interface-mac"]
-note = "Local implementation complete (16 tests green, fake ip/ethtool e2e verified); GitHub repo pending creation rate limit."
+note = "Published on GitHub; implementation complete locally."
 [[component]]
 name = "SigmaOS-tor"
 description = "Tor daemon lifecycle and stream-isolation controller — torrc management, control-port auth, circuit/stream status, bootstrap monitoring, SOCKS reachability checks"
@@ -49924,7 +49924,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-about"]
-note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-archive"
@@ -49939,7 +49939,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-archive"]
-note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -49955,7 +49955,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-power"]
-note = "Implemented locally; 11 tests green; live sysfs smoke test verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-notify"
@@ -49985,7 +49985,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-files"]
-note = "Implemented locally; 26 tests green; e2e ls/search/trash/bookmarks verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-seatd"

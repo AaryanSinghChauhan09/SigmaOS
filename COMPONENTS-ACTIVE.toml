@@ -1591,7 +1591,7 @@ inspirations = ["cloud-init (NoCloud)", "Debian cloud images"]
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["cloud-init", "cloud-config", "nocloud", "first-boot-provisioning"]
-note = "Implemented locally; 33 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-archive"
@@ -1605,7 +1605,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-archive"]
-note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 
 [[component]]
@@ -1620,7 +1620,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-about"]
-note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-power"
@@ -1634,7 +1634,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-power"]
-note = "Implemented locally; 11 tests green; live sysfs smoke test verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-notify"
@@ -1662,7 +1662,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-disk"]
-note = "Implemented locally; 13 tests green; live lsblk/findmnt verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-files"
@@ -1676,7 +1676,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-files"]
-note = "Implemented locally; 26 tests green; e2e ls/search/trash/bookmarks verified; GitHub repo creation pending (rate limit)."
+note = "Published on GitHub; implementation complete locally."
 
 [[component]]
 name = "SigmaOS-image-viewer"
