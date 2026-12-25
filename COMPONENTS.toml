@@ -9230,12 +9230,12 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-allocators"
-description = "Low-level Rust memory allocation primitives for SigmaOS, currently comprising a buddy frame allocator and slab allocation/cache code."
+description = "Low-level Rust memory allocation primitives: buddy frame allocator + slab object caches"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-allocators"
 engine = "common_lib"
 category = "Developer Tools"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
@@ -20912,10 +20912,10 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-allocators"
 [[component]]
 name = "SigmaOS-iommu"
 description = "IOMMU: device DMA isolation domains"

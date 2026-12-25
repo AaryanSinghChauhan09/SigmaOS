@@ -1901,3 +1901,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-load-balancer"]
 note = "Implemented locally; 12 tests green; CLI e2e verified (add/pick/health/conn/list --json, exact 5:1:1 smooth-WRR); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-allocators"
+description = "Low-level Rust memory allocation primitives: buddy frame allocator + slab object caches"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-allocators"
+engine = "allocators"
+category = "Developer Tools"
+language = "rust"
+inspirations = "Linux kernel"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["buddy-allocator", "slab-allocator", "memory-primitives"]
+note = "Implemented locally; 16 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
