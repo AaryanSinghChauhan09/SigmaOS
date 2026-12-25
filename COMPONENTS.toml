@@ -8521,16 +8521,16 @@ depends_on = ["SigmaOS-system"]
 note = "Implemented locally; 8 tests green; CLI e2e verified (open/log/close/sessions/summary/events); GitHub repo creation pending (rate limit)."
 [[component]]
 name = "SigmaOS-log-rotator"
-description = "Log rotation engine (size/time policies, generations)"
+description = "Log rotation engine (size/time policies, generations) (consolidated into SigmaOS-logrotate)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-log-rotator"
 engine = "log_rotator"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-logrotate"
 [[component]]
 name = "SigmaOS-icon-packer"
 description = "Icon theme packer"
@@ -9292,16 +9292,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-bar_widgets"
-description = "A Rust status-bar widget state model. The crate exposes widget positions and interaction metadata, widget configuration and visibility state, and a manager for organizing widgets in left, center, and right groups."
+description = "A Rust status-bar widget state model. The crate exposes widget positions and interaction metadata, widget configuration and visibility state, and a manager for organizing widgets in left, center, and right groups. (consolidated into SigmaOS-bar-widgets)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bar_widgets"
 engine = "plugin_registry"
 category = "Utilities"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-bar-widgets"
 [[component]]
 name = "SigmaOS-bin"
 description = "This package contains Rust command-line entry points for SigmaOS and package-management experiments. The source tree defines binaries in src/bin/, including sigmaos, sigpkg, and sigma_pkg, and exposes a SystemBinaries library module."
@@ -18514,7 +18514,7 @@ status = "planned"
 
 [[component]]
 name = "SigmaOS-openrc"
-description = "OpenRC init system compatibility layer with service management, runlevels, dependency resolution, and service scripts"
+description = "OpenRC init system compatibility layer with service management, runlevels, dependency resolution, and service scripts (consolidated into SigmaOS-init-openrc)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-openrc"
 engine = "Rust"
 category = "Init System"
@@ -18522,8 +18522,8 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
-
+status = "archived"
+consolidated_into = "SigmaOS-init-openrc"
 [[component]]
 name = "SigmaOS-runit"
 description = "runit init system compatibility layer with service management, runlevels, dependency resolution, and service supervision"
@@ -31032,16 +31032,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-ostree"
-description = "OSTree"
+description = "OSTree (consolidated into SigmaOS-rpm-ostree)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ostree"
 engine = "declarative_config"
 category = "Declarative Config"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-rpm-ostree"
 [[component]]
 name = "SigmaOS-rpm-ostree"
 description = "rpm-ostree"
