@@ -2063,3 +2063,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["alternatives-db", "link-group", "priority-selection"]
+
+[[component]]
+name = "SigmaOS-kernel-headers"
+description = "UAPI header index: parse linux/*.h defines/enums/structs, symbol DB, header generation"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-headers.git"
+engine = "kernel-headers"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["uapi-parser", "symbol-index", "header-renderer"]
