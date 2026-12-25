@@ -362,7 +362,7 @@ DEBIAN_MINT_DOMAIN_RULES: dict[str, tuple[str, str, str]] = {
         "Pin `trixie`, hold live credentials only in volatile `/run`, support UEFI+BIOS dual boot, and default disk writes to `--dry-run`.",
     ),
     "CLI Utilities, Coreutils, Developer Tools & Libraries": (
-        "Debian `coreutils` / `util-linux` / `debianutils` POSIX/SUSv4 flag, exit-code, and manpage discipline",
+        "Debian `coreutils` / `util-linux` / `debianutils` and GNU (`gitGNU`) `binutils`/`gcc`/`gdb`/`make`/`autotools` POSIX/SUSv4 flag, exit-code, and manpage discipline",
         "Linux Mint clear human-readable diagnostics, `--help`/`--json` consistency, and safe defaults",
         "Stream large inputs with bounded memory, decouple `lib.rs` from `main.rs`, and test invalid flags/pipes.",
     ),

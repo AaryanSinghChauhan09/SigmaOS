@@ -1,6 +1,6 @@
 ---
 name: sigmaos-missing-component-development
-description: Guide for discovering, scaffolding, implementing, testing, and documenting both missing (uncreated/registry-only) and existing SigmaOS components inspired by Arch, Bodhi, CachyOS, Debian, elementary OS, Fedora, Gentoo, Kali, Linux Mint, Pop!_OS, and Qubes OS.
+description: Guide for discovering, scaffolding, implementing, testing, and documenting both missing (uncreated/registry-only) and existing SigmaOS components inspired by Arch, Bodhi, CachyOS, Debian, elementary OS, Fedora, Gentoo, Kali, Linux Mint, Pop!_OS, Qubes OS, and GNU (gitGNU).
 ---
 
 # SigmaOS Missing & Existing Component Development Skill
@@ -17,7 +17,7 @@ Use this skill when building a **missing component** (not yet in `COMPONENTS.tom
      - `Debian-And-Derivatives-Gap-Analysis.md` (`SigmaOS-ufw`, `SigmaOS-sbuild`, `SigmaOS-piuparts`, `SigmaOS-autopkgtest`, `SigmaOS-apparmor`, `SigmaOS-unattended-upgrades`, `SigmaOS-apt-cacher-ng`, `SigmaOS-firejail`, `SigmaOS-bubblewrap`, `SigmaOS-cloud-init`, `SigmaOS-pve-manager`)
      - `Pop-OS-Parity-And-Gaps.md` (`SigmaOS-system76-power`, `SigmaOS-kernelstub`, `SigmaOS-cosmic*`, `SigmaOS-pop-shell`, `SigmaOS-hidpi-daemon`, `SigmaOS-popsicle`, `SigmaOS-repoman`)
      - `Bodhi-Linux-Parity-And-Gaps.md` (`SigmaOS-enlightenment`, minimal low-RAM `zram` ISO profile)
-     - `Multi-Distro-Parity-And-Gaps.md` (Arch, CachyOS, elementary OS, Fedora, Gentoo, Kali Linux, Qubes OS)
+     - `Multi-Distro-Parity-And-Gaps.md` (Arch, CachyOS, elementary OS, Fedora, Gentoo, Kali Linux, Qubes OS, and GNU `gitGNU`: `SigmaOS-gcc`, `SigmaOS-make`, `SigmaOS-autoconf`, `SigmaOS-gdb-multiarch`, `SigmaOS-gnu-*`, `SigmaOS-grep`, `SigmaOS-sed`)
 2. **Existing Component Inspection:**
    - Before modifying an existing `SigmaOS-*` repo, read its `AGENTS.md`, `.agents/skills/*/SKILL.md`, `COMPONENT.toml`, `STATUS.md`, and `AI-AGENT-STATUS.md`.
 
