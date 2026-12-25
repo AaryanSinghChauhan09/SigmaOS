@@ -2183,3 +2183,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-debian-installer", "SigmaOS-live-build"]
 provides = ["calamares", "graphical-installer", "unpackfs", "partition-manager"]
+
+[[component]]
+name = "SigmaOS-popsicle"
+description = "SigmaOS multi-drive parallel USB image flasher with SHA-256 verification"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-popsicle.git"
+engine = "popsicle"
+category = "Hardware & Drivers"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-live-build"]
+provides = ["popsicle", "usb-flasher", "multi-drive-flash"]
+
+[[component]]
+name = "SigmaOS-mx-tools"
+description = "SigmaOS live-USB, snapshot, GRUB boot-repair & repo/service utility suite"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mx-tools.git"
+engine = "mx-tools"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-live-build", "SigmaOS-debian-installer"]
+provides = ["mx-tools", "mx-boot-repair", "mx-snapshot", "mx-live-usb-maker"]
