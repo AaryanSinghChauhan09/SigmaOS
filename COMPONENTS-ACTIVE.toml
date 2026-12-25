@@ -1985,3 +1985,17 @@ visibility = "public"
 depends_on = []
 provides = ["cli-router", "command-registry", "argv-resolver", "cli-help"]
 note = "Implemented locally; 19 tests green; CLI e2e verified (demo ok=true, mixed flag forms); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-inittab"
+description = "SysV inittab parser and runlevel action dispatcher: 14 action keywords, per-action runlevel rules, boot+runlevel action plans"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-inittab"
+engine = "inittab"
+category = "System Services"
+language = "rust"
+inspirations = ["SysV inittab"]
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["inittab-parser", "runlevel-planner", "init-actions"]
+note = "Implemented locally; 19 tests green; CLI e2e verified (demo plans, parse/plan/default); GitHub repo creation pending (rate limit)."

@@ -18193,16 +18193,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-inittab"
-description = "SysV inittab parser and runlevel action dispatcher for SigmaOS"
+description = "SysV inittab parser and runlevel action dispatcher: 14 action keywords, per-action runlevel rules, boot+runlevel action plans"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-inittab"
 engine = "common_lib"
 category = "System"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
-
+note = "Implemented locally; 19 tests green; CLI e2e verified (demo plans, parse/plan/default); GitHub repo creation pending (rate limit)."
+provides = ["inittab-parser", "runlevel-planner", "init-actions"]
 [[component]]
 name = "SigmaOS-runlevel"
 description = "SysV runlevel state machine and transition rules for SigmaOS"
@@ -18211,10 +18212,12 @@ engine = "common_lib"
 category = "System"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-inittab"
+archived = true
+note = "Consolidated into SigmaOS-inittab (local implementation; runlevel state machine + transition planning covered by inittab plan()). Do not implement separately."
 [[component]]
 name = "SigmaOS-job-control"
 description = "POSIX job-control table: fg/bg/stopped jobs and signals for SigmaOS"
@@ -18273,10 +18276,12 @@ engine = "common_lib"
 category = "Network"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-network-config"
+archived = true
+note = "Consolidated into SigmaOS-network-config (published; interface IP config model). Do not implement separately."
 [[component]]
 name = "SigmaOS-team"
 description = "Linux team driver model: aggregated ports, TX runners (roundrobin/activebackup/broadcast/lacp/loadbalance), link-watch failover"
@@ -18461,10 +18466,12 @@ engine = "memory_allocator"
 category = "Memory"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-allocators"
+archived = true
+note = "Consolidated into SigmaOS-allocators (implemented locally; buddy+slab allocators cover kernel memory allocation). Do not implement separately."
 [[component]]
 name = "SigmaOS-memory-shrinker"
 description = "Memory shrinking and cache management with page cache control and reclaim strategies"
