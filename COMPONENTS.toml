@@ -8671,13 +8671,13 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-load-balancer"
-description = "Backend pool load balancer with health checks"
+description = "Backend pool with health checks and selection algorithms (round-robin, smooth weighted round-robin, least-connections)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-load-balancer"
 engine = "load_balancer"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 

@@ -1887,3 +1887,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-ethernet"]
 note = "Implemented locally; 9 tests green; CLI e2e verified (arp-request→encode-eth→decode round-trip); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-load-balancer"
+description = "Backend pool with health checks and selection algorithms (round-robin, smooth weighted round-robin, least-connections)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-load-balancer"
+engine = "load_balancer"
+category = "Utilities"
+language = "rust"
+inspirations = "haproxy"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-load-balancer"]
+note = "Implemented locally; 12 tests green; CLI e2e verified (add/pick/health/conn/list --json, exact 5:1:1 smooth-WRR); GitHub repo creation pending (rate limit)."
