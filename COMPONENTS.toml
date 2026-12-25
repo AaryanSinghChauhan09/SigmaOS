@@ -32,7 +32,7 @@ engine = "vfs_core"
 category = "System Services"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "private"
 depends_on = ["SigmaOS-kernel"]
 
@@ -44,7 +44,7 @@ engine = "net_core"
 category = "Network"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "private"
 depends_on = ["SigmaOS-kernel"]
 
@@ -954,7 +954,7 @@ engine = "net_discovery"
 category = "Network"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -1437,7 +1437,7 @@ engine = "xapp_lib"
 category = "Developer Tools"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -2082,7 +2082,7 @@ engine = "backup"
 category = "Utilities"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -2152,7 +2152,7 @@ engine = "sources_manager"
 category = "Package Management"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -5553,7 +5553,7 @@ engine = "dev_tools"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6061,7 +6061,7 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6498,7 +6498,7 @@ engine = "filesystem"
 category = "System Services"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6698,7 +6698,7 @@ engine = "efi_manager"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6756,7 +6756,7 @@ engine = "config_manager"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6851,7 +6851,7 @@ engine = "notification_system"
 category = "System Services"
 language = "c"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -6990,7 +6990,7 @@ engine = "auto_mounter"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -7060,7 +7060,7 @@ engine = "bootloader"
 category = "System Services"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -7152,7 +7152,7 @@ engine = "font_manager"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -7750,7 +7750,7 @@ engine = "uninstaller"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -8093,7 +8093,7 @@ engine = "modules_loader"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -9112,7 +9112,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-arch"
 engine = "plugin_registry"
 category = "Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
@@ -9378,7 +9378,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-config"
 engine = "theme_engine"
 category = "Desktop/UI"
 language = "unknown"
-status = "planned"
+status = "implemented"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
@@ -9789,7 +9789,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mintupdate"
 engine = "update_checker"
 category = "Package Management"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-packages", "SigmaOS-system"]
@@ -10767,7 +10767,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-anacron"
 engine = "service_daemon"
 category = "System Services"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -11215,7 +11215,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-apparmor"
 engine = "security"
 category = "Security"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -12384,7 +12384,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-arp"
 engine = "network_tool"
 category = "Networking"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -12565,7 +12565,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-awk"
 engine = "system_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -12631,7 +12631,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-base64"
 engine = "system_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -14442,7 +14442,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-du"
 engine = "system_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -15602,7 +15602,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-env"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -15850,7 +15850,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-http"
 engine = "protocol_lib"
 category = "Networking"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -15991,7 +15991,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-iptables"
 engine = "network"
 category = "Networking"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -16034,7 +16034,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-iw"
 engine = "wireless_tool"
 category = "Networking"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -16227,7 +16227,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lightdm"
 engine = "display_manager"
 category = "Display Manager"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -16928,7 +16928,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pci"
 engine = "hardware_driver"
 category = "Device Drivers"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -17206,7 +17206,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-remmina"
 engine = "remote_desktop"
 category = "Remote Access"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -17463,7 +17463,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sshfs"
 engine = "filesystem"
 category = "Filesystems"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -17604,7 +17604,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tee"
 engine = "system_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -17837,7 +17837,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-vmstat"
 engine = "system_monitor"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -17955,7 +17955,7 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-zellij"
 engine = "terminal_multiplexer"
 category = "Terminal"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -20930,7 +20930,7 @@ engine = "cli"
 category = "System Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -21013,7 +21013,7 @@ engine = "diagnostics"
 category = "Diagnostics"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -24142,7 +24142,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -24300,7 +24300,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -24449,7 +24449,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -24483,7 +24483,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -25017,7 +25017,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -25715,7 +25715,7 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -31111,7 +31111,7 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
@@ -32843,7 +32843,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Pandoc document converter"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -33393,7 +33393,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "wavemon WiFi monitor"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -33426,7 +33426,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "WayVNC Wayland VNC"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -33668,7 +33668,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "mako notifications"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -34739,7 +34739,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "GNU screen"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -34761,7 +34761,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "tmux terminal multiplexer"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -35278,7 +35278,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "mpc MPD client"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -35806,7 +35806,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "ananicy auto-nice"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -35838,7 +35838,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "auto-cpufreq governor"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -35948,7 +35948,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "earlyoom OOM daemon"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36003,7 +36003,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "fwupd firmware updater"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36047,7 +36047,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "GnuPG"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36068,7 +36068,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "greetd display manager"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36079,7 +36079,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "gvfs virtual filesystem"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36298,7 +36298,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "nohang OOM daemon"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36441,7 +36441,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "powertop power analyzer"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36550,7 +36550,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "TLP power manager"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -36605,7 +36605,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "udisks2 disk manager"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -38495,7 +38495,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS-masscan"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -38680,7 +38680,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS-smbclient"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -38976,7 +38976,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "haveged RNG"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39141,7 +39141,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "KDE Connect"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39218,7 +39218,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "lm_sensors"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39240,7 +39240,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Lynis security audit"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39721,7 +39721,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "scrot screenshot"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39776,7 +39776,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Solaar Logitech"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -39842,7 +39842,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "speedtest-cli"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -40095,7 +40095,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "xinput"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -40293,7 +40293,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "yt-dlp"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]
@@ -40948,7 +40948,7 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "tcpdump"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 [[component]]

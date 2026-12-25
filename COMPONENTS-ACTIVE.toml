@@ -1382,7 +1382,7 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sbuild", "chroot-builder"]
-status = "planned"
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-piuparts"
@@ -1395,7 +1395,7 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["piuparts", "deb-qa"]
-status = "planned"
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-autopkgtest"
@@ -1408,7 +1408,7 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["autopkgtest", "dep8-runner"]
-status = "planned"
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-ufw"
@@ -1421,7 +1421,7 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["ufw", "firewall-cli"]
-status = "planned"
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-apparmor"
