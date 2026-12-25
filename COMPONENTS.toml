@@ -312,10 +312,11 @@ engine = "upgrade"
 category = "Package Management"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-packages", "SigmaOS-system"]
-
+consolidated_into = "SigmaOS-update-system"
+note = "Consolidated into SigmaOS-update-system; do not implement separately."
 [[component]]
 name = "SigmaOS-upgrade-info"
 description = "Release upgrade compatibility metadata"
@@ -324,10 +325,11 @@ engine = "upgrade"
 category = "Package Management"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-packages", "SigmaOS-system"]
-
+consolidated_into = "SigmaOS-update-system"
+note = "Consolidated into SigmaOS-update-system; do not implement separately."
 [[component]]
 name = "SigmaOS-upgrade-legacy"
 description = "Legacy upgrade path for older releases"
@@ -516,10 +518,11 @@ engine = "troubleshoot"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-sosreport"
+note = "Consolidated into SigmaOS-sosreport; do not implement separately."
 [[component]]
 name = "SigmaOS-we-can-fix-everything"
 description = "Guided fix-it support workflows"
@@ -545,15 +548,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-state-of-components"
-description = "Dashboard of component health & parity gaps"
+description = "Fleet health & parity-gap dashboard — registry status, publish backlog, drift, actionable planned, dangling consolidations"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-state-of-components"
 engine = "state_of"
 category = "Utilities"
-language = "shell"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "fleet registry audit"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 5 tests green; e2e verified on live registry (4375 components, 10 pending publish, 0 drift); GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-desktop-environment"
@@ -664,10 +668,11 @@ engine = "notify"
 category = "Desktop/UI"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-common", "SigmaOS-system"]
-
+consolidated_into = "SigmaOS-notify"
+note = "Consolidated into SigmaOS-notify; do not implement separately."
 [[component]]
 name = "SigmaOS-notification-center-plugin"
 description = "Notification centre plugin (history, do-not-disturb)"
@@ -1775,10 +1780,11 @@ engine = "bulk_renamer"
 category = "Utilities"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-renamer-bulk"
+note = "Consolidated into SigmaOS-renamer-bulk; do not implement separately."
 [[component]]
 name = "SigmaOS-caligula"
 description = "Caligula component for SigmaOS"

@@ -1859,3 +1859,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-graphing-calculator"]
 note = "Implemented locally; 12 tests green; CLI e2e verified (eval/plot/sparkline/SVG); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-state-of-components"
+description = "Fleet health & parity-gap dashboard — registry status, publish backlog, drift, actionable planned, dangling consolidations"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-state-of-components"
+engine = "state_of"
+category = "Utilities"
+language = "rust"
+inspirations = "fleet registry audit"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-state-of-components"]
+note = "Implemented locally; 5 tests green; e2e verified on live registry (4375 components, 10 pending publish, 0 drift); GitHub repo creation pending (rate limit)."
