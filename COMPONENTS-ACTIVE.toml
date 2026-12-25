@@ -2087,3 +2087,27 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["arch-kernel-profile", "mkinitcpio-plan", "kernel-cmdline"]
+
+[[component]]
+name = "SigmaOS-devscripts"
+description = "SigmaOS package maintainer & QA automation toolkit (debuild, dch, uscan, debclean, wrap-and-sort, licensecheck)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-devscripts.git"
+engine = "devscripts"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-dpkg-dev", "SigmaOS-packages"]
+provides = ["devscripts", "debuild", "dch", "uscan", "debclean", "wrap-and-sort"]
+
+[[component]]
+name = "SigmaOS-dpkg-dev"
+description = "SigmaOS Debian-compatible source/binary package build & control-metadata toolchain (dpkg-buildpackage, dpkg-source, dpkg-gencontrol, dpkg-shlibdeps, dpkg-genchanges)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dpkg-dev.git"
+engine = "dpkg-dev"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-packages", "SigmaOS-apt-cache"]
+provides = ["dpkg-dev", "dpkg-buildpackage", "dpkg-source", "dpkg-gencontrol", "dpkg-genchanges"]
