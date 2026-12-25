@@ -49830,3 +49830,18 @@ depends_on = []
 provides = ["sigmaos-archive"]
 note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
 
+
+[[component]]
+name = "SigmaOS-power"
+description = "Power management — sysfs battery/AC monitoring, CPU power profiles (power-saver/balanced/performance), logind sleep actions"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-power"
+engine = "power"
+category = "System Services"
+language = "rust"
+inspirations = "power-profiles-daemon, upower, systemd-logind, system76-power"
+status = "implemented"
+visibility = "public"
+canonical_branch = "main"
+depends_on = []
+provides = ["sigmaos-power"]
+note = "Implemented locally; 11 tests green; live sysfs smoke test verified; GitHub repo creation pending (rate limit)."
