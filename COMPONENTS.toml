@@ -20846,16 +20846,16 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-syscall-dispatcher"
-description = "System call dispatcher: table-driven syscall routing"
+description = "Table-driven syscall routing: x86_64 nr table, handler dispatch, ENOSYS semantics, per-call audit hook"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-syscall-dispatcher"
 engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
-
+note = "Implemented locally; 8 tests green; CLI e2e verified (demo dispatch sequence with ENOSYS, names --filter); GitHub repo creation pending (rate limit)."
 [[component]]
 name = "SigmaOS-vdso"
 description = "vDSO: kernel-exported userspace fast-path pages"

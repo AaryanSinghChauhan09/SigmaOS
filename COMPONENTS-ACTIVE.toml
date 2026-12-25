@@ -1943,3 +1943,17 @@ visibility = "public"
 depends_on = []
 provides = ["io-uring-model", "async-io-protocol"]
 note = "Implemented locally; 8 tests green; CLI e2e verified (demo ops-consume-complete-drain, user_data matching, bad sizes rejected); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-syscall-dispatcher"
+description = "Table-driven syscall routing: x86_64 nr table, handler dispatch, ENOSYS semantics, per-call audit hook"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-syscall-dispatcher"
+engine = "syscall-dispatcher"
+category = "Kernel"
+language = "rust"
+inspirations = "Linux syscall interface"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["syscall-table", "syscall-dispatch", "syscall-audit"]
+note = "Implemented locally; 8 tests green; CLI e2e verified (demo dispatch sequence with ENOSYS, names --filter); GitHub repo creation pending (rate limit)."
