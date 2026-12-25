@@ -1578,3 +1578,16 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["apt-cacher", "package-cache", "apt-proxy"]
+[[component]]
+name = "SigmaOS-cloud-init"
+description = "First-boot provisioning engine — NoCloud datasource, cloud-config modules, per-instance/per-boot semantics"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cloud-init.git"
+engine = "cloud-init"
+category = "System Services"
+language = "rust"
+inspirations = ["cloud-init (NoCloud)", "Debian cloud images"]
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["cloud-init", "cloud-config", "nocloud", "first-boot-provisioning"]
+note = "Implemented locally; 33 tests green; GitHub repo creation pending (rate limit)."
+
