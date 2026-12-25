@@ -8274,15 +8274,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-graphing-calculator"
-description = "Graphing calculator with expression evaluation"
+description = "Graphing calculator — expression parser/evaluator (~25 fns) + sparkline/SVG plotting (Qalculate-inspired)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-graphing-calculator"
 engine = "graphing_calculator"
 category = "Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "Qalculate"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 12 tests green; CLI e2e verified (eval/plot/sparkline/SVG); GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-code-editor"
@@ -18237,10 +18238,10 @@ engine = "common_lib"
 category = "Network"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-vnstat"
 [[component]]
 name = "SigmaOS-network-configuration"
 description = "Interface IP config model: CIDR, gateways, render/parse for SigmaOS"

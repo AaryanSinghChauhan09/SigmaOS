@@ -1845,3 +1845,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-qos"]
 note = "Implemented locally; 16 tests green; CLI e2e verified (police + sp/drr schedule); GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-graphing-calculator"
+description = "Graphing calculator — expression parser/evaluator (~25 fns) + sparkline/SVG plotting (Qalculate-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-graphing-calculator"
+engine = "graphing_calculator"
+category = "Utilities"
+language = "rust"
+inspirations = "Qalculate"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-graphing-calculator"]
+note = "Implemented locally; 12 tests green; CLI e2e verified (eval/plot/sparkline/SVG); GitHub repo creation pending (rate limit)."
