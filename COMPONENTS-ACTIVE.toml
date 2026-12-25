@@ -1554,3 +1554,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["tor", "sigmaos-tor", "stream-isolation"]
+
+[[component]]
+name = "SigmaOS-firejail"
+description = "Firejail-compatible application sandbox — seccomp-bpf profiles, mount/PID/namespace isolation, protocol whitelists, profile DB"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-firejail.git"
+engine = "firejail"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-bubblewrap"]
+provides = ["firejail", "sandbox", "seccomp-profiles"]
