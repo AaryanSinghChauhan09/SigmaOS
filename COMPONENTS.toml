@@ -49689,3 +49689,17 @@ depends_on = []
 provides = ["suspicious-source", "sigmaos-suspicious-source"]
 note = "Local implementation complete; 7 AAA integration tests green; 34/34 differential cases byte-identical vs devscripts suspicious-source; GitHub repo pending (creation rate limit)."
 
+
+[[component]]
+name = "SigmaOS-system76-power"
+description = "Hybrid GPU and power-profile manager — battery/balanced/performance profiles, integrated/hybrid/NVIDIA GPU mode"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system76-power"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = "system76-power (Pop!_OS)"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-kernel"]
+provides = ["power-profiles", "gpu-mode-switching", "platform-profile"]
+note = "Local implementation complete (11 AAA tests, fixture-sysfs verified); GitHub repo pending creation rate limit."

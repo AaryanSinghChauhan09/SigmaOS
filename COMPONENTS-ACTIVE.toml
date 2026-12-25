@@ -1494,3 +1494,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-kernel"]
 provides = ["sandbox-engine", "sandbox-planner", "app-isolation"]
+
+[[component]]
+name = "SigmaOS-system76-power"
+description = "Hybrid GPU and power-profile manager — battery/balanced/performance profiles, integrated/hybrid/NVIDIA GPU mode planning (system76-power-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system76-power.git"
+engine = "system76-power"
+category = "System"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-kernel"]
+provides = ["power-profiles", "gpu-mode-switching", "platform-profile"]
