@@ -1817,3 +1817,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-i18n"]
 note = "Published on GitHub; implemented locally with tests green."
+
+[[component]]
+name = "SigmaOS-binutils"
+description = "Binutils ar(1) static-archive tool — !<arch>/thin parse, GNU long-name table, create/extract/replace/delete"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-binutils"
+engine = "compiler_toolchain"
+category = "Compilers"
+language = "rust"
+inspirations = "binutils"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-binutils"]
+note = "Implemented locally; 7 tests green; GNU ar interop verified both directions; GitHub repo creation pending (rate limit)."

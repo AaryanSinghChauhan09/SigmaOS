@@ -12811,15 +12811,16 @@ consolidated_into = "SigmaOS-office"
 archived = true
 [[component]]
 name = "SigmaOS-binutils"
-description = "SigmaOS binutils: ar archives, ELF inspection"
+description = "Binutils ar(1) static-archive tool — !<arch>/thin parse, GNU long-name table, create/extract/replace/delete (ELF inspection covered by elf-utilities/elf-symbol-management)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-binutils"
 engine = "compiler_toolchain"
 category = "Compilers"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
-depends_on = []
-
+depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 7 tests green; GNU ar interop verified both directions; GitHub repo creation pending (rate limit)."
+provides = ["sigmaos-binutils"]
 [[component]]
 name = "SigmaOS-brightness-control"
 description = "Display brightness control via sysfs backlight"
