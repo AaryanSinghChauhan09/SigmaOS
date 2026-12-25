@@ -49914,7 +49914,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-kernel"]
 provides = ["power-profiles", "gpu-mode-switching", "platform-profile"]
-note = "Local implementation complete (11 AAA tests, fixture-sysfs verified); GitHub repo pending creation rate limit."
+note = "Published on GitHub."
 
 [[component]]
 name = "SigmaOS-kernelstub"
@@ -49955,6 +49955,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["tor", "sigmaos-tor", "stream-isolation"]
+note = "Published on GitHub."
 
 [[component]]
 name = "SigmaOS-firejail"
