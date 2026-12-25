@@ -222,10 +222,12 @@ engine = "session_manager"
 category = "System Services"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-ISO"
+archived = true
+note = "Consolidated into SigmaOS-ISO (published; owns the live ISO + session bootstrap). Do not implement separately."
 [[component]]
 name = "SigmaOS-display-manager"
 description = "Display manager & login greeter launcher"
@@ -2774,10 +2776,12 @@ engine = "monitoring"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-lm-sensors"
+archived = true
+note = "Consolidated into SigmaOS-lm-sensors (published; covers temps/fans/volts per chip). Do not implement separately."
 [[component]]
 name = "SigmaOS-software-center"
 description = "Application catalog with validated listings, exact ID lookup, title search, and Flatpak filtering; does not install applications"
@@ -6654,10 +6658,12 @@ engine = "update_manager"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
-
+consolidated_into = "SigmaOS-userland"
+archived = true
+note = "Consolidated into SigmaOS-userland (published). Do not implement separately."
 [[component]]
 name = "SigmaOS-keyserver"
 description = "GPG keyserver component for SigmaOS"
