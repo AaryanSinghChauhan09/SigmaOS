@@ -16056,10 +16056,12 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-i18n"
 engine = "internationalization"
 category = "i18n"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
-depends_on = []
-
+depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (tr/plural/direction/locales/fallback/--json); GitHub repo creation pending (rate limit)."
+inspirations = "gettext"
+provides = ["sigmaos-i18n"]
 [[component]]
 name = "SigmaOS-i3bar"
 description = "SigmaOS-i3bar \u2014 Desktop component for SigmaOS, inspired by i3. Declared scope; repository pending publication."
@@ -21356,16 +21358,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-signature-verification"
-description = "Package signature verification: authenticity checks"
+description = "Package signature verification: authenticity checks (consolidated into SigmaOS-package-signing)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-signature-verification"
 engine = "security"
 category = "Security"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-package-signing"
+note = "Consolidated into published component; do not implement separately."
 [[component]]
 name = "SigmaOS-runuser"
 description = "runuser: run command as another user"

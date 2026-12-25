@@ -1803,3 +1803,17 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-task-scheduler"]
 note = "Implemented locally; 18 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-i18n"
+description = "Internationalization framework — gettext .po catalogs, locale fallback, CLDR-lite plurals, RTL detection (gettext-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-i18n"
+engine = "internationalization"
+category = "i18n"
+language = "rust"
+inspirations = "gettext"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-i18n"]
+note = "Implemented locally; 16 tests green; CLI e2e verified (tr/plural/direction/locales/fallback/--json); GitHub repo creation pending (rate limit)."
