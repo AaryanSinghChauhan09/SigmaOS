@@ -8166,15 +8166,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-task-scheduler"
-description = "Task scheduler (cron/at jobs)"
+description = "Task scheduler — cron-style recurring jobs and at-style one-shot jobs with persistent job store (cron/systemd-timer-inspired)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-task-scheduler"
 engine = "task_scheduler"
 category = "Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "cron, systemd-timer"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+note = "Implemented locally; 18 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-job-tracker"
