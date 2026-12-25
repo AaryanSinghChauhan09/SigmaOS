@@ -21759,6 +21759,19 @@ visibility = "public"
 depends_on = []
 
 [[component]]
+name = "SigmaOS-bubblewrap"
+description = "Application sandboxing engine — namespace/seccomp/bind-mount sandbox planner and launcher"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bubblewrap"
+engine = "sandbox"
+category = "Security"
+language = "rust"
+inspirations = "bubblewrap (Flatpak)"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-kernel"]
+provides = ["sandbox-engine", "sandbox-planner", "app-isolation"]
+
+[[component]]
 name = "SigmaOS-butter"
 description = "butter platform GUI toolkit component"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-butter"

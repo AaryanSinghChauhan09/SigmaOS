@@ -11,7 +11,7 @@ state. Regenerate rather than hand-editing; per-repo truth lives in
 - **Implementation:** Rust — 404 source file(s), ~103436 LOC + 164 shell script(s), ~20271 LOC
 - **Language:** rust · **Maturity:** Implemented
 - **Tests:** no `tests/` dir · **CI workflows:** 12
-- **Last commit:** skills: include Bodhi Linux benchmarks in fleet skill generator (2026-12-24)
+- **Last commit:** skills: track sigmaos-missing-component-development and updated scaffold (2026-12-24)
 - **Working tree:** clean
 
 ## Connection status

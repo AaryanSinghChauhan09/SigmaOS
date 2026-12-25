@@ -1482,3 +1482,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sigmaos-mintbackup"]
+
+[[component]]
+name = "SigmaOS-bubblewrap"
+description = "Application sandboxing engine — namespace/seccomp/bind-mount sandbox planner and launcher (bubblewrap-inspired)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bubblewrap.git"
+engine = "bubblewrap"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-kernel"]
+provides = ["sandbox-engine", "sandbox-planner", "app-isolation"]
