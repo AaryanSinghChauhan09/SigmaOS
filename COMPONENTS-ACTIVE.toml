@@ -1437,15 +1437,15 @@ provides = ["apparmor", "mac-profiles"]
 
 [[component]]
 name = "SigmaOS-unattended-upgrades"
-description = "Automated security upgrade scheduler and origin-pattern validator for SigmaOS"
+description = "Unattended security-upgrade daemon — origin/pattern allow-lists, phased apt-get download+install, dry-run default, JSONL upgrade journal"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-unattended-upgrades.git"
 engine = "unattended-upgrades"
 category = "Package Management"
 language = "rust"
-inspirations = ["native"]
-visibility = "private"
-depends_on = []
-provides = ["unattended-upgrades", "security-updates"]
+inspirations = ["Debian unattended-upgrades"]
+visibility = "public"
+depends_on = ["SigmaOS-apt"]
+provides = ["unattended-upgrades", "security-updates", "auto-upgrade"]
 
 [[component]]
 name = "SigmaOS-mintupdate"
