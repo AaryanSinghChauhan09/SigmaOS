@@ -2159,3 +2159,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-preseed", "SigmaOS-live-build"]
 provides = ["debian-installer", "d-i", "preseed", "unattended-install"]
+
+[[component]]
+name = "SigmaOS-nvidia-settings"
+description = "SigmaOS GPU driver configuration, PRIME offload & power/thermal profile manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-nvidia-settings.git"
+engine = "nvidia-settings"
+category = "Hardware & Drivers"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-system76-power", "SigmaOS-dkms"]
+provides = ["nvidia-settings", "gpu-config", "prime-profile"]
+
+[[component]]
+name = "SigmaOS-calamares"
+description = "SigmaOS graphical system installer framework (partitioning, LUKS, timezone/locale/user setup, unpackfs, bootloader)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-calamares.git"
+engine = "calamares"
+category = "Installer"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-debian-installer", "SigmaOS-live-build"]
+provides = ["calamares", "graphical-installer", "unpackfs", "partition-manager"]
