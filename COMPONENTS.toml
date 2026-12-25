@@ -26181,9 +26181,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-kernel-cmdline"
+note = "Consolidated into SigmaOS-kernel-cmdline (published; covers this scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-kernel-version"
@@ -26456,9 +26459,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-hrtimer"
@@ -26526,9 +26532,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-kernel-preemption"
@@ -26538,9 +26547,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-spinlocks"
@@ -26595,9 +26607,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-atomic-counters"
@@ -26630,9 +26645,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-ipc-shm"
@@ -26723,9 +26741,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-kernel-memory-accounting"
@@ -26769,9 +26790,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-notifier-chains"
@@ -26939,9 +26963,12 @@ engine = "kernel_subsystem"
 category = "Kernel"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+archived = true
+consolidated_into = "SigmaOS-sigma-kernel"
+note = "Consolidated into SigmaOS-sigma-kernel (kernel core subsystems / published scope). Do not implement separately."
 
 [[component]]
 name = "SigmaOS-kernel-version-selection"
