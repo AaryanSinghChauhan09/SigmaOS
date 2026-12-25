@@ -2537,15 +2537,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-text-editor"
-description = "Text editor component for SigmaOS"
+description = "Text editing engine — line buffer, cursor, undo/redo, literal search/replace, language-aware comments, atomic I/O"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-text-editor"
-engine = "common_lib"
+engine = "text-editor"
 category = "Developer Tools"
-language = "unknown"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "gedit, mousepad, kate editing cores"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-text-editor"]
+note = "Implemented locally; 30 tests green; e2e info/find/replace/comment/lines verified; GitHub repo creation pending (rate limit)."
 
 [[component]]
 name = "SigmaOS-file-manager"
