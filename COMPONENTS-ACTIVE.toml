@@ -1718,7 +1718,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-text-editor"]
-note = "Implemented locally; 30 tests green; e2e info/find/replace/comment/lines verified; GitHub repo creation pending (rate limit)."
+note = "Implemented locally; 30 tests green; e2e info/find/replace/comment/lines verified; Published on GitHub."
 
 [[component]]
 name = "SigmaOS-seatd"
@@ -1732,7 +1732,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-seatd"]
-note = "Implemented locally; 14 tests green; e2e seat/device/session/activate/reap verified; GitHub repo creation pending (rate limit)."
+note = "Implemented locally; 14 tests green; e2e seat/device/session/activate/reap verified; Published on GitHub."
 
 [[component]]
 name = "SigmaOS-mandoc"
@@ -1746,7 +1746,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-mandoc"]
-note = "Implemented locally; 33 tests green; verified against real man pages (ls.1.gz text+HTML); GitHub repo creation pending (rate limit)."
+note = "Implemented locally; 33 tests green; verified against real man pages (ls.1.gz text+HTML); Published on GitHub."
 
 [[component]]
 name = "SigmaOS-elogind"
@@ -1760,7 +1760,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-elogind"]
-note = "Implemented locally; 14 tests green; loginctl-style CLI e2e verified; GitHub repo creation pending (rate limit)."
+note = "Implemented locally; 14 tests green; loginctl-style CLI e2e verified; Published on GitHub."
 
 [[component]]
 name = "SigmaOS-pve-manager"
@@ -1774,7 +1774,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-pve-manager"]
-note = "Implemented locally; 8 tests green; CLI e2e verified; GitHub repo creation pending (rate limit)."
+note = "Implemented locally; 8 tests green; CLI e2e verified; Published on GitHub."
 
 [[component]]
 name = "SigmaOS-session-logger"
