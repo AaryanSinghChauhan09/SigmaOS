@@ -46,6 +46,7 @@ If GitHub `createRepository` rate-limits (`gh repo create` warning), retry `gh r
 - **Safe Operational Defaults:** Default destructive operations (disk writes, chroot builds, firewall/MAC mutations) to `--dry-run`, support `--json` status output, reject `..` path traversal, and reject floating suites like `stable`/`testing`.
 - **SigmaOS Identity Only:** Never emit external distro names or upstream project names in shipped code, `--help`/`--version`, `README.md`, `STATUS.md`, or `wiki/Home.md`.
 - **Deterministic AAA Tests:** Write offline unit/integration tests in `tests/` using explicit `// Arrange`, `// Act`, `// Assert` sections covering both happy paths and failure/malformed-input paths.
+- **Product Integration & Shipped-Status Honesty:** Prefer consolidating or packaging existing components into `SigmaOS-pkgs`/`SigmaOS-pkgs-deb` and `SigmaOS-ISO` over creating duplicate scaffolds, and always distinguish in docs/wikis between: (1) implemented library API, (2) working standalone CLI, (3) packaged and shipped, (4) enabled by default, (5) maintainer-supported, and (6) physical-hardware tested.
 
 ---
 
