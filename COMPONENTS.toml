@@ -49863,3 +49863,18 @@ canonical_branch = "main"
 depends_on = []
 provides = ["sigmaos-notify"]
 note = "Implemented locally; 15 tests green; e2e send/daemon/history verified; GitHub repo creation pending (rate limit)."
+
+[[component]]
+name = "SigmaOS-files"
+description = "File manager backend — listing/sort/search, freedesktop Trash, GTK bookmarks, file ops"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-files"
+engine = "files"
+category = "Desktop/UI"
+language = "rust"
+inspirations = "nautilus, thunar, GTK bookmarks, freedesktop Trash spec"
+status = "implemented"
+visibility = "public"
+canonical_branch = "main"
+depends_on = []
+provides = ["sigmaos-files"]
+note = "Implemented locally; 26 tests green; e2e ls/search/trash/bookmarks verified; GitHub repo creation pending (rate limit)."
