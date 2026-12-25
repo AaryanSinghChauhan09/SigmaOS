@@ -18263,13 +18263,13 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-team"
-description = "Linux team driver model: runners, ports, link-watch failover for SigmaOS"
+description = "Linux team driver model: aggregated ports, TX runners (roundrobin/activebackup/broadcast/lacp/loadbalance), link-watch failover"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-team"
-engine = "common_lib"
+engine = "team"
 category = "Network"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 note = "Implemented locally; 10 tests green; CLI e2e verified (priority failover, lacp flow stability, JSON persistence); GitHub repo creation pending (rate limit)."
