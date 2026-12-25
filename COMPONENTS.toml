@@ -49800,3 +49800,18 @@ visibility = "public"
 depends_on = ["SigmaOS-apt"]
 provides = ["unattended-upgrades", "security-updates", "auto-upgrade"]
 
+[[component]]
+name = "SigmaOS-about"
+description = "System information / about-dialog backend — os-release, kernel, CPU, memory, uptime; text + JSON"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-about"
+engine = "system-info"
+category = "System"
+language = "rust"
+inspirations = "gnome-control-center about panel, neofetch, fastfetch, inxi"
+status = "implemented"
+visibility = "public"
+canonical_branch = "main"
+depends_on = []
+provides = ["sigmaos-about"]
+note = "Implemented locally; 10 tests green; GitHub repo creation pending (rate limit)."
+
