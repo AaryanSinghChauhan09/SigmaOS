@@ -49716,4 +49716,4 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-systemd-boot"]
 provides = ["esp-kernel-sync", "boot-entries", "kernelstub"]
-note = "Local implementation complete (10 AAA tests, fixture-ESP verified); GitHub repo pending creation rate limit."
+note = "Published to GitHub; 10 AAA tests green; fixture-ESP verified end-to-end."
