@@ -49733,3 +49733,55 @@ visibility = "public"
 depends_on = []
 provides = ["macchanger", "mac-spoofing", "interface-mac"]
 note = "Local implementation complete (16 tests green, fake ip/ethtool e2e verified); GitHub repo pending creation rate limit."
+[[component]]
+name = "SigmaOS-tor"
+description = "Tor daemon lifecycle and stream-isolation controller — torrc management, control-port auth, circuit/stream status, bootstrap monitoring, SOCKS reachability checks"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tor"
+engine = "tor"
+category = "System"
+language = "rust"
+inspirations = "tor, Tails stream isolation"
+status = "implemented"
+visibility = "public"
+depends_on = []
+provides = ["tor", "sigmaos-tor", "stream-isolation"]
+
+[[component]]
+name = "SigmaOS-firejail"
+description = "Firejail-compatible application sandbox — profile parser, sandbox plan IR, sigmaos-bwrap argv lowering, list/check/explain CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-firejail"
+engine = "firejail"
+category = "System"
+language = "rust"
+inspirations = "firejail, bubblewrap, Tails app sandboxing"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-bubblewrap"]
+provides = ["firejail", "sandbox", "seccomp-profiles"]
+
+[[component]]
+name = "SigmaOS-apt-cacher-ng"
+description = "APT package-cache daemon — pull-through proxy for Debian repositories with local .deb cache and ETag revalidation"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-apt-cacher-ng"
+engine = "apt-cacher-ng"
+category = "System"
+language = "rust"
+inspirations = "apt-cacher-ng, Debian archive mirrors"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-apt"]
+provides = ["apt-cacher", "package-cache", "apt-proxy"]
+
+[[component]]
+name = "SigmaOS-unattended-upgrades"
+description = "Unattended security-upgrade daemon — origin/pattern allow-lists, phased apt-get download+install, dry-run default, JSONL upgrade journal"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-unattended-upgrades"
+engine = "unattended-upgrades"
+category = "Package Management"
+language = "rust"
+inspirations = "Debian unattended-upgrades"
+status = "implemented"
+visibility = "public"
+depends_on = ["SigmaOS-apt"]
+provides = ["unattended-upgrades", "security-updates", "auto-upgrade"]
+
