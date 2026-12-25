@@ -43644,6 +43644,7 @@ inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Published on GitHub; implemented: apt package plan, initramfs-tools modules, kernel cmdline (ro default), 6 tests green."
 
 [[component]]
 name = "SigmaOS-kernel-vanilla"
