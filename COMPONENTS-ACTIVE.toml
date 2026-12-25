@@ -2135,3 +2135,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["SigmaOS-packages", "SigmaOS-apt-cache"]
 provides = ["mintinstall", "software-catalog", "flatpak-deb-frontend"]
+
+[[component]]
+name = "SigmaOS-live-build"
+description = "SigmaOS Debian-compatible live ISO & squashfs build orchestrator (lb config, lb build, deb822 package lists)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-live-build.git"
+engine = "live-build"
+category = "Build & ISO"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-debootstrap", "SigmaOS-dpkg-dev"]
+provides = ["live-build", "lb-config", "lb-build", "squashfs-live-iso"]
+
+[[component]]
+name = "SigmaOS-debian-installer"
+description = "SigmaOS preseed & unattended installation planner (d-i preseed validation, partitioning, LUKS/GRUB plan)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-debian-installer.git"
+engine = "debian-installer"
+category = "Installer"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-preseed", "SigmaOS-live-build"]
+provides = ["debian-installer", "d-i", "preseed", "unattended-install"]
