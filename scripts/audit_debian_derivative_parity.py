@@ -144,6 +144,7 @@ CANONICAL_DEBIAN_COMPONENTS: tuple[str, ...] = (
     "SigmaOS-libudev0-shim",
     "SigmaOS-lightdm",
     "SigmaOS-lightdm-settings",
+    "SigmaOS-lintian",
     "SigmaOS-linux-debian",
     "SigmaOS-linux-mint",
     "SigmaOS-list-unreleased",
