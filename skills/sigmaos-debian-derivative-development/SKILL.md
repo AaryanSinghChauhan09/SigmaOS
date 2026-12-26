@@ -65,9 +65,9 @@ Describe and implement every capability as a native SigmaOS subsystem; never add
 
 Always extend existing canonical repositories rather than creating duplicate tools:
 
-- **Low-level `.deb` & build flags:** `SigmaOS-dpkg`, `SigmaOS-dpkg-deb`, `SigmaOS-dpkg-buildflags`, `SigmaOS-dpkg-divert`
-- **APT & repository metadata:** `SigmaOS-apt`, `SigmaOS-apt-file`, `SigmaOS-apt-mark`, `SigmaOS-apt-mint`, `SigmaOS-debconf`
-- **Rootfs, ISO & installation:** `SigmaOS-mmdebstrap`, `SigmaOS-live-installer`, `SigmaOS-ISO`
+- **Low-level `.deb` & build flags:** `SigmaOS-dpkg`, `SigmaOS-dpkg-deb`, `SigmaOS-dpkg-buildflags`, `SigmaOS-dpkg-divert`, `SigmaOS-dpkg-scan`, `SigmaOS-debhelper`, `SigmaOS-devscripts`
+- **APT, QA & repository metadata:** `SigmaOS-apt`, `SigmaOS-apt-cache`, `SigmaOS-apt-file`, `SigmaOS-apt-ftparchive`, `SigmaOS-apt-listbugs`, `SigmaOS-apt-listchanges`, `SigmaOS-apt-mark`, `SigmaOS-apt-mint`, `SigmaOS-apt-utils`, `SigmaOS-aptitude`, `SigmaOS-debconf`, `SigmaOS-debtags`, `SigmaOS-lintian`, `SigmaOS-piuparts`, `SigmaOS-sbuild`, `SigmaOS-autopkgtest`, `SigmaOS-reprepro`, `SigmaOS-pkgs-deb`
+- **Rootfs, ISO & installation:** `SigmaOS-mmdebstrap`, `SigmaOS-live-build`, `SigmaOS-debian-installer`, `SigmaOS-live-installer`, `SigmaOS-ISO`
 - **Hardware, desktop polish & snapshots:** `SigmaOS-udev`, `SigmaOS-mint-drivers`, `SigmaOS-mintlocale`, `SigmaOS-mintstick`, `SigmaOS-timeshift`, `SigmaOS-welcome`, `SigmaOS-doctor`
 - **Changelog & release hygiene:** `SigmaOS-changelog` (supports both rolling JSON and `dpkg-parsechangelog`-valid `debian/changelog` output)
 
@@ -81,7 +81,7 @@ Always extend existing canonical repositories rather than creating duplicate too
 - **Credential Hygiene:** Never copy live-session credentials to the installed target; enforce fresh user creation or locked-root + explicit provisioning.
 
 ### 5.2 CLI Parity & FIRST + AAA Testing
-- Maintain consistent CLI flags across tools: `-h`/`--help`, `--json`, `--dry-run`, `-a`/`--arch`, and deterministic exit codes; keep library logic (`src/lib.rs`) decoupled from CLI parsing (`src/main.rs`).
+- Maintain consistent CLI flags across tools: `-h`/`--help`, `-V`/`--version`, `--json`, `--dry-run`, `-a`/`--arch`, and deterministic exit codes; keep library logic (`src/lib.rs`) decoupled from CLI parsing (`src/main.rs`).
 - Every repo MUST provide unit tests and `tests/` CLI integration tests following **Arrange-Act-Assert (AAA)** and **FIRST** principles, including negative/failure-path tests (malformed `deb822`, bad checksums, path traversal, symlink rejection, missing args).
 
 ---
@@ -103,6 +103,8 @@ For shell / ISO / live-build changes:
 bash -n scripts/*.sh scripts/ci/*.sh
 bash scripts/ci/hygiene-checks.sh
 bash scripts/build_debian_live.sh --validate-only
+bash scripts/run_debian_live.sh --dry-run
+bash scripts/run_debian_live.sh --boot-check   # when QEMU + ISO are present
 ```
 
 For `[contract]` (`provides` / `depends_on`) or `SigmaOS` control-plane changes:
