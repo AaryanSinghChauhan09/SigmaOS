@@ -479,14 +479,21 @@ def read_status(repo_path: Path) -> dict[str, str]:
 
     def field(label: str) -> str:
         m = re.search(rf"\*\*{re.escape(label)}\*\*:\s*([^\n]+)", text)
-        return m.group(1).strip() if m else "Not recorded"
+        return m.group(1).strip() if m else ""
 
-    info["working_state"] = field("Working State")
-    info["maturity"] = field("Declared Maturity")
-    info["test_evidence"] = field("Test Evidence")
-    info["next_milestone"] = field("Next Milestone")
-    info["ci_workflows"] = field("CI Workflows")
-    info["git_state"] = field("Git State")
+    def pick(*labels: str) -> str:
+        for label in labels:
+            value = field(label)
+            if value:
+                return value
+        return "Not recorded"
+
+    info["working_state"] = pick("Working State")
+    info["maturity"] = pick("Declared Maturity", "Maturity")
+    info["test_evidence"] = pick("Test Evidence")
+    info["next_milestone"] = pick("Next Milestone")
+    info["ci_workflows"] = pick("CI Workflows")
+    info["git_state"] = pick("Git State")
     return info
 
 
@@ -611,6 +618,11 @@ def generate_skill(
         contract = comp_data.get("contract", {})
         maturity = comp_data.get("maturity", {})
 
+    if isinstance(maturity, str):
+        maturity = {"status": maturity}
+    elif not isinstance(maturity, dict):
+        maturity = {}
+
     if active_data:
         tier = active_data.get("_tier")
         # Active registry fields take precedence for description/category/language
@@ -675,6 +687,18 @@ def generate_skill(
     gate = verification_gate(language)
     rules = domain_rules(category, component_name)
 
+    def fill(key: str, fallback: str) -> str:
+        value = status_info.get(key, "Not recorded")
+        return value if value != "Not recorded" else fallback
+
+    maturity_status = str(maturity.get("status", "")).strip() or "Unspecified"
+    status_working = fill("working_state", maturity_status)
+    status_maturity = fill("maturity", maturity_status)
+    status_evidence = fill("test_evidence", str(maturity.get("test_evidence", "")).strip() or "Run the verification gate before claiming done")
+    status_milestone = fill("next_milestone", str(maturity.get("next_milestone", "")).strip() or "Not recorded")
+    status_ci = fill("ci_workflows", "None detected")
+    status_git = fill("git_state", "Run `git status` / `git log @{u}..HEAD`")
+
     return f"""---
 name: sigmaos-{kebab}-maintenance
 description: Maintenance rules, current status, competitor gap analysis, and verification gates for {component_name}.
@@ -702,12 +726,12 @@ Use this skill whenever modifying `{component_name}` code, tests, manifests, or 
 
 ## 2. Current Status
 
-- **Working State:** {status_info.get('working_state', 'Not recorded')}
-- **Maturity:** {status_info.get('maturity', 'Not recorded')}
-- **Test Evidence:** {status_info.get('test_evidence', 'Not recorded')}
-- **Next Milestone:** {status_info.get('next_milestone', 'Not recorded')}
-- **CI Workflows:** {status_info.get('ci_workflows', 'Not recorded')}
-- **Git State:** {status_info.get('git_state', 'Not recorded')}
+- **Working State:** {status_working}
+- **Maturity:** {status_maturity}
+- **Test Evidence:** {status_evidence}
+- **Next Milestone:** {status_milestone}
+- **CI Workflows:** {status_ci}
+- **Git State:** {status_git}
 
 ## 3. Rules & Guidelines
 
@@ -810,6 +834,13 @@ def main() -> int:
         comp_name = repo_path.name
         comp_data = read_component(repo_path)
         status_info = read_status(repo_path)
+        if status_info.get("ci_workflows") == "Not recorded":
+            wf_dir = repo_path / ".github" / "workflows"
+            if wf_dir.is_dir():
+                wfs = sorted(p.name for p in wf_dir.glob("*.yml")) + sorted(
+                    p.name for p in wf_dir.glob("*.yaml")
+                )
+                status_info["ci_workflows"] = ", ".join(wfs) if wfs else "None detected"
         active_data = active_registry.get(comp_name)
 
         skill_content = generate_skill(comp_name, comp_data, active_data, status_info)
