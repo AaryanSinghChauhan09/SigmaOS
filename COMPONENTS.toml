@@ -46255,8 +46255,10 @@ language = "unknown"
 inspirations = "Arch Linux"
 visibility = "public"
 depends_on = []
-status = "implemented"
-note = "Implemented locally; 16 tests green; CLI e2e verified (params/plan/hooks/conf/packages/demo); GitHub repo creation pending (rate limit)."
+status = "archived"
+archived = true
+consolidated_into = "SigmaOS-kernel-vanilla"
+note = "Renamed to SigmaOS-kernel-vanilla (rebrand; GitHub repo SigmaOS-kernel-arch redirects to SigmaOS-kernel-vanilla). Local checkout renamed to SigmaOS-kernel-vanilla/."
 provides = ["arch-kernel-profile", "mkinitcpio-plan", "kernel-cmdline"]
 
 [[component]]
