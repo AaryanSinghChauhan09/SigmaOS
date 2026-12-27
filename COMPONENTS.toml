@@ -2242,7 +2242,7 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 
@@ -16649,12 +16649,12 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-lxc"
-description = "SigmaOS-lxc \u2014 Virtualization component for SigmaOS, inspired by Debian lxc. Declared scope; repository pending publication."
+description = "Unprivileged system container manager and rootfs lifecycle controller for SigmaOS, inspired by Debian lxc."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lxc"
 engine = "virtualization"
 category = "Virtualization"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = []
 
