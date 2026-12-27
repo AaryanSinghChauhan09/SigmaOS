@@ -2435,3 +2435,15 @@ inspirations = ["dust"]
 visibility = "public"
 depends_on = []
 provides = ["disk-usage", "du-tree", "size-aggregation", "json-export"]
+
+[[component]]
+name = "SigmaOS-b2sum"
+description = "BLAKE2b-512 checksum tool — b2sum(1) parity with --check"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-b2sum"
+engine = "b2sum"
+category = "System Utilities"
+language = "rust"
+inspirations = ["coreutils"]
+visibility = "public"
+depends_on = []
+provides = ["b2b-checksum", "blake2b", "checksum-verify"]

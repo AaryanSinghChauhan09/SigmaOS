@@ -12861,14 +12861,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-b2sum"
-description = "SigmaOS-b2sum \u2014 System Utilities component for SigmaOS, inspired by Debian coreutils. Declared scope; repository pending publication."
+description = "BLAKE2b-512 checksum tool — pure-Rust b2sum(1) parity with --check verification"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-b2sum"
 engine = "system_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+inspirations = "Debian coreutils"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["b2b-checksum", "blake2b", "checksum-verify"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-backintime"
