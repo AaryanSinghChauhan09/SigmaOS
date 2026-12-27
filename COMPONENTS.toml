@@ -12649,13 +12649,14 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-ark"
-description = "SigmaOS-ark \u2014 File Manager component for SigmaOS, inspired by Debian ark. Declared scope; repository pending publication."
+description = "Archive manager — list/extract/create/test for tar, tar.gz and zip with traversal-safe extraction."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ark"
 engine = "file_manager"
 category = "File Manager"
 language = "rust"
-status = "planned"
+status = "implemented"
 visibility = "public"
+provides = ["ark-engine", "ark-cli"]
 depends_on = []
 
 [[component]]

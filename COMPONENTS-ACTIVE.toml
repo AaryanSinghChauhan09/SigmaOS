@@ -2519,3 +2519,15 @@ inspirations = ["GNOME Clocks"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-stopwatch", "stopwatch"]
+
+[[component]]
+name = "SigmaOS-ark"
+description = "Archive manager — list/extract/create/test for tar, tar.gz and zip with traversal-safe extraction."
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ark"
+engine = "file_manager"
+category = "File Manager"
+language = "rust"
+inspirations = ["KDE Ark", "File Roller", "Engrampa"]
+visibility = "public"
+depends_on = []
+provides = ["ark-engine", "ark-cli", "sigmaos-ark"]
