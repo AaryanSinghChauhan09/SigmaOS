@@ -2423,3 +2423,15 @@ inspirations = ["polkit"]
 visibility = "public"
 depends_on = []
 provides = ["permission-policy", "rule-engine", "path-glob", "allow-deny"]
+
+[[component]]
+name = "SigmaOS-dust"
+description = "Disk usage analyzer — du/dust-style sorted tree with percentages"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dust"
+engine = "dust"
+category = "System Utilities"
+language = "rust"
+inspirations = ["dust"]
+visibility = "public"
+depends_on = []
+provides = ["disk-usage", "du-tree", "size-aggregation", "json-export"]

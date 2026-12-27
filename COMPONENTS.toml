@@ -14845,14 +14845,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-dust"
-description = "SigmaOS-dust \u2014 System Utilities component for SigmaOS, inspired by dust. Declared scope; repository pending publication."
+description = "Disk usage analyzer — du/dust-style sorted tree with percentages, depth/top/min-size filters, JSON output"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dust"
 engine = "disk_usage_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+inspirations = "dust"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["disk-usage", "du-tree", "size-aggregation", "json-export"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-dwarfdump"
