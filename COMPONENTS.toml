@@ -14832,14 +14832,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-duf"
-description = "SigmaOS-duf \u2014 System Utilities component for SigmaOS, inspired by Debian duf. Declared scope; repository pending publication."
+description = "df-style disk-free table — mount enumeration, statvfs space/inode accounting, human/byte/JSON output, usage bars"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-duf"
 engine = "disk_usage_tool"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+inspirations = "duf, df"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["disk-free-table", "filesystem-usage", "mount-enumeration", "inode-usage", "json-export"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-duplicity"
