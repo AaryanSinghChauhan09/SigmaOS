@@ -18,3 +18,11 @@ description: Multi-repo fleet interconnectivity, COMPONENT.toml/COMPONENTS.toml 
   - Competitor Parity & Gap Matrix (Arch, Omarchy, NixOS, Debian, Mint, openSUSE Slowroll, RHEL, Rocky, Ubuntu, BSD)
   - Future Development Plan & Logging/Error-Tracking Guidelines
 - Sync both code (`git push origin main`) and wiki (`git push` to `.wiki.git`) after verification passes.
+
+## 3. Debian-Derived Registry & Sync Practices
+
+- **`debian/control`-style registry fidelity:** `COMPONENTS.toml` is the source of truth — field ordering, quoting, and continuation style must stay machine-stable so `make verify` diffs are meaningful.
+- **Changelog discipline:** registry status changes (planned → implemented → published → archived/consolidated) get a dated note with evidence (test counts, CI run IDs), mirroring `changelog` entries.
+- **Conffile/diversion awareness:** never overwrite maintainer-curated wiki pages or registry notes blindly — merge semantics, preserve human edits, and record old→new mappings for consolidations.
+- **Reproducible wiki generation:** wiki trees must regenerate deterministically from registry + published-list; commit generated output only when the diff is explainable.
+- **Atomic sync:** push code and wiki only after local verification passes; a half-synced fleet (code pushed, registry stale) is a release blocker.

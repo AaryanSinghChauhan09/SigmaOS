@@ -26,3 +26,11 @@ Use this skill whenever modifying `SigmaOS` (`COMPONENTS.toml`, `COMPONENTS-ACTI
 ```sh
 make verify
 ```
+
+## 4. Debian-Derived Governance Practices
+
+- **`debian/rules`-style gate ordering:** run cheap static checks (TOML parse, `bash -n`, registry audit) before expensive ones (full builds); fail fast at the first red gate.
+- **Changelog for the registry:** every `COMPONENTS.toml` semantic change ships with a dated `note`/commit explaining why — registry diffs are code review, not noise.
+- **Maintainer-script idempotence:** `sigma_hub.sh` operations (`sync`, `upgrade`, `create`) must be safe to re-run and support `--dry-run` before any mutation.
+- **Epoch/version discipline:** component versions follow SemVer; breaking contract changes bump major and update `depends_on` consumers in the same commit.
+- **Diversion-safe edits:** when consolidating/archiving, preserve old→new name mappings in `CONSOLIDATION.toml` — never silently orphan dependents.
