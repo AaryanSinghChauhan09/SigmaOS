@@ -25236,15 +25236,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-jq"
-description = "jq integration for SigmaOS (Debian jq inspired)"
+description = "jq-compatible JSON processor subset — zero-dep parser, path queries, pipes"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-jq"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "Debian jq"
+status = "implemented"
+note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
 visibility = "public"
 depends_on = []
+provides = ["sigmaos-jq", "json_query_subset"]
 
 [[component]]
 name = "SigmaOS-kbd"
