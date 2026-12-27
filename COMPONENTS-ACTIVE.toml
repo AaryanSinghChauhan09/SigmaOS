@@ -2459,3 +2459,27 @@ inspirations = ["dstat"]
 visibility = "public"
 depends_on = []
 provides = ["system-stats", "proc-sampling", "rate-counters", "csv-export"]
+
+[[component]]
+name = "jq"
+description = "SigmaOS jq component"
+repo = "https://github.com/AaryanSinghChauhan09/jq.git"
+engine = "jq"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-path-monitor"
+description = "Filesystem path monitor — polling-based change detection with JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-path-monitor.git"
+engine = "path-monitor"
+category = "System Services"
+language = "rust"
+inspirations = ["inotifywait", "fswatch"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-path-monitor", "path_monitor"]

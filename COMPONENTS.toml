@@ -8156,15 +8156,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-path-monitor"
-description = "Filesystem path monitor"
+description = "Filesystem path monitor — polling-based change detection with JSON output"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-path-monitor"
 engine = "path_monitor"
 category = "Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "inotifywait, fswatch"
+status = "implemented"
+note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["sigmaos-path-monitor", "path_monitor"]
 
 [[component]]
 name = "SigmaOS-wifi-manager"
