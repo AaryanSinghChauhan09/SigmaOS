@@ -7095,11 +7095,12 @@ description = "FZF fuzzy finder for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fzf"
 engine = "search_tool"
 category = "Developer Tools"
-language = "go"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "junegunn/fzf"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["fuzzy-match", "stdin-filter", "field-selection", "smart-case"]
+note = "Implemented locally (repo creation rate-limited, publish pending): DP fuzzy scorer (boundary/consecutive bonuses, linear gap penalties), smart-case, exact/prefix modes, --nth/--with-nth fields; 16 tests green."
 
 [[component]]
 name = "SigmaOS-oh-my-zsh"

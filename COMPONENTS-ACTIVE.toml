@@ -2363,3 +2363,15 @@ inspirations = ["balenaEtcher"]
 visibility = "private"
 depends_on = []
 provides = ["device-enumeration", "image-validation", "safe-write", "write-verify"]
+
+[[component]]
+name = "SigmaOS-fzf"
+description = "FZF fuzzy finder — fuzzy match scoring, stdin filter, ranked output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fzf.git"
+engine = "search_tool"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["junegunn/fzf"]
+visibility = "private"
+depends_on = []
+provides = ["fuzzy-match", "stdin-filter", "field-selection", "smart-case"]
