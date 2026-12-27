@@ -1573,6 +1573,7 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-GTK-"
 archived = true
+
 [[component]]
 name = "SigmaOS-setup"
 description = "Post-install setup (mac-style)"
@@ -3057,6 +3058,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-terminal-text-effects"
+
 [[component]]
 name = "SigmaOS-image-editor"
 description = "Image editor component for SigmaOS"
@@ -4102,6 +4104,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-creative-tools-complete"
+
 [[component]]
 name = "SigmaOS-monitoring-tools"
 description = "Monitoring tools component for SigmaOS"
@@ -5763,6 +5766,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-network-interface"
+
 [[component]]
 name = "SigmaOS-driver"
 description = "Driver component for SigmaOS"
@@ -5798,6 +5802,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-component-core"
+
 [[component]]
 name = "SigmaOS-module"
 description = "Module component for SigmaOS"
@@ -6754,6 +6759,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-pkg-solver"
+
 [[component]]
 name = "SigmaOS-grub-themes"
 description = "GRUB themes component for SigmaOS"
@@ -8576,6 +8582,7 @@ status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-logrotate"
+
 [[component]]
 name = "SigmaOS-icon-packer"
 description = "Icon theme packer"
@@ -9347,6 +9354,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-bar-widgets"
+
 [[component]]
 name = "SigmaOS-bin"
 description = "This package contains Rust command-line entry points for SigmaOS and package-management experiments. The source tree defines binaries in src/bin/, including sigmaos, sigpkg, and sigma_pkg, and exposes a SystemBinaries library module."
@@ -9786,6 +9794,7 @@ visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
 consolidated_into = "SigmaOS-input-manager"
+
 [[component]]
 name = "SigmaOS-integration"
 description = "SigmaOS component integration layer and glue code"
@@ -11049,6 +11058,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-animation-tool"
+
 [[component]]
 name = "SigmaOS-anjuta"
 description = "SigmaOS-anjuta \u2014 Development Tools component for SigmaOS, inspired by Debian Anjuta. Declared scope; repository pending publication."
@@ -12832,6 +12842,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-betteroffice-documents"
 description = "SigmaOS BetterOffice — Document editor component"
@@ -12843,6 +12854,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-betteroffice-slides"
 description = "SigmaOS BetterOffice — Presentation slides component"
@@ -12854,6 +12866,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-betteroffice-spreadsheets"
 description = "SigmaOS BetterOffice — Spreadsheet component"
@@ -12865,6 +12878,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-binutils"
 description = "Binutils ar(1) static-archive tool — !<arch>/thin parse, GNU long-name table, create/extract/replace/delete (ELF inspection covered by elf-utilities/elf-symbol-management)"
@@ -13070,6 +13084,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-ani"
 description = "Craft 2D/3D animation studio for SigmaOS"
@@ -13081,6 +13096,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-animation"
 description = "SigmaOS-craft-animation \u2014 Office component for SigmaOS, inspired by Blender."
@@ -13103,6 +13119,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-cad"
 description = "Craft CAD drafting and engineering studio for SigmaOS"
@@ -13114,6 +13131,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-craftlibs"
 description = "Craft shared media and geometry libraries for SigmaOS"
@@ -13125,6 +13143,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-deck"
 description = "Craft presentation deck builder for SigmaOS"
@@ -13136,6 +13155,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-design"
 description = "Craft UI/UX design studio for SigmaOS"
@@ -13147,6 +13167,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-effect"
 description = "Craft visual effects and compositing engine for SigmaOS"
@@ -13158,6 +13179,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-fig"
 description = "Craft collaborative vector design canvas for SigmaOS"
@@ -13169,6 +13191,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-film"
 description = "Craft non-linear video editing studio for SigmaOS"
@@ -13180,6 +13203,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-font"
 description = "Craft typography and font editor for SigmaOS"
@@ -13191,6 +13215,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-grid"
 description = "Craft layout and grid publishing system for SigmaOS"
@@ -13202,6 +13227,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-libs"
 description = "> CraftLibs — Shared Libraries — Creative application module in the 20-module Craft Suite. Part of the SigmaOS ecosystem."
@@ -13223,6 +13249,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-pdf"
 description = "Craft PDF authoring and inspection studio for SigmaOS"
@@ -13234,6 +13261,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-photo"
 description = "Craft raster photo retouching studio for SigmaOS"
@@ -13245,6 +13273,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-print"
 description = "SigmaOS craft print component"
@@ -13256,6 +13285,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-sound"
 description = "SigmaOS craft sound component"
@@ -13267,6 +13297,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-vector"
 description = "SigmaOS component SigmaOS-craft-vector"
@@ -13278,6 +13309,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-voice"
 description = "SigmaOS component SigmaOS-craft-voice"
@@ -13289,6 +13321,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-craft-word"
 description = "SigmaOS component SigmaOS-craft-word"
@@ -13300,6 +13333,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-craft-core"
 archived = true
+
 [[component]]
 name = "SigmaOS-crictl"
 description = "SigmaOS-crictl \u2014 Virtualization component for SigmaOS, inspired by crictl. Declared scope; repository pending publication."
@@ -13362,9 +13396,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-access-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-sharing"
 
 [[component]]
 name = "SigmaOS-data-access-check-engine"
@@ -13373,9 +13408,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-access-check-engine
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-sharing"
 
 [[component]]
 name = "SigmaOS-data-access-control"
@@ -13414,9 +13450,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-adaptation-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-adaptation-check-engine"
@@ -13425,9 +13462,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-adaptation-check-en
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-aggregation"
@@ -13447,9 +13485,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-aggregation-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-aggregation"
 
 [[component]]
 name = "SigmaOS-data-backup-engine"
@@ -13468,9 +13507,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-binning"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-aggregation"
 
 [[component]]
 name = "SigmaOS-data-booking-check"
@@ -13479,9 +13519,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-booking-check"
 engine = "documentation"
 category = "Documentation"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-booking-check-engine"
@@ -13490,9 +13531,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-booking-check-engin
 engine = "documentation"
 category = "Documentation"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-boundaries"
@@ -13512,9 +13554,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-boundary-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-boundaries"
 
 [[component]]
 name = "SigmaOS-data-boundary-check-engine"
@@ -13523,9 +13566,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-boundary-check-engi
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-boundaries"
 
 [[component]]
 name = "SigmaOS-data-bucketing"
@@ -13534,9 +13578,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-bucketing"
 engine = "compiler_toolchain"
 category = "Compilers"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-aggregation"
 
 [[component]]
 name = "SigmaOS-data-capacity-check"
@@ -13545,9 +13590,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-capacity-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-capacity-check-engine"
@@ -13556,9 +13602,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-capacity-check-engi
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-catalog"
@@ -13577,9 +13624,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-categorization"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-classification"
 
 [[component]]
 name = "SigmaOS-data-change-log"
@@ -13599,9 +13647,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-change-log-engine"
 engine = "storage"
 category = "Storage"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-change-log"
 
 [[component]]
 name = "SigmaOS-data-classification"
@@ -13631,9 +13680,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-clustering"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-mining"
 
 [[component]]
 name = "SigmaOS-data-compare"
@@ -13653,9 +13703,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-compare-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-compare"
 
 [[component]]
 name = "SigmaOS-data-completeness"
@@ -13684,9 +13735,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-deletion"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-erasure"
 
 [[component]]
 name = "SigmaOS-data-destruction"
@@ -13695,9 +13747,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-destruction"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-erasure"
 
 [[component]]
 name = "SigmaOS-data-development"
@@ -13728,9 +13781,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-diff-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-diff"
 
 [[component]]
 name = "SigmaOS-data-directory"
@@ -13792,9 +13846,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-forecasting-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-mining"
 
 [[component]]
 name = "SigmaOS-data-format"
@@ -13814,9 +13869,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-formatting-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-format"
 
 [[component]]
 name = "SigmaOS-data-formatting-check-engine"
@@ -13825,9 +13881,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-formatting-check-en
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-format"
 
 [[component]]
 name = "SigmaOS-data-governance"
@@ -13846,9 +13903,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-governance-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-governance"
 
 [[component]]
 name = "SigmaOS-data-grouping"
@@ -13857,9 +13915,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-grouping"
 engine = "user_management"
 category = "User Management"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-aggregation"
 
 [[component]]
 name = "SigmaOS-data-migration"
@@ -13879,9 +13938,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-migration-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-migration"
 
 [[component]]
 name = "SigmaOS-data-mining"
@@ -13901,9 +13961,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-mining-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-mining"
 
 [[component]]
 name = "SigmaOS-data-mirroring"
@@ -13912,9 +13973,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-mirroring"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-replication"
 
 [[component]]
 name = "SigmaOS-data-ml"
@@ -13933,9 +13995,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-ml-engine"
 engine = "scientific"
 category = "Science"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-ml"
 
 [[component]]
 name = "SigmaOS-data-model"
@@ -13986,9 +14049,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-privileges"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-sharing"
 
 [[component]]
 name = "SigmaOS-data-processing"
@@ -14007,9 +14071,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-processing-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-processing"
 
 [[component]]
 name = "SigmaOS-data-protection"
@@ -14028,9 +14093,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-protection-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-protection"
 
 [[component]]
 name = "SigmaOS-data-protocol"
@@ -14060,9 +14126,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-pseudonymization"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-privacy-engine"
 
 [[component]]
 name = "SigmaOS-data-purging"
@@ -14071,9 +14138,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-purging"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-erasure"
 
 [[component]]
 name = "SigmaOS-data-quality-engine"
@@ -14093,9 +14161,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quality-improvement
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-quality-engine"
 
 [[component]]
 name = "SigmaOS-data-quality-metrics"
@@ -14104,9 +14173,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quality-metrics"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-quality-engine"
 
 [[component]]
 name = "SigmaOS-data-quality-monitoring"
@@ -14125,9 +14195,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quality-optimizatio
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-quality-engine"
 
 [[component]]
 name = "SigmaOS-data-quality-reports"
@@ -14136,9 +14207,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quality-reports"
 engine = "vcs"
 category = "Version Control"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-quality-engine"
 
 [[component]]
 name = "SigmaOS-data-quota-check"
@@ -14147,9 +14219,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quota-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-quota-check-engine"
@@ -14158,9 +14231,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-quota-check-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-recommendation-engine"
@@ -14169,9 +14243,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-recommendation-engi
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-mining"
 
 [[component]]
 name = "SigmaOS-data-reconciliation"
@@ -14212,9 +14287,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-redo-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-redo"
 
 [[component]]
 name = "SigmaOS-data-redundancy"
@@ -14223,9 +14299,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-redundancy"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-replication"
 
 [[component]]
 name = "SigmaOS-data-registry"
@@ -14264,9 +14341,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-rendering-check"
 engine = "image_graphics"
 category = "Graphics"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-rendering-check-engine"
@@ -14275,9 +14353,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-rendering-check-eng
 engine = "image_graphics"
 category = "Graphics"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-replication"
@@ -14297,9 +14376,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-security-engine"
 engine = "security"
 category = "Security"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-protection"
 
 [[component]]
 name = "SigmaOS-data-segregation"
@@ -14308,9 +14388,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-segregation"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-erasure"
 
 [[component]]
 name = "SigmaOS-data-service"
@@ -14349,9 +14430,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-sharding"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-replication"
 
 [[component]]
 name = "SigmaOS-data-sharing"
@@ -14381,9 +14463,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-sla-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-sla-check-engine"
@@ -14392,9 +14475,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-sla-check-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-slo-check"
@@ -14403,9 +14487,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-slo-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-slo-check-engine"
@@ -14414,9 +14499,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-slo-check-engine"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-specification"
@@ -14436,9 +14522,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-standard"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-specification"
 
 [[component]]
 name = "SigmaOS-data-validation"
@@ -14457,9 +14544,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-validation-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-validation-check-engine"
@@ -14468,9 +14556,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-validation-check-en
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-validation"
 
 [[component]]
 name = "SigmaOS-data-validity"
@@ -14499,9 +14588,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-verification-check"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-verification"
 
 [[component]]
 name = "SigmaOS-data-verification-check-engine"
@@ -14510,9 +14600,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-verification-check-
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-verification"
 
 [[component]]
 name = "SigmaOS-data-versioning"
@@ -14532,9 +14623,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-versioning-engine"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-data-versioning"
 
 [[component]]
 name = "SigmaOS-dbscripts"
@@ -15692,6 +15784,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-emacs-config-directory"
+
 [[component]]
 name = "SigmaOS-emacs-typography-theme-directory"
 description = "Emacs theme-directory scaffold Consolidated into SigmaOS-emacs-config-directory (stub removal 2026-12-08)"
@@ -15743,6 +15836,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-emacs-config-directory"
+
 [[component]]
 name = "SigmaOS-emacs-zooming-theme-directory"
 description = "Emacs theme-directory scaffold Consolidated into SigmaOS-emacs-config-directory (stub removal 2026-12-08)"
@@ -15901,6 +15995,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-html"
 description = "HTML parser, sanitizer, validator, and text extractor with CLI"
@@ -15912,6 +16007,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-markdown"
 description = "Markdown to HTML converter with block parsing, inline formatting, and CLI"
@@ -15923,6 +16019,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-pdf"
 description = "SigmaOS GenOffice — PDF viewer and editor component"
@@ -15934,6 +16031,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-sheet"
 description = "SigmaOS GenOffice — Spreadsheet component"
@@ -15945,6 +16043,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-slides"
 description = "SigmaOS GenOffice — Presentation slides component"
@@ -15956,6 +16055,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-office"
 archived = true
+
 [[component]]
 name = "SigmaOS-genoffice-tests"
 description = "SigmaOS-genoffice-tests \u2014 Office component for SigmaOS."
@@ -16872,6 +16972,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-Node.js-Binary"
+
 [[component]]
 name = "SigmaOS-office-integration"
 description = "SigmaOS-office-integration \u2014 Office component for SigmaOS, inspired by LibreOffice UNO."
@@ -17380,6 +17481,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-release-promotion"
+
 [[component]]
 name = "SigmaOS-releng"
 description = "SigmaOS releng component (Arch Linux inspired) (upstream: archlinux/releng)"
@@ -18304,6 +18406,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-vnstat"
+
 [[component]]
 name = "SigmaOS-network-configuration"
 description = "Interface IP config model: CIDR, gateways, render/parse for SigmaOS"
@@ -18608,6 +18711,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-init-openrc"
+
 [[component]]
 name = "SigmaOS-runit"
 description = "runit init system compatibility layer with service management, runlevels, dependency resolution, and service supervision"
@@ -19221,6 +19325,7 @@ public = true
 inspirations = "None"
 consolidated_into = "SigmaOS-command-processor"
 archived = true
+
 [[component]]
 name = "SigmaOS-crew-ai"
 description = "CrewAI AI framework compatibility layer for SigmaOS"
@@ -20607,6 +20712,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-endeavouros"
+
 [[component]]
 name = "SigmaOS-kali"
 description = "Kali distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-kali)"
@@ -20619,6 +20725,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-kali"
+
 [[component]]
 name = "SigmaOS-parrot"
 description = "Parrot distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-parrot)"
@@ -20631,6 +20738,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-parrot"
+
 [[component]]
 name = "SigmaOS-slackware"
 description = "Slackware distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-slackware)"
@@ -20643,6 +20751,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-slackware"
+
 [[component]]
 name = "SigmaOS-suse"
 description = "SUSE distribution compatibility layer for SigmaOS (consolidated into SigmaOS-linux-suse)"
@@ -20655,6 +20764,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-suse"
+
 [[component]]
 name = "SigmaOS-opensuse"
 description = "openSUSE distribution compatibility layer for SigmaOS"
@@ -20679,6 +20789,7 @@ public = true
 inspirations = "None"
 status = "archived"
 consolidated_into = "SigmaOS-linux-elementaryos"
+
 [[component]]
 name = "SigmaOS-mint"
 description = "Mint distribution compatibility layer for SigmaOS"
@@ -20985,6 +21096,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-allocators"
+
 [[component]]
 name = "SigmaOS-iommu"
 description = "IOMMU: device DMA isolation domains"
@@ -22526,6 +22638,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-systemd-nspawn"
+
 [[component]]
 name = "SigmaOS-ocaml"
 description = "ocaml integration for SigmaOS (Debian ocaml inspired)"
@@ -25273,6 +25386,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-onlyoffice"
 archived = true
+
 [[component]]
 name = "SigmaOS-onlyoffice-forms"
 description = "SigmaOS OnlyOffice component - Rust implementation with AAA tests"
@@ -25285,6 +25399,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-onlyoffice"
 archived = true
+
 [[component]]
 name = "SigmaOS-onlyoffice-pdf"
 description = "SigmaOS OnlyOffice component - Rust implementation with AAA tests"
@@ -25297,6 +25412,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-onlyoffice"
 archived = true
+
 [[component]]
 name = "SigmaOS-onlyoffice-presentation"
 description = "onlyoffice presentation component"
@@ -25309,6 +25425,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-onlyoffice"
 archived = true
+
 [[component]]
 name = "SigmaOS-onlyoffice-spreadsheet"
 description = "onlyoffice spreadsheet component"
@@ -25321,6 +25438,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-onlyoffice"
 archived = true
+
 [[component]]
 name = "SigmaOS-openjpeg"
 description = "SigmaOS integration for OpenJPEG JPEG2000: package management, config deployment, and CLI helpers."
@@ -25426,6 +25544,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-database"
 archived = true
+
 [[component]]
 name = "SigmaOS-rdbms-duckdb"
 description = "SigmaOS DuckDB in-process analytics RDBMS component - Rust implementation with AAA tests"
@@ -25449,6 +25568,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-database"
 archived = true
+
 [[component]]
 name = "SigmaOS-rdbms-postgresql"
 description = "SigmaOS PostgreSQL RDBMS component - Rust implementation with AAA tests"
@@ -25461,6 +25581,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-database"
 archived = true
+
 [[component]]
 name = "SigmaOS-rdbms-superset"
 description = "SigmaOS RDBMS Superset - Apache Superset dashboard and chart engine"
@@ -25473,6 +25594,7 @@ visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-database"
 archived = true
+
 [[component]]
 name = "SigmaOS-swaylock-effects"
 description = "SigmaOS lock-screen effect preset manager"
@@ -26200,6 +26322,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-kernel-version-selection"
+
 [[component]]
 name = "SigmaOS-recovery-boot"
 description = "recovery boot component"
@@ -31163,6 +31286,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-rpm-ostree"
+
 [[component]]
 name = "SigmaOS-rpm-ostree"
 description = "rpm-ostree"
@@ -34718,6 +34842,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-emacs-config-directory"
+
 [[component]]
 name = "SigmaOS-featherpad"
 description = "SigmaOS integration for FeatherPad editor: package management, config deployment, and CLI helpers."
@@ -37365,6 +37490,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-theme-gtk"
+
 [[component]]
 name = "SigmaOS-hack"
 description = "SigmaOS integration for Hack font: package management, config deployment, and CLI helpers."
@@ -37966,6 +38092,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-hyprland-config"
+
 [[component]]
 name = "SigmaOS-swayidle"
 description = "SigmaOS integration for swayidle: package management, config deployment, and CLI helpers."
@@ -38264,6 +38391,7 @@ status = "archived"
 visibility = "public"
 depends_on = []
 consolidated_into = "SigmaOS-emacs-config-directory"
+
 [[component]]
 name = "SigmaOS-enum4linux"
 description = "SigmaOS integration for enum4linux-ng: package management, config deployment, and CLI helpers."
@@ -46364,6 +46492,7 @@ depends_on = ["SigmaOS-filesystem", "SigmaOS-packages", "SigmaOS-system"]
 note = "Consolidated into published component; do not implement separately."
 status = "archived"
 consolidated_into = "SigmaOS-install"
+
 [[component]]
 name = "SigmaOS-dpkg-genchanges"
 description = "dpkg-genchanges-compatible .changes file generator (deb-changes(5): Changes/Files/Checksums fields) + .deb overlay packaging"
@@ -46390,6 +46519,7 @@ depends_on = []
 note = "Consolidated into published component; do not implement separately."
 status = "archived"
 consolidated_into = "SigmaOS-meta"
+
 [[component]]
 name = "SigmaOS-launch"
 description = "XDG .desktop application launcher — find, launch, and manage installed apps."
