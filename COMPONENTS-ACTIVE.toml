@@ -2255,3 +2255,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["slide-presenter"]
+
+[[component]]
+name = "SigmaOS-pyRenamer"
+description = "Bulk file renamer"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pyRenamer.git"
+engine = "pyRenamer"
+category = "Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["bulk-renamer"]

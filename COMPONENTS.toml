@@ -2441,11 +2441,12 @@ description = "pyRenamer-style bulk file rename tool for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pyRenamer"
 engine = "bulk_renamer"
 category = "Utilities"
-language = "unknown"
+language = "rust"
 inspirations = "None"
-status = "planned"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["bulk-renamer", "rename-journal"]
+note = "Implemented locally (repo creation rate-limited): glob/find-replace/prefix-suffix/case/numbering/template rules, pure plan, conflict-safe apply, JSON-lines undo journal; 11 tests green."
 
 [[component]]
 name = "SigmaOS-repolib"
