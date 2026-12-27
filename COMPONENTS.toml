@@ -24892,15 +24892,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-dmi"
-description = "dmidecode integration for SigmaOS (dmidecode inspired)"
+description = "SMBIOS/DMI hardware info — raw structure-table parser (types 0-4) + /sys/class/dmi/id fallback, dmidecode-style read-only"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dmi"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "dmidecode"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["smbios-decoder", "hardware-inventory", "dmi-info"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-dos-basic"
