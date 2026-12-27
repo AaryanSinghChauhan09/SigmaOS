@@ -21371,16 +21371,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-umask"
-description = "umask: file mode creation mask policy"
+description = "File-creation mask engine: octal/symbolic umask parsing and rendering, effective-mode computation, umask(2) wrappers"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-umask"
 engine = "cli"
 category = "System Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "POSIX umask"
 visibility = "public"
 depends_on = []
-
+provides = ["umask", "sigmaos-umask"]
+note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+status = "implemented"
 [[component]]
 name = "SigmaOS-aliases"
 description = "Shell aliases: command shortcut expansion"

@@ -2543,3 +2543,63 @@ inspirations = ["Debian qrencode", "Nayuki QR generator"]
 visibility = "public"
 depends_on = []
 provides = ["qrencode", "sigmaos-qrencode", "qr-generator"]
+
+[[component]]
+name = "duf"
+description = "SigmaOS duf component"
+repo = "https://github.com/AaryanSinghChauhan09/duf.git"
+engine = "duf"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "dmi"
+description = "SigmaOS dmi component"
+repo = "https://github.com/AaryanSinghChauhan09/dmi.git"
+engine = "dmi"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "eza"
+description = "SigmaOS eza component"
+repo = "https://github.com/AaryanSinghChauhan09/eza.git"
+engine = "eza"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "renice"
+description = "SigmaOS renice component"
+repo = "https://github.com/AaryanSinghChauhan09/renice.git"
+engine = "renice"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-umask"
+description = "File-creation mask engine: octal/symbolic umask parsing/rendering, effective-mode computation, umask(2) wrappers"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-umask"
+engine = "cli"
+category = "System Utilities"
+language = "rust"
+inspirations = ["POSIX umask"]
+visibility = "public"
+provides = ["umask", "sigmaos-umask"]
+depends_on = []
