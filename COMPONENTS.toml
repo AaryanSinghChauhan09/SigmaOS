@@ -2026,15 +2026,16 @@ consolidated_into = "SigmaOS-user-guide"
 
 [[component]]
 name = "SigmaOS-drawing"
-description = "Drawing canvas component (Pinta-style) for SigmaOS"
+description = "Pinta-style vector drawing canvas (layers, shapes, SVG export)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-drawing"
 engine = "draw"
 category = "Creative"
-language = "unknown"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "Pinta / Debian Inkscape"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["drawing-canvas", "vector-objects", "svg-export", "sdwg-format"]
+note = "Implemented locally (repo creation rate-limited, publish pending): vector objects, layers, dual undo, .sdwg format, SVG export; 11 tests green."
 
 [[component]]
 name = "SigmaOS-elsewhen"

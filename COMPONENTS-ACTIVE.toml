@@ -2327,3 +2327,27 @@ inspirations = ["Debian curl"]
 visibility = "private"
 depends_on = []
 provides = ["file-upload", "share-links", "provider-abstraction"]
+
+[[component]]
+name = "drawing"
+description = "Drawing canvas component (Pinta-style) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/drawing.git"
+engine = "drawing"
+category = "Creative"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-drawing"
+description = "Pinta-style vector drawing canvas"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-drawing.git"
+engine = "draw"
+category = "Creative"
+language = "rust"
+inspirations = ["Pinta", "Debian Inkscape"]
+visibility = "private"
+depends_on = []
+provides = ["drawing-canvas", "vector-objects", "svg-export", "sdwg-format"]
