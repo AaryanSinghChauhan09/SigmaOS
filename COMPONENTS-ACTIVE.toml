@@ -2351,3 +2351,15 @@ inspirations = ["Pinta", "Debian Inkscape"]
 visibility = "private"
 depends_on = []
 provides = ["drawing-canvas", "vector-objects", "svg-export", "sdwg-format"]
+
+[[component]]
+name = "SigmaOS-etcher"
+description = "balenaEtcher-style bootable image/ISO writer for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-etcher.git"
+engine = "image_writer"
+category = "Utilities"
+language = "rust"
+inspirations = ["balenaEtcher"]
+visibility = "private"
+depends_on = []
+provides = ["device-enumeration", "image-validation", "safe-write", "write-verify"]
