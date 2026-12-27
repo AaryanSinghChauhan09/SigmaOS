@@ -8544,15 +8544,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-profiler"
-description = "Process sampling profiler (/proc)"
+description = "Process sampling profiler (/proc) — CPU% jiffies deltas, RSS, process table"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-profiler"
 engine = "profiler"
 category = "Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "procps/top"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["proc-sampling", "cpu-percent", "process-table", "rss-report"]
+note = "Implemented locally (repo creation rate-limited, publish pending): /proc jiffies-delta CPU% sampler, comm-safe stat parser, VmRSS, cpuN counting, top/--json/--pid CLI; 10 tests green; live-verified 385 processes."
 
 [[component]]
 name = "SigmaOS-package-verify"

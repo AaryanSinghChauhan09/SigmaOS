@@ -2387,3 +2387,15 @@ inspirations = ["bleachbit"]
 visibility = "private"
 depends_on = []
 provides = ["junk-scan", "safe-clean", "cache-report", "age-filter"]
+
+[[component]]
+name = "SigmaOS-profiler"
+description = "Process sampling profiler (/proc) — CPU% jiffies deltas, RSS, process table"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-profiler.git"
+engine = "profiler"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["procps/top"]
+visibility = "private"
+depends_on = []
+provides = ["proc-sampling", "cpu-percent", "process-table", "rss-report"]
