@@ -2483,3 +2483,15 @@ inspirations = ["inotifywait", "fswatch"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-path-monitor", "path_monitor"]
+
+[[component]]
+name = "SigmaOS-pomodoro"
+description = "Pomodoro focus timer — work/break cycles, stats, JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pomodoro.git"
+engine = "pomodoro"
+category = "Utilities"
+language = "rust"
+inspirations = ["GNOME Pomodoro"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-pomodoro", "pomodoro_timer"]
