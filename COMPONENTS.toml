@@ -8484,15 +8484,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-transaction-manager"
-description = "Journaled transaction engine"
+description = "Journaled transaction engine — atomic multi-file ops with crash-safe rollback"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-transaction-manager"
 engine = "transaction_manager"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["journaled-tx", "atomic-ops", "crash-recovery", "undo-log"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-repository-browser"

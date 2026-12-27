@@ -2399,3 +2399,15 @@ inspirations = ["procps/top"]
 visibility = "private"
 depends_on = []
 provides = ["proc-sampling", "cpu-percent", "process-table", "rss-report"]
+
+[[component]]
+name = "SigmaOS-transaction-manager"
+description = "Journaled transaction engine — atomic multi-file ops with rollback journal"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-transaction-manager"
+engine = "transaction-manager"
+category = "Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "public"
+depends_on = []
+provides = ["journaled-tx", "atomic-ops", "crash-recovery", "undo-log"]
