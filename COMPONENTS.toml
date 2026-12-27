@@ -924,15 +924,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-simple-scan"
-description = "Scanner (SANE) frontend"
+description = "SANE scanner frontend"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-simple-scan"
 engine = "scanner"
 category = "Drivers & Hardware"
-language = "shell"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "Debian simple-scan"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["sane-frontend", "scanner-discovery", "scan-orchestration"]
+note = "Implemented locally (repo creation rate-limited, publish pending): dll.conf/dll.d backend enumeration, 3-source device inventory (scanimage+config+USB sysfs), status/doctor/check, options, scan orchestration; live-verified on host /etc/sane.d; 11 tests green."
 
 [[component]]
 name = "SigmaOS-video-cut"
