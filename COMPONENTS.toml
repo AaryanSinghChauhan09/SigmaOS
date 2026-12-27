@@ -1683,9 +1683,10 @@ engine = "docs_site"
 category = "Documentation"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-user-guide"
 
 [[component]]
 name = "SigmaOS-guide-translations"
@@ -1832,9 +1833,10 @@ engine = "bluetooth"
 category = "Drivers & Hardware"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cinnamon-control-center"
@@ -1877,9 +1879,10 @@ engine = "session_manager"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cinnamon-spices-actions"
@@ -1889,9 +1892,10 @@ engine = "plugin_registry"
 category = "Utilities"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cinnamon-spices-applets"
@@ -1901,9 +1905,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cinnamon-spices-desklets"
@@ -1913,9 +1918,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cinnamon-spices-extensions"
@@ -1925,9 +1931,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-cinnamon-desktop"
 
 [[component]]
 name = "SigmaOS-cjs"
@@ -1949,9 +1956,10 @@ engine = "dev_tools"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-guide-developer"
 
 [[component]]
 name = "SigmaOS-doc-installation-guide"
@@ -1961,9 +1969,10 @@ engine = "docs_site"
 category = "Documentation"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-user-guide"
 
 [[component]]
 name = "SigmaOS-doc-translation-guide"
@@ -1973,9 +1982,10 @@ engine = "docs_site"
 category = "Documentation"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-i18n"
 
 [[component]]
 name = "SigmaOS-doc-troubleshooting-guide"
@@ -1985,9 +1995,10 @@ engine = "docs_site"
 category = "Documentation"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-guide-troubleshooting"
 
 [[component]]
 name = "SigmaOS-doc-user-guide"
@@ -1997,9 +2008,10 @@ engine = "docs_site"
 category = "Documentation"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-user-guide"
 
 [[component]]
 name = "SigmaOS-drawing"
@@ -2184,9 +2196,10 @@ engine = "pkg_core"
 category = "Package Management"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-mate-desktop"
 
 [[component]]
 name = "SigmaOS-mintbackup"
@@ -2300,9 +2313,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-file-manager"
 
 [[component]]
 name = "SigmaOS-dots"
@@ -2463,9 +2477,10 @@ engine = "desktop_core"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-mate-desktop"
 
 [[component]]
 name = "SigmaOS-accerciser"
@@ -12280,9 +12295,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-backgrounds"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-bashrc"
@@ -12291,9 +12307,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-bashrc"
 engine = "shell"
 category = "Shell"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-bitdefender"
@@ -12302,9 +12319,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-bitdefender"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-bitwarden"
@@ -12313,9 +12331,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-bitwarden"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-bootstrap"
@@ -12324,9 +12343,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-bootstrap"
 engine = "boot"
 category = "Boot"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-branding"
@@ -12335,9 +12355,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-branding"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-build"
@@ -12346,9 +12367,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-build"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-bzr"
@@ -12357,9 +12379,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-bzr"
 engine = "vcs"
 category = "Version Control"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-cairo"
@@ -12368,9 +12391,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-cairo"
 engine = "system_library"
 category = "System Libraries"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-cgit"
@@ -12379,9 +12403,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-cgit"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-checksec"
@@ -12390,9 +12415,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-checksec"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-ci"
@@ -12401,9 +12427,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-ci"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-circleci"
@@ -12412,9 +12439,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-circleci"
 engine = "build_ci"
 category = "DevOps"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-clamav"
@@ -12423,9 +12451,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-clamav"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-clang"
@@ -12434,9 +12463,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-clang"
 engine = "compiler_toolchain"
 category = "Compilers"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-codecs"
@@ -12445,9 +12475,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-codecs"
 engine = "text_editor"
 category = "Text Editors"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-compile"
@@ -12456,9 +12487,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-compile"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-config"
@@ -12467,9 +12499,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-config"
 engine = "cloud_provider"
 category = "Cloud"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-configs"
@@ -12478,9 +12511,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-configs"
 engine = "cloud_provider"
 category = "Cloud"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-cryptsetup"
@@ -12489,9 +12523,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-archlinux-cryptsetup"
 engine = "messaging"
 category = "Messaging"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-repro"
@@ -12501,9 +12536,10 @@ engine = "messaging"
 category = "Messaging"
 language = "rust"
 inspirations = "archlinux/archlinux-repro"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archmanweb"
@@ -16369,9 +16405,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-jitsi"
 engine = "conferencing_tool"
 category = "Applications"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-jitsi-meet"
 
 [[component]]
 name = "SigmaOS-jitsi-meet"
@@ -22867,9 +22904,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-alsa"
@@ -22879,9 +22917,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-apparmor"
@@ -22891,9 +22930,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-archiso"
@@ -22903,9 +22943,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-artwork"
@@ -22915,9 +22956,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-atril"
@@ -22927,9 +22969,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-audit"
@@ -22939,9 +22982,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-avast"
@@ -22951,9 +22995,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-build-scripts"
@@ -22963,9 +23008,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-cvs"
@@ -22975,9 +23021,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-darcs"
@@ -22987,9 +23034,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-denyhosts"
@@ -22999,9 +23047,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-docker"
@@ -23011,9 +23060,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-dotfiles"
@@ -23023,9 +23073,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-drone"
@@ -23035,9 +23086,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-ecryptfs"
@@ -23047,9 +23099,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-emacs"
@@ -23059,9 +23112,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-enpass"
@@ -23071,9 +23125,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-evince"
@@ -23083,9 +23138,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-evm"
@@ -23095,9 +23151,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-exiftool"
@@ -23107,9 +23164,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-fail2ban"
@@ -23119,9 +23177,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-fossil"
@@ -23131,9 +23190,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-freetype"
@@ -23143,9 +23203,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-freshclam"
@@ -23155,9 +23216,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-fscrypt"
@@ -23167,9 +23229,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gcc"
@@ -23179,9 +23242,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gd"
@@ -23191,9 +23255,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-ghostscript"
@@ -23203,9 +23268,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-git"
@@ -23215,9 +23281,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gitea"
@@ -23227,9 +23294,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-github"
@@ -23239,9 +23307,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-github-actions"
@@ -23251,9 +23320,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gitlab"
@@ -23263,9 +23333,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gitlab-runner"
@@ -23275,9 +23346,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gitolite"
@@ -23287,9 +23359,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gnupg"
@@ -23299,9 +23372,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-go"
@@ -23311,9 +23385,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-graphicsmagick"
@@ -23323,9 +23398,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-grsec"
@@ -23335,9 +23411,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gst-rpi"
@@ -23347,9 +23424,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gst-vaapi"
@@ -23359,9 +23437,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gst-vdpau"
@@ -23371,9 +23450,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gstreamer0.10"
@@ -23383,9 +23463,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-gstreamer1"
@@ -23395,9 +23476,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-hardening"
@@ -23407,9 +23489,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-hardware"
@@ -23419,9 +23502,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-harfbuzz"
@@ -23431,9 +23515,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-haskell"
@@ -23443,9 +23528,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-hg"
@@ -23455,9 +23541,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-hsm-keyring"
@@ -23467,9 +23554,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-icons"
@@ -23479,9 +23567,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-ima"
@@ -23491,9 +23580,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-imagemagick"
@@ -23503,9 +23593,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-initialize"
@@ -23515,9 +23606,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-initramfs"
@@ -23527,9 +23619,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-install"
@@ -23539,9 +23632,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-install-scripts"
@@ -23551,9 +23645,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-iptables"
@@ -23563,9 +23658,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-keyring"
@@ -23575,9 +23671,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "archlinux/archlinux-keyring"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-kvm"
@@ -23587,9 +23684,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-landlock"
@@ -23599,9 +23697,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-lastpass"
@@ -23611,9 +23710,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-libav"
@@ -23623,9 +23723,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-link"
@@ -23635,9 +23736,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-llvm"
@@ -23647,9 +23749,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-lockdown"
@@ -23659,9 +23762,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-logos"
@@ -23671,9 +23775,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-luks"
@@ -23683,9 +23788,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-lxc"
@@ -23695,9 +23801,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-lxd"
@@ -23707,9 +23814,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-m-codecs"
@@ -23719,9 +23827,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-makepkg"
@@ -23731,9 +23840,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-mascot"
@@ -23743,9 +23853,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-mcafee"
@@ -23755,9 +23866,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-mcomix"
@@ -23767,9 +23879,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-mediainfo"
@@ -23779,9 +23892,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-mirrorlist"
@@ -23791,9 +23905,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-nftables"
@@ -23803,9 +23918,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-node"
@@ -23815,9 +23931,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-norton"
@@ -23827,9 +23944,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-nvimrc"
@@ -23839,9 +23957,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-okular"
@@ -23851,9 +23970,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-opencv"
@@ -23863,9 +23983,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-oss"
@@ -23875,9 +23996,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-pacman"
@@ -23887,9 +24009,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-pass"
@@ -23899,9 +24022,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-patch"
@@ -23911,9 +24035,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-pax"
@@ -23923,9 +24048,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-php"
@@ -23935,9 +24061,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-portsentry"
@@ -23947,9 +24074,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-profile"
@@ -23959,9 +24087,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-rkhunter"
@@ -23971,9 +24100,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-screen"
@@ -23983,9 +24113,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-selinux"
@@ -23995,9 +24126,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-settings"
@@ -24007,9 +24139,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-snort"
@@ -24019,9 +24152,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-sophos"
@@ -24031,9 +24165,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-svn"
@@ -24043,9 +24178,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-gnome"
@@ -24055,9 +24191,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-kde"
@@ -24067,9 +24204,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-lxde"
@@ -24079,9 +24217,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-lxqt"
@@ -24091,9 +24230,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-mate"
@@ -24103,9 +24243,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-slim"
@@ -24115,9 +24256,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-themes-xfce"
@@ -24127,9 +24269,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-thumbnailer"
@@ -24139,9 +24282,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tmux"
@@ -24151,9 +24295,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tomoyo"
@@ -24163,9 +24308,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tpm"
@@ -24175,9 +24321,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tpm2-abrmd"
@@ -24187,9 +24334,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tpm2-pkcs11"
@@ -24199,9 +24347,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tpm2-tools"
@@ -24211,9 +24360,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tripwire"
@@ -24223,9 +24373,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-truecrypt"
@@ -24235,9 +24386,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-tweak-tool"
@@ -24247,9 +24399,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-vagrant"
@@ -24259,9 +24412,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-veracrypt"
@@ -24271,9 +24425,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-vimrc"
@@ -24283,9 +24438,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-vlc"
@@ -24295,9 +24451,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-wallpaper"
@@ -24307,9 +24464,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-workflows"
@@ -24319,9 +24477,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-yama"
@@ -24331,9 +24490,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-zathura"
@@ -24343,9 +24503,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux-zshrc"
@@ -24355,9 +24516,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinux32-keyring"
@@ -24367,9 +24529,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-archlinuxarm-keyring"
@@ -24379,9 +24542,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-asp-rs"
@@ -28434,9 +28598,10 @@ engine = "desktop"
 category = "Desktop"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-desktop-portal"
 
 [[component]]
 name = "SigmaOS-xdg-desktop-portal-kde"
@@ -28446,10 +28611,10 @@ engine = "desktop"
 category = "Desktop"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
-
+consolidated_into = "SigmaOS-desktop-portal"
 
 [[component]]
 name = "SigmaOS-wireplumber"
@@ -32129,9 +32294,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Cinnamon Settings"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-cinnamon-desktop"
+
 [[component]]
 name = "SigmaOS-colloid-gtk-theme"
 description = "SigmaOS integration for Colloid GTK theme: package management, config deployment, and CLI helpers."
@@ -32316,9 +32483,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "MATE Control Center"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-mate-desktop"
+
 [[component]]
 name = "SigmaOS-materia-gtk-theme"
 description = "SigmaOS integration for Materia GTK theme: package management, config deployment, and CLI helpers."
@@ -32327,9 +32496,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Materia GTK theme"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-theme-gtk"
+
 [[component]]
 name = "SigmaOS-nix-package-manager"
 description = "SigmaOS integration for Nix package manager: package management, config deployment, and CLI helpers."
@@ -32656,9 +32827,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Jitsi via Element"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-jitsi-meet"
+
 [[component]]
 name = "SigmaOS-matrix-synapse"
 description = "SigmaOS integration for Matrix Synapse server: package management, config deployment, and CLI helpers."
@@ -33523,9 +33696,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "PyCharm Ultimate"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-ide-manager"
+
 [[component]]
 name = "SigmaOS-qtcreator"
 description = "SigmaOS integration for Qt Creator IDE: package management, config deployment, and CLI helpers."
@@ -33897,9 +34072,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Cinnamon launcher"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-cinnamon-desktop"
+
 [[component]]
 name = "SigmaOS-deepin-panel"
 description = "SigmaOS integration for Deepin desktop panel: package management, config deployment, and CLI helpers."
@@ -34051,9 +34228,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "MATE menu"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-mate-desktop"
+
 [[component]]
 name = "SigmaOS-mission-center"
 description = "SigmaOS integration for Mission Center monitor: package management, config deployment, and CLI helpers."
@@ -36135,9 +36314,10 @@ engine = "component"
 category = "Components"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-linux-arch"
 
 [[component]]
 name = "SigmaOS-pcsx2"
@@ -36289,9 +36469,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Cinnamon polkit agent"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-cinnamon-desktop"
+
 [[component]]
 name = "SigmaOS-coolkey"
 description = "SigmaOS integration for CoolKey driver: package management, config deployment, and CLI helpers."
@@ -36651,9 +36833,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "MATE polkit agent"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-mate-desktop"
+
 [[component]]
 name = "SigmaOS-muscle"
 description = "SigmaOS integration for MuscleCard driver: package management, config deployment, and CLI helpers."
@@ -38191,9 +38375,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "XDG portal GNOME"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-desktop-portal"
+
 [[component]]
 name = "SigmaOS-xdg-desktop-portal-hyprland"
 description = "SigmaOS integration for XDG portal Hyprland: package management, config deployment, and CLI helpers."
@@ -38202,9 +38388,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "XDG portal Hyprland"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-desktop-portal"
+
 [[component]]
 name = "SigmaOS-xdg-desktop-portal-wlr"
 description = "SigmaOS integration for XDG portal WLR: package management, config deployment, and CLI helpers."
@@ -38213,9 +38401,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "XDG portal WLR"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-desktop-portal"
+
 [[component]]
 name = "SigmaOS-yay"
 description = "SigmaOS integration for yay AUR helper: package management, config deployment, and CLI helpers."
@@ -39407,9 +39597,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Calculator"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-calc"
+
 [[component]]
 name = "SigmaOS-io-elementary-calendar"
 description = "SigmaOS integration for elementary Calendar: package management, config deployment, and CLI helpers."
@@ -39418,9 +39610,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Calendar"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-userland"
+
 [[component]]
 name = "SigmaOS-io-elementary-camera"
 description = "SigmaOS integration for elementary Camera: package management, config deployment, and CLI helpers."
@@ -39429,9 +39623,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Camera"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-camera-application"
+
 [[component]]
 name = "SigmaOS-io-elementary-files"
 description = "SigmaOS integration for elementary Files: package management, config deployment, and CLI helpers."
@@ -39440,9 +39636,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Files"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-file-manager"
+
 [[component]]
 name = "SigmaOS-io-elementary-music"
 description = "SigmaOS integration for elementary Music: package management, config deployment, and CLI helpers."
@@ -39451,9 +39649,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Music"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-userland"
+
 [[component]]
 name = "SigmaOS-io-elementary-photos"
 description = "SigmaOS integration for elementary Photos: package management, config deployment, and CLI helpers."
@@ -39462,9 +39662,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Photos"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-photo-viewer"
+
 [[component]]
 name = "SigmaOS-io-elementary-tasks"
 description = "SigmaOS integration for elementary Tasks: package management, config deployment, and CLI helpers."
@@ -39473,9 +39675,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Tasks"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-userland"
+
 [[component]]
 name = "SigmaOS-io-elementary-terminal"
 description = "SigmaOS integration for elementary Terminal: package management, config deployment, and CLI helpers."
@@ -39484,9 +39688,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Terminal"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-terminal"
+
 [[component]]
 name = "SigmaOS-io-elementary-weather"
 description = "SigmaOS integration for elementary Weather: package management, config deployment, and CLI helpers."
@@ -39495,9 +39701,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "elementary Weather"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-userland"
+
 [[component]]
 name = "SigmaOS-jobs"
 description = "SigmaOS integration for Jobs: package management, config deployment, and CLI helpers."
