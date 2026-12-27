@@ -1390,15 +1390,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-term"
-description = "Terminal launcher wrapper (foot/ghostty/kitty)"
+description = "Terminal emulator detection and launch wrapper"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-term"
 engine = "term"
 category = "Developer Tools"
-language = "shell"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "Debian foot / xdg-terminal-exec"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["terminal-launcher", "terminal-detection", "exec-style-mapping"]
+note = "Implemented locally (repo creation rate-limited, publish pending): 3-source detection, 15-entry preference order, per-emulator exec styles, detached launch; 9 tests green."
 
 [[component]]
 name = "SigmaOS-terminal-text-effects"

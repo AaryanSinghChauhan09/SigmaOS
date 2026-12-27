@@ -2279,3 +2279,27 @@ inspirations = ["Debian simple-scan"]
 visibility = "private"
 depends_on = []
 provides = ["sane-frontend", "scanner-discovery", "scan-orchestration"]
+
+[[component]]
+name = "term"
+description = "Terminal launcher wrapper (foot/ghostty/kitty)"
+repo = "https://github.com/AaryanSinghChauhan09/term.git"
+engine = "term"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-term"
+description = "Terminal emulator detection and launch wrapper"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-term.git"
+engine = "term"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["Debian foot", "xdg-terminal-exec"]
+visibility = "private"
+depends_on = []
+provides = ["terminal-launcher", "terminal-detection", "exec-style-mapping"]
