@@ -1230,9 +1230,10 @@ engine = "theme_engine"
 category = "Desktop/UI"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-themes"
 
 [[component]]
 name = "SigmaOS-wallpaper-engine"
@@ -1320,9 +1321,10 @@ engine = "plugin_registry"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-github-actions"
 
 [[component]]
 name = "SigmaOS-dev-tools"
@@ -1490,9 +1492,10 @@ engine = "graphics"
 category = "Drivers & Hardware"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-mesa"
 
 [[component]]
 name = "SigmaOS-xorg-server"
@@ -1821,9 +1824,10 @@ engine = "media_player"
 category = "Creative"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-media-player"
 
 [[component]]
 name = "SigmaOS-cinnamon-bluetooth"
@@ -2056,9 +2060,10 @@ engine = "theme_engine"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-forum-themes"
 
 [[component]]
 name = "SigmaOS-gdebi"
@@ -2221,9 +2226,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-mint"
 
 [[component]]
 name = "SigmaOS-mintdesktop"
@@ -2233,9 +2239,10 @@ engine = "desktop_core"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-mint"
 
 [[component]]
 name = "SigmaOS-doc"
@@ -2370,9 +2377,10 @@ engine = "plugin_registry"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-port-forward"
 
 [[component]]
 name = "SigmaOS-video"
@@ -2406,9 +2414,10 @@ engine = "sources_manager"
 category = "Package Management"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-package-manager"
 
 [[component]]
 name = "SigmaOS-pix"
@@ -2454,9 +2463,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-search"
 
 [[component]]
 name = "SigmaOS-signed"
@@ -2514,9 +2524,10 @@ engine = "driver_manager"
 category = "Drivers & Hardware"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-NVIDIA"
 
 [[component]]
 name = "SigmaOS-blueferry"
@@ -2526,9 +2537,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-bluetooth-tool"
 
 [[component]]
 name = "SigmaOS-bluez"
@@ -2538,9 +2550,10 @@ engine = "bluetooth"
 category = "Drivers & Hardware"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-bluetooth"
 
 [[component]]
 name = "SigmaOS-vide-cut"
@@ -2938,9 +2951,10 @@ engine = "theme_engine"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-theme-cursor"
 
 [[component]]
 name = "SigmaOS-wallpaper-package"
@@ -2962,9 +2976,10 @@ engine = "sources_manager"
 category = "Package Management"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-screen-saver"
 
 [[component]]
 name = "SigmaOS-panel-manager"
@@ -3483,9 +3498,10 @@ engine = "system_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-systemd-integration"
 
 [[component]]
 name = "SigmaOS-network-integration"
@@ -3983,9 +3999,10 @@ engine = "theme_engine"
 category = "Desktop/UI"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-theme-cursor"
 
 [[component]]
 name = "SigmaOS-wallpaper-themes"
@@ -6420,9 +6437,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-user-services"
 
 [[component]]
 name = "SigmaOS-core-service"
@@ -6432,9 +6450,10 @@ engine = "common_lib"
 category = "Developer Tools"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-core-services"
 
 [[component]]
 name = "SigmaOS-daemon-service"
@@ -6456,9 +6475,10 @@ engine = "daemon"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-core-daemon"
 
 [[component]]
 name = "SigmaOS-init-service"
@@ -6575,9 +6595,10 @@ engine = "system_core"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-system-daemon"
 
 [[component]]
 name = "SigmaOS-user-daemons"
@@ -6598,9 +6619,10 @@ engine = "daemon"
 category = "System Services"
 language = "unknown"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-core-daemon"
 
 [[component]]
 name = "SigmaOS-system-feature"
@@ -7122,9 +7144,10 @@ engine = "screensaver"
 category = "Desktop/UI"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-desktop", "SigmaOS-system"]
+consolidated_into = "SigmaOS-screen-saver"
 
 [[component]]
 name = "SigmaOS-pacman-contrib"
@@ -7145,9 +7168,10 @@ engine = "bootloader"
 category = "System Services"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-grub-themes"
 
 [[component]]
 name = "SigmaOS-theme-settings"
@@ -7191,9 +7215,10 @@ engine = "service_manager"
 category = "Utilities"
 language = "shell"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-systemd-service"
 
 [[component]]
 name = "SigmaOS-drivers-detector"
@@ -8392,9 +8417,10 @@ engine = "volume_controller"
 category = "Utilities"
 language = "c"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-volume-control"
 
 [[component]]
 name = "SigmaOS-power-profiles"
@@ -8487,9 +8513,10 @@ engine = "diagnostic"
 category = "Utilities"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-diagnostics"
 
 [[component]]
 name = "SigmaOS-debugger"
@@ -8630,9 +8657,10 @@ engine = "desktop_config_importer"
 category = "Desktop/UI"
 language = "c"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-desktop-config"
 
 [[component]]
 name = "SigmaOS-system-configurator"
@@ -9146,10 +9174,11 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-activedirectory"
 engine = "common_lib"
 category = "Developer Tools"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-active-directory"
 
 [[component]]
 name = "SigmaOS-activemq"
@@ -9453,10 +9482,11 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-browser_handoff"
 engine = "configurator"
 category = "System Services"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 canonical_branch = "main"
 depends_on = ["SigmaOS-system"]
+consolidated_into = "SigmaOS-browser-handoff"
 
 [[component]]
 name = "SigmaOS-bulk-renamer"
@@ -16099,9 +16129,10 @@ repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-genoffice-tests"
 engine = "office"
 category = "Office"
 language = "rust"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-office-tests"
 
 [[component]]
 name = "SigmaOS-gimp"
@@ -21367,9 +21398,10 @@ engine = "shell"
 category = "Shell"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-shell-scripts"
 
 [[component]]
 name = "SigmaOS-sosreport"
@@ -27215,9 +27247,10 @@ engine = "boot"
 category = "Boot"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-uefi-boot"
 
 [[component]]
 name = "SigmaOS-grub-config-manager"
@@ -30995,9 +31028,10 @@ engine = "cloud"
 category = "Cloud"
 language = "rust"
 inspirations = "None"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-reverse-proxy"
 
 [[component]]
 name = "SigmaOS-haproxy"
@@ -32619,9 +32653,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Tokyo Night GTK theme"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-tokyo-night"
+
 [[component]]
 name = "SigmaOS-whitesur-gtk-theme"
 description = "SigmaOS integration for WhiteSur GTK theme: package management, config deployment, and CLI helpers."
@@ -33608,9 +33644,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "Zotero reference manager"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-zotero"
+
 [[component]]
 name = "SigmaOS-nano-ide"
 description = "SigmaOS integration for GNU nano: package management, config deployment, and CLI helpers."
@@ -36205,9 +36243,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "wlogout logout menu"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-logout"
+
 [[component]]
 name = "SigmaOS-wpa-gui"
 description = "SigmaOS integration for wpa_gui: package management, config deployment, and CLI helpers."
@@ -36227,9 +36267,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "wpa_gui GTK"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-wpa-gui"
+
 [[component]]
 name = "SigmaOS-wpaperd"
 description = "SigmaOS integration for wpaperd wallpaper: package management, config deployment, and CLI helpers."
@@ -38722,9 +38764,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS-gnome-boxes-vm"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-gnome-boxes"
+
 [[component]]
 name = "SigmaOS-gnome-connections-remote"
 description = "SigmaOS integration for GNOME Connections: package management, config deployment, and CLI helpers."
@@ -38733,9 +38777,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "SigmaOS-gnome-connections-remote"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-gnome-connections"
+
 [[component]]
 name = "SigmaOS-gnome-network-displays"
 description = "SigmaOS integration for GNOME Network Displays: package management, config deployment, and CLI helpers."
@@ -40602,9 +40648,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "XFCE4 desktop"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-xfce"
+
 [[component]]
 name = "SigmaOS-xfce4-appfinder"
 description = "SigmaOS integration for XFCE Appfinder: package management, config deployment, and CLI helpers."
@@ -40624,9 +40672,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "XFCE Panel"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-xfce-panel"
+
 [[component]]
 name = "SigmaOS-xfce4-pulseaudio-plugin"
 description = "SigmaOS integration for XFCE PulseAudio plugin: package management, config deployment, and CLI helpers."
@@ -40833,9 +40883,11 @@ engine = "app_integration"
 category = "Applications"
 language = "shell"
 inspirations = "xscreensaver"
-status = "planned"
+status = "archived"
 visibility = "public"
 depends_on = []
+consolidated_into = "SigmaOS-screen-saver"
+
 [[component]]
 name = "SigmaOS-xset"
 description = "SigmaOS integration for xset: package management, config deployment, and CLI helpers."
