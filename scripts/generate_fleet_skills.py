@@ -502,13 +502,37 @@ def render_supplementary_skills(
         f"- **Linux Mint Benchmark:** {mint_ref}",
         f"- **Contract:** `provides`: {', '.join(f'`{x}`' for x in provides) if provides else 'none'} · `depends_on`: {', '.join(f'`{x}`' for x in depends_on) if depends_on else 'none'}",
         "",
-        "## 2. Packaging, FHS & Identity Rules",
+        "## 2. Debian-Derived Engineering Practices",
+        "",
+        "- **Debian Policy & `debhelper` sequencing:** keep build/install steps ordered and idempotent — configure → build → check → install → binary — so any stage can be re-run safely (inspired by `dh` sequencer guarantees).",
+        "- **`debian/rules`-style fail-fast:** validate inputs (package names, versions, paths, architectures) before any mutation; reject `..` traversal, absolute-path escapes, and malformed version strings up front.",
+        "- **Maintainer-script safety:** any install/remove/upgrade hook logic must be idempotent, tolerate re-entry, and never leave the system half-configured — model `postinst`/`prerm`/`postrm` failure semantics (`set -e`, explicit `exit 0` on missing state).",
+        "- **`dpkg` field semantics:** honor `Depends`/`Pre-Depends`/`Recommends`/`Suggests`/`Enhances` distinctions and `Provides`/`Replaces`/`Breaks`/`Conflicts`/`Essential` semantics when declaring component relationships in `COMPONENT.toml` `[contract]`.",
+        "- **Epoch & version discipline:** compare versions with epoch:upstream-revision semantics; never treat `1.0-1` and `1.0` as equal; reject non-debian-policy version strings.",
+        "- **`watch`/`uscan` upstream tracking:** record upstream project + version-check URL in the manifest/wiki so point-release parity sweeps are repeatable.",
+        "- **Quilt-style patch hygiene:** keep local changes as minimal, reviewable, revertible patches with clear rationale — never vendor silently diverged upstream code without attribution notes.",
+        "- **`lintian`-class static checks:** run the repo's linter/formatter/clippy-equivalent and treat warnings as release blockers, matching `lintian`'s zero-warning release gate.",
+        "- **Diversion & conffile awareness:** respect admin-edited config files (conffiles, diversions) — tools must merge/prompt rather than clobber local modifications.",
+        "- **Reproducible builds:** honor `SOURCE_DATE_EPOCH`; normalize timestamps, ownership, and file ordering in any generated artifact (debian `reproducible-builds` + `.buildinfo`/diffoscope conventions).",
+        "",
+        "## 3. Packaging, FHS & Identity Rules",
         "",
         f"- {dom_rule}",
         "- Follow Debian Policy / `usrmerge` FHS paths (`/usr/bin`, `/usr/lib`, `/etc/sigmaos`) and support `SOURCE_DATE_EPOCH` for reproducible builds.",
         "- Use `deb822` `.sources` with `signed-by=` keyrings (never `apt-key`) and pin `trixie` (never floating `stable`).",
-        "- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md`.",
+        "- **SigmaOS Identity Only:** Never emit external distro or upstream project names in shipped code, CLI `--help`/`--version`, UI, `README.md`, `STATUS.md`, or `wiki/Home.md` (internal parity docs/skills may reference benchmarks).",
         "- Keep `COMPONENT.toml` and `tools-sigmaos.sh` synchronized with `SigmaOS/COMPONENTS.toml`.",
+        "",
+        "## 4. Programming Principles → Concrete Checks",
+        "",
+        "- **SRP/Modularity:** one module = one reason to change; split parsing, policy, and I/O into separate units.",
+        "- **Fail-fast:** return typed errors (`thiserror`/`Result`) at boundaries; never swallow errors or `unwrap()` in library paths.",
+        "- **Secure defaults & least privilege:** default-deny, minimal file modes (0600/0640), no world-writable state.",
+        "- **Atomic ops:** write temp-file + fsync + rename for state mutations; no partial writes on crash.",
+        "- **Race-free/deadlock-free:** avoid shared mutable state; document lock ordering where locks are unavoidable.",
+        "- **Defensive programming:** validate all external input; assume malformed data, missing files, and hostile paths.",
+        "- **Reproducibility:** deterministic output for identical input + `SOURCE_DATE_EPOCH`; no wall-clock or hashmap-order leakage.",
+        "- **SemVer discipline:** `COMPONENT.toml` version moves only on contract-visible change; document breaking changes.",
         "",
     ])
 
@@ -533,7 +557,25 @@ def render_supplementary_skills(
         "- Test both happy paths and negative/failure paths: malformed inputs, invalid CLI flags, missing files, permission errors, and boundary values.",
         "- Never add `todo!()`, `unimplemented!()`, or placeholder assertions; every check must execute real implementation code.",
         "",
-        "## 3. Mandatory Verification Gate",
+        "## 3. Debian-Derived Verification Gates",
+        "",
+        "- **`autopkgtest`-style isolation:** tests must run against the built artifact in a clean environment — no reliance on dev-machine state, installed peers, or network access.",
+        "- **`sbuild` clean-room principle:** the verification gate must pass on a pristine checkout; never depend on uncommitted files, generated caches, or local config.",
+        "- **`piuparts` install/test/remove lifecycle:** where the component produces installable artifacts, cover install → configure → remove → purge transitions and re-install over existing state.",
+        "- **Differential parity testing:** for tools with an upstream reference, compare stdout/stderr/exit-code and generated artifacts byte-for-byte against the reference implementation on identical fixtures.",
+        "- **`debcov`/`lintian` coverage mindset:** every public function, CLI flag, config key, and error path should be exercised; track uncovered surfaces explicitly in `STATUS.md`.",
+        "- **Determinism:** pin `SOURCE_DATE_EPOCH` and any time/RNG inputs in tests; assert stable output ordering (sorted keys, no hashmap iteration leakage).",
+        "- **Failure injection:** simulate crash-mid-write, truncated state files, corrupt input, and permission-denied paths; verify atomic-rename recovery and fail-fast errors.",
+        "",
+        "## 4. Programming Principles → Testable Checks",
+        "",
+        "- **SRP:** unit-test each module boundary independently; integration tests only for real cross-module contracts.",
+        "- **Dependency inversion:** inject clocks, RNG, and I/O behind traits so tests stay deterministic and offline.",
+        "- **Fail-fast:** assert typed error variants and messages, not panics; `catch_unwind`/panic paths are bugs, not tests.",
+        "- **Idempotence:** run mutating operations twice; the second run must be a safe no-op or a clean, documented error.",
+        "- **Boundary values:** empty input, max sizes, unicode/UTF-8 edges, `u64::MAX`, off-by-one indices, and malformed encodings.",
+        "",
+        "## 5. Mandatory Verification Gate",
         "",
         "Run on the final tree before committing or reporting pass:",
         "",
@@ -558,15 +600,31 @@ def render_supplementary_skills(
         "",
         "## 2. Documentation & Wiki Sync",
         "",
-        "- Keep `README.md`, `STATUS.md`, and `wiki/Home.md` factual and aligned with actual implemented features and test counts.",
+        "- Keep `README.md`, `STATUS.md`, and `wiki/Home.md` factual and aligned with actual implemented features and test counts — man-page-style accuracy: document what the code does, not what it intends to do.",
         "- Maintain `GPL-3.0-or-later` in `LICENSE`, `COMPONENT.toml`, and `Cargo.toml` (where present).",
         "- Document cross-repo connections (`tools-sigmaos.sh` and `COMPONENT.toml` `[contract]`) and keep `SigmaOS.wiki` consistent.",
+        "- **Debian `changelog`/`NEWS.Debian` discipline:** every user-visible change gets a `CHANGELOG.md` entry; describe behavior changes, not commit mechanics.",
+        "- **DEP-5-style copyright hygiene:** `LICENSE` must match the manifest; third-party code carries its own notices — never strip attribution.",
+        "- **`README` synopsis contract:** document synopsis, options, exit codes, and environment variables exactly as implemented; flag experimental surfaces honestly.",
         "",
         "## 3. Security & Git Hygiene",
         "",
         "- **Zero Hardcoded Secrets:** never commit API keys, tokens, passwords, or private endpoints; read from environment variables or `SigmaOS-secret-manager`.",
+        "- **Secure defaults:** default-deny permissions, minimal file modes (0600/0640), no world-writable state, signature/checksum verification on by default.",
+        "- **Input hardening:** all external input (CLI args, files, network, IPC) is validated and length-bounded; no `eval`-style dynamic execution of untrusted data.",
         "- **Single `main` Branch:** commit directly to `main` (or merge & delete feature branches after tests pass); rolling-release model (no stale tags/releases).",
-        "- **Origin-Leak Audit:** ensure `README.md`, `STATUS.md`, and `wiki/Home.md` contain SigmaOS-native descriptions only.",
+        "- **Origin-Leak Audit:** ensure `README.md`, `STATUS.md`, and `wiki/Home.md` contain SigmaOS-native descriptions only; upstream project names may appear only in internal parity/benchmark docs.",
+        "- **Supply-chain awareness:** pin dependency versions, prefer versions published >7 days, and record provenance for vendored/generated artifacts.",
+        "",
+        "## 4. Programming Principles → Review Checklist",
+        "",
+        "- **KISS/YAGNI:** no speculative abstractions or unused options; delete dead code rather than deprecating silently.",
+        "- **DRY:** shared parsing/formatting/validation lives in one place; duplicated logic across modules is a defect.",
+        "- **Interface segregation:** small focused traits/APIs; consumers depend only on what they use.",
+        "- **Open/closed & Liskov:** extend via new variants/modules, not by editing settled contracts; subtypes honor base contracts.",
+        "- **Composition over inheritance:** prefer composed structs/traits over deep class hierarchies.",
+        "- **Information hiding:** private fields + narrow public API; no pub-everything modules.",
+        "- **Optimize for deletion:** every module should be removable without breaking the rest of the fleet contract.",
         "",
     ])
 
@@ -656,6 +714,7 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="Overwrite existing SKILL.md for targeted repos")
+    parser.add_argument("--force-supp", action="store_true", help="Overwrite only the supplementary (parity/testing/docs) skills, preserving curated maintenance skills")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("repos", nargs="*")
     args = parser.parse_args()
@@ -700,7 +759,7 @@ def main() -> int:
 
         for supp_name, supp_md in render_supplementary_skills(repo, meta, domain, metrics):
             supp_path = repo / ".agents" / "skills" / supp_name / "SKILL.md"
-            if args.force or not supp_path.is_file():
+            if args.force or args.force_supp or not supp_path.is_file():
                 if not args.dry_run:
                     supp_path.parent.mkdir(parents=True, exist_ok=True)
                     supp_path.write_text(supp_md, encoding="utf-8")
