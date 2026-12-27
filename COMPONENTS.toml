@@ -43591,49 +43591,53 @@ provides = ["kernel"]
 name = "SigmaOS-kernel-nixos"
 description = "NixOS kernel meta-component for SigmaOS fallback compatibility."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-nixos"
-engine = "-kernel-nixos"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: NixOS kernel config fragment generator (kernelPackages/kernelModules/kernelParams); published on GitHub"
 
 [[component]]
 name = "SigmaOS-kernel-rhel"
 description = "RHEL kernel meta-component for SigmaOS fallback compatibility."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-rhel"
-engine = "-kernel-rhel"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: RHEL kernel profile (dnf+dracut+grub2, kernel-rt flavor); published on GitHub"
 
 [[component]]
 name = "SigmaOS-kernel-rocky"
 description = "Rocky Linux kernel meta-component for SigmaOS fallback compatibility."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-rocky"
-engine = "-kernel-rocky"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: Rocky Linux kernel profile (dnf+dracut+grub2, kernel-rt flavor); published on GitHub"
 
 [[component]]
 name = "SigmaOS-kernel-suse"
 description = "openSUSE Slowroll kernel meta-component for SigmaOS fallback compatibility."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-suse"
-engine = "-kernel-suse"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: SUSE kernel profile (zypper+dracut+grub2, kernel flavors); published on GitHub"
 
 [[component]]
 name = "SigmaOS-kernel-ubuntu"
