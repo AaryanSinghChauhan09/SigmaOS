@@ -2243,3 +2243,15 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["component"]
+
+[[component]]
+name = "SigmaOS-slide-presenter"
+description = "Markdown slide presenter"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-slide-presenter.git"
+engine = "slide-presenter"
+category = "Creative"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["slide-presenter"]

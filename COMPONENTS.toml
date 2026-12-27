@@ -750,11 +750,12 @@ description = "Markdown slide presenter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-slide-presenter"
 engine = "slide"
 category = "Creative"
-language = "shell"
+language = "rust"
 inspirations = "None"
-status = "planned"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["slide-presenter", "markdown-deck-parser", "html-export"]
+note = "Implemented locally (repo creation rate-limited): Markdown deck parser, ANSI renderer, interactive presenter, standalone HTML export; 11 tests green."
 
 [[component]]
 name = "SigmaOS-sticky-notes"
