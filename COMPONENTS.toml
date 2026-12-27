@@ -933,7 +933,7 @@ inspirations = "Debian simple-scan"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sane-frontend", "scanner-discovery", "scan-orchestration"]
-note = "Implemented locally (repo creation rate-limited, publish pending): dll.conf/dll.d backend enumeration, 3-source device inventory (scanimage+config+USB sysfs), status/doctor/check, options, scan orchestration; live-verified on host /etc/sane.d; 11 tests green."
+note = "Published to GitHub. dll.conf/dll.d backend enumeration, 3-source device inventory (scanimage+config+USB sysfs), status/doctor/check, options, scan orchestration; live-verified on host /etc/sane.d; 11 tests green."
 
 [[component]]
 name = "SigmaOS-video-cut"
@@ -1001,7 +1001,7 @@ inspirations = "Debian curl"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["file-upload", "share-links", "provider-abstraction"]
-note = "Implemented locally (repo creation rate-limited, publish pending): 4 providers, per-provider transport/response parsing, pre-flight validation, curl delegate; 12 tests green."
+note = "Published to GitHub. 4 providers, per-provider transport/response parsing, pre-flight validation, curl delegate; 12 tests green."
 
 [[component]]
 name = "SigmaOS-stick"
@@ -1400,7 +1400,7 @@ inspirations = "Debian foot / xdg-terminal-exec"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["terminal-launcher", "terminal-detection", "exec-style-mapping"]
-note = "Implemented locally (repo creation rate-limited, publish pending): 3-source detection, 15-entry preference order, per-emulator exec styles, detached launch; 9 tests green."
+note = "Published to GitHub. 3-source detection, 15-entry preference order, per-emulator exec styles, detached launch; 9 tests green."
 
 [[component]]
 name = "SigmaOS-terminal-text-effects"
