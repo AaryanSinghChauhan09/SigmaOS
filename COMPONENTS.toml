@@ -43523,7 +43523,8 @@ language = "shell"
 inspirations = "native"
 visibility = "public"
 depends_on = []
-provides = ["kernel"]
+provides = ["kernel", "debian-kernel-profile", "initramfs-plan", "kernel-cmdline", "cmdline-validator"]
+note = "Published on GitHub; implemented: apt package plan, initramfs-tools modules, kernel cmdline (ro default + lockdown=integrity), install plan, cmdline validator; 7 tests green."
 
 [[component]]
 name = "SigmaOS-kernel-fedora"
