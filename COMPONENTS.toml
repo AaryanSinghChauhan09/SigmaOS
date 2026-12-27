@@ -24984,15 +24984,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-eza"
-description = "eza integration for SigmaOS (Debian eza inspired)"
+description = "modern ls — grid/long/oneline formats, sorting, classify, colors, human sizes, recursive+tree views"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-eza"
 engine = "component"
 category = "Components"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "eza, ls"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["directory-lister", "modern-ls", "tree-view"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-fakeroot"
