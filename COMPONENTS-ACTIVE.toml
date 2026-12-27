@@ -2375,3 +2375,15 @@ inspirations = ["junegunn/fzf"]
 visibility = "private"
 depends_on = []
 provides = ["fuzzy-match", "stdin-filter", "field-selection", "smart-case"]
+
+[[component]]
+name = "SigmaOS-system-cleaner"
+description = "Generic junk/cache scanner — multi-ecosystem caches, trash, aged temp; safety-classed, confirmed deletion"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system-cleaner.git"
+engine = "cleaner"
+category = "Utilities"
+language = "rust"
+inspirations = ["bleachbit"]
+visibility = "private"
+depends_on = []
+provides = ["junk-scan", "safe-clean", "cache-report", "age-filter"]

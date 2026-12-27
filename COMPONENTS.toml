@@ -7674,15 +7674,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-system-cleaner"
-description = "System cleaner for SigmaOS"
+description = "Generic junk/cache scanner — multi-ecosystem caches, trash, aged temp; safety-classed, confirmed deletion"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-system-cleaner"
 engine = "cleaner"
 category = "Utilities"
-language = "shell"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "bleachbit"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["junk-scan", "safe-clean", "cache-report", "age-filter"]
+note = "Implemented locally (repo creation rate-limited, publish pending): generic multi-ecosystem junk scanner (npm/pip/cargo/mesa caches, trash, aged tmp, system logs) with Safe/Caution/System classes, --yes-gated clean, protected roots; 10 tests green; live scan ~18GiB. Complements SigmaOS-cleaner (pacman/journal-aware delegates)."
 
 [[component]]
 name = "SigmaOS-video-manager"
