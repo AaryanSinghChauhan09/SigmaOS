@@ -43530,9 +43530,9 @@ note = "Published on GitHub; implemented: apt package plan, initramfs-tools modu
 name = "SigmaOS-kernel-fedora"
 description = "Fedora kernel meta‑component for SigmaOS. Installs kernel from the Fedora [core] repository and applies the distro‑specific boot‑parameters."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-fedora"
-engine = "-kernel-fedora"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
@@ -43542,21 +43542,22 @@ provides = ["kernel"]
 name = "SigmaOS-kernel-generic"
 description = "SigmaOS generic kernel configuration"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-generic"
-engine = "-kernel-generic"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: kernel profile tool; published on GitHub"
 
 [[component]]
 name = "SigmaOS-kernel-gentoo"
 description = "Gentoo kernel meta‑component for SigmaOS. Installs sys-kernel/gentoo-sources (or linux) via emerge and applies the distro‑specific boot‑parameters."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-gentoo"
-engine = "-kernel-gentoo"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
@@ -43663,13 +43664,14 @@ provides = ["kernel"]
 name = "SigmaOS-kernel-zorin"
 description = "Zorin OS kernel meta‑component for SigmaOS. Installs linux-image-5.15 from the Ubuntu/Zorin archives and applies the Zorin boot‑parameters (quiet splash, vt.global_cursor=0, etc.)."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kernel-zorin"
-engine = "-kernel-zorin"
+engine = "rust"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
 provides = ["kernel"]
+note = "Implemented: kernel profile tool; published on GitHub"
 
 [[component]]
 name = "SigmaOS-key-manager"
