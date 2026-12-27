@@ -14782,14 +14782,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-dstat"
-description = "SigmaOS-dstat \u2014 System Utilities component for SigmaOS, inspired by dstat. Declared scope; repository pending publication."
+description = "Live system monitor — cpu/mem/swap/net/disk/load sampling with delta rates, CSV output"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dstat"
 engine = "system_monitor"
 category = "System Utilities"
 language = "rust"
-status = "planned"
+inspirations = "dstat"
+status = "implemented"
 visibility = "public"
 depends_on = []
+provides = ["system-stats", "proc-sampling", "rate-counters", "csv-export"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-dtach"

@@ -2447,3 +2447,15 @@ inspirations = ["coreutils"]
 visibility = "public"
 depends_on = []
 provides = ["b2b-checksum", "blake2b", "checksum-verify"]
+
+[[component]]
+name = "SigmaOS-dstat"
+description = "Live system monitor — cpu/mem/swap/net/disk/load sampling"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-dstat"
+engine = "dstat"
+category = "System Utilities"
+language = "rust"
+inspirations = ["dstat"]
+visibility = "public"
+depends_on = []
+provides = ["system-stats", "proc-sampling", "rate-counters", "csv-export"]
