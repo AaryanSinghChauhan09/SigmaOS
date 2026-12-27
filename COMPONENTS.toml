@@ -992,15 +992,16 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-upload"
-description = "File upload / share service client"
+description = "File upload / share service client (catbox/transfer.sh/0x0.st/file.io)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-upload"
 engine = "upload"
 category = "Network"
-language = "shell"
-inspirations = "None"
-status = "planned"
+language = "rust"
+inspirations = "Debian curl"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["file-upload", "share-links", "provider-abstraction"]
+note = "Implemented locally (repo creation rate-limited, publish pending): 4 providers, per-provider transport/response parsing, pre-flight validation, curl delegate; 12 tests green."
 
 [[component]]
 name = "SigmaOS-stick"

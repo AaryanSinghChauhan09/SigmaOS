@@ -2303,3 +2303,27 @@ inspirations = ["Debian foot", "xdg-terminal-exec"]
 visibility = "private"
 depends_on = []
 provides = ["terminal-launcher", "terminal-detection", "exec-style-mapping"]
+
+[[component]]
+name = "upload"
+description = "File upload / share service client"
+repo = "https://github.com/AaryanSinghChauhan09/upload.git"
+engine = "upload"
+category = "Network"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-upload"
+description = "File upload / share service client"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-upload.git"
+engine = "upload"
+category = "Network"
+language = "rust"
+inspirations = ["Debian curl"]
+visibility = "private"
+depends_on = []
+provides = ["file-upload", "share-links", "provider-abstraction"]
