@@ -8714,15 +8714,17 @@ depends_on = ["SigmaOS-system"]
 
 [[component]]
 name = "SigmaOS-permission-manager"
-description = "File permission policy engine"
+description = "File permission policy engine — polkit-inspired allow/deny rules over path globs"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-permission-manager"
 engine = "permission_manager"
 category = "Utilities"
 language = "rust"
-inspirations = "None"
-status = "planned"
+inspirations = "Debian polkit"
+status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["permission-policy", "rule-engine", "path-glob", "allow-deny"]
+note = "Implemented locally; GitHub publication pending (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-package-lister"

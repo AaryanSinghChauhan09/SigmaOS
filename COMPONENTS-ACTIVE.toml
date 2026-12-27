@@ -2411,3 +2411,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = []
 provides = ["journaled-tx", "atomic-ops", "crash-recovery", "undo-log"]
+
+[[component]]
+name = "SigmaOS-permission-manager"
+description = "File permission policy engine — allow/deny rules over path globs"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-permission-manager"
+engine = "permission-manager"
+category = "Utilities"
+language = "rust"
+inspirations = ["polkit"]
+visibility = "public"
+depends_on = []
+provides = ["permission-policy", "rule-engine", "path-glob", "allow-deny"]
