@@ -737,11 +737,12 @@ description = "CSV spreadsheet engine with formulas"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-spreadsheet"
 engine = "spreadsheet"
 category = "Creative"
-language = "shell"
+language = "rust"
 inspirations = "None"
-status = "planned"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
+provides = ["spreadsheet-engine", "csv-parser", "formula-evaluator"]
+note = "Implemented locally (repo creation rate-limited): RFC4180 CSV, formula AST evaluator (SUM/AVG/MIN/MAX/COUNT/PRODUCT/ABS/SQRT/ROUND/IF), cycle detection, CLI load/save/eval/set/stats/errors/demo; 17 tests green."
 
 [[component]]
 name = "SigmaOS-slide-presenter"
