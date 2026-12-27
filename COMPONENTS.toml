@@ -2035,7 +2035,7 @@ inspirations = "Pinta / Debian Inkscape"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["drawing-canvas", "vector-objects", "svg-export", "sdwg-format"]
-note = "Implemented locally (repo creation rate-limited, publish pending): vector objects, layers, dual undo, .sdwg format, SVG export; 11 tests green."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-elsewhen"
@@ -2059,7 +2059,7 @@ inspirations = "balenaEtcher"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["device-enumeration", "image-validation", "safe-write", "write-verify"]
-note = "Implemented locally (repo creation rate-limited, publish pending): sysfs whole-disk enumeration, image sniffing, mount-aware pre-flight verdicts, --yes-gated streaming write with --sync/--verify; 11 tests green."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-forums-theme"
@@ -7100,7 +7100,7 @@ inspirations = "junegunn/fzf"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["fuzzy-match", "stdin-filter", "field-selection", "smart-case"]
-note = "Implemented locally (repo creation rate-limited, publish pending): DP fuzzy scorer (boundary/consecutive bonuses, linear gap penalties), smart-case, exact/prefix modes, --nth/--with-nth fields; 16 tests green."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-oh-my-zsh"
@@ -7683,7 +7683,7 @@ inspirations = "bleachbit"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["junk-scan", "safe-clean", "cache-report", "age-filter"]
-note = "Implemented locally (repo creation rate-limited, publish pending): generic multi-ecosystem junk scanner (npm/pip/cargo/mesa caches, trash, aged tmp, system logs) with Safe/Caution/System classes, --yes-gated clean, protected roots; 10 tests green; live scan ~18GiB. Complements SigmaOS-cleaner (pacman/journal-aware delegates)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-video-manager"
