@@ -2231,3 +2231,15 @@ inspirations = ["native"]
 visibility = "public"
 depends_on = ["SigmaOS-apt-cache", "SigmaOS-mintinstall"]
 provides = ["repoman", "deb822-sources", "flatpak-remotes"]
+
+[[component]]
+name = "SigmaOS-spreadsheet"
+description = "CSV spreadsheet engine with formulas"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-spreadsheet.git"
+engine = "spreadsheet"
+category = "Creative"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
