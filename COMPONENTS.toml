@@ -20135,15 +20135,16 @@ inspirations = "None"
 
 [[component]]
 name = "SigmaOS-stopwatch"
-description = "Stopwatch stopwatch compatibility layer for SigmaOS"
+description = "Stopwatch — start/stop/lap/reset with persisted state and JSON output"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-stopwatch"
 engine = "app_integration"
 category = "Utilities"
 languages = ["Rust"]
 dependencies = []
 public = true
-inspirations = "None"
-status = "planned"
+inspirations = "GNOME Clocks"
+status = "implemented"
+note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
 
 [[component]]
 name = "SigmaOS-pomodoro"

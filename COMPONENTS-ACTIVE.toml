@@ -2495,3 +2495,27 @@ inspirations = ["GNOME Pomodoro"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-pomodoro", "pomodoro_timer"]
+
+[[component]]
+name = "weather"
+description = "SigmaOS weather component"
+repo = "https://github.com/AaryanSinghChauhan09/weather.git"
+engine = "weather"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["component"]
+
+[[component]]
+name = "SigmaOS-stopwatch"
+description = "Stopwatch — start/stop/lap/reset with persisted state and JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-stopwatch.git"
+engine = "stopwatch"
+category = "Utilities"
+language = "rust"
+inspirations = ["GNOME Clocks"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-stopwatch", "stopwatch"]
