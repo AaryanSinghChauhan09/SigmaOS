@@ -2531,3 +2531,15 @@ inspirations = ["KDE Ark", "File Roller", "Engrampa"]
 visibility = "public"
 depends_on = []
 provides = ["ark-engine", "ark-cli", "sigmaos-ark"]
+
+[[component]]
+name = "SigmaOS-qrencode"
+description = "QR Code (model 2) generator — versions 1-40, EC L/M/Q/H, Reed-Solomon, mask optimization, SVG/PBM/terminal output."
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-qrencode"
+engine = "component"
+category = "Components"
+language = "rust"
+inspirations = ["Debian qrencode", "Nayuki QR generator"]
+visibility = "public"
+depends_on = []
+provides = ["qrencode", "sigmaos-qrencode", "qr-generator"]
