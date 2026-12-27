@@ -2096,7 +2096,7 @@ engine = "devscripts"
 category = "Package Management"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-dpkg-dev", "SigmaOS-packages"]
 provides = ["devscripts", "debuild", "dch", "uscan", "debclean", "wrap-and-sort"]
 
@@ -2108,7 +2108,7 @@ engine = "dpkg-dev"
 category = "Package Management"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-packages", "SigmaOS-apt-cache"]
 provides = ["dpkg-dev", "dpkg-buildpackage", "dpkg-source", "dpkg-gencontrol", "dpkg-genchanges"]
 
@@ -2144,7 +2144,7 @@ engine = "live-build"
 category = "Build & ISO"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-debootstrap", "SigmaOS-dpkg-dev"]
 provides = ["live-build", "lb-config", "lb-build", "squashfs-live-iso"]
 
@@ -2156,7 +2156,7 @@ engine = "debian-installer"
 category = "Installer"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-preseed", "SigmaOS-live-build"]
 provides = ["debian-installer", "d-i", "preseed", "unattended-install"]
 
@@ -2168,7 +2168,7 @@ engine = "nvidia-settings"
 category = "Hardware & Drivers"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-system76-power", "SigmaOS-dkms"]
 provides = ["nvidia-settings", "gpu-config", "prime-profile"]
 
@@ -2180,7 +2180,7 @@ engine = "calamares"
 category = "Installer"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-debian-installer", "SigmaOS-live-build"]
 provides = ["calamares", "graphical-installer", "unpackfs", "partition-manager"]
 
@@ -2192,7 +2192,7 @@ engine = "popsicle"
 category = "Hardware & Drivers"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-live-build"]
 provides = ["popsicle", "usb-flasher", "multi-drive-flash"]
 
@@ -2204,7 +2204,7 @@ engine = "mx-tools"
 category = "System Utilities"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-live-build", "SigmaOS-debian-installer"]
 provides = ["mx-tools", "mx-boot-repair", "mx-snapshot", "mx-live-usb-maker"]
 
@@ -2216,7 +2216,7 @@ engine = "hidpi-daemon"
 category = "Desktop & Display"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-display-manager"]
 provides = ["hidpi-daemon", "fractional-scaling", "per-monitor-dpi"]
 
@@ -2228,6 +2228,6 @@ engine = "repoman"
 category = "Package Management"
 language = "rust"
 inspirations = ["native"]
-visibility = "private"
+visibility = "public"
 depends_on = ["SigmaOS-apt-cache", "SigmaOS-mintinstall"]
 provides = ["repoman", "deb822-sources", "flatpak-remotes"]
