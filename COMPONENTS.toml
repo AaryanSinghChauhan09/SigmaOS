@@ -50281,7 +50281,7 @@ inspirations = "util-linux"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-prlimit", "prlimit", "rlimit"]
-note = "Implemented locally; GitHub publish pending (rate-limited)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
@@ -50295,7 +50295,7 @@ inspirations = "util-linux"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-fallocate", "fallocate", "file-prealloc"]
-note = "Implemented locally; GitHub publish pending (rate-limited)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
@@ -50309,7 +50309,7 @@ inspirations = "util-linux"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-choom", "choom", "oom-score"]
-note = "Implemented locally; GitHub publish pending (rate-limited)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
@@ -50323,7 +50323,7 @@ inspirations = "util-linux"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-setarch", "setarch", "personality-flags"]
-note = "Implemented locally; GitHub publish pending (rate-limited)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
