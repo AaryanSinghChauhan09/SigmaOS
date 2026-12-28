@@ -50211,6 +50211,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-setsid"
+description = "Run a program in a new session: setsid(2) with EPERM fork fallback, -f/-w/-c controlling-terminal and status-propagation semantics (util-linux setsid port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-setsid"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-setsid", "setsid", "session-spawn"]
+note = "Published to GitHub."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
