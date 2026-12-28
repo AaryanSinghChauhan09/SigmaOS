@@ -17903,14 +17903,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-starship"
-description = "SigmaOS-starship \u2014 Shell component for SigmaOS, inspired by Debian starship. Declared scope; repository pending publication."
+description = "Configurable shell-prompt renderer: module system, starship-compatible format strings, git branch/status, ANSI styling"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-starship"
 engine = "shell_prompt"
 category = "Shell"
 language = "rust"
-status = "planned"
+inspirations = "starship"
 visibility = "public"
 depends_on = []
+provides = ["sigmaos-starship", "shell-prompt-renderer"]
+note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-state"

@@ -2626,3 +2626,14 @@ inspirations = ["daff", "json-diff"]
 visibility = "public"
 depends_on = []
 provides = ["data-compare", "sigmaos-data-compare", "csv-diff", "json-diff"]
+[[component]]
+name = "SigmaOS-starship"
+description = "Configurable shell-prompt renderer: module system, starship-compatible format strings, git branch/status, ANSI styling"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-starship"
+engine = "shell_prompt"
+category = "Shell"
+language = "rust"
+inspirations = ["starship"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-starship", "shell-prompt-renderer"]
