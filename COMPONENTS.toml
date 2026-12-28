@@ -50491,6 +50491,19 @@ provides = ["sigmaos-fsfreeze", "fsfreeze", "filesystem-freeze"]
 note = "Published to GitHub."
 
 [[component]]
+name = "SigmaOS-lsirq"
+description = "lsirq(8)-compatible interrupt statistics: procfs parsing, column selection, sorting, threshold and CPU filtering, libsmartcols-rendered table/JSON/pairs output (util-linux lsirq port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lsirq"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-lsirq", "lsirq", "interrupt-info"]
+note = "Published to GitHub."
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
