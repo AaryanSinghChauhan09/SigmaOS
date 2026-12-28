@@ -3133,3 +3133,16 @@ depends_on = []
 provides = ["sigmaos-chmem", "chmem", "memory-hotplug"]
 note = "Published to GitHub."
 
+[[component]]
+name = "SigmaOS-flock"
+description = "flock(1)-compatible file lock manager: flock(2)/fcntl(F_OFD_SETLK) locking, command execution (fork/-c shell/-F nofork), -w timer_create timeout, strtod strtotimeval with long-double range emulation, getopt_long '+' POSIX mode with '?' option char (util-linux flock port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-flock.git"
+engine = "flock"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-flock", "flock", "file-locks"]
+note = "Published to GitHub."
+
