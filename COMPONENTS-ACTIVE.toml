@@ -2637,3 +2637,15 @@ inspirations = ["starship"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-starship", "shell-prompt-renderer"]
+
+[[component]]
+name = "SigmaOS-cal"
+description = "Calendar printer: month/year grids, julian numbering, Monday-first weeks; BusyBox cal byte-compatible"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cal"
+engine = "calendar"
+category = "Shell"
+language = "rust"
+inspirations = ["busybox cal"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-cal", "cal"]

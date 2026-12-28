@@ -7814,6 +7814,20 @@ visibility = "public"
 depends_on = ["SigmaOS-system"]
 
 [[component]]
+name = "SigmaOS-cal"
+description = "Calendar printer: month/year grids, julian numbering, Monday-first weeks; BusyBox cal byte-compatible"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cal"
+engine = "calendar"
+category = "Shell"
+language = "rust"
+inspirations = "busybox cal"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-cal", "cal"]
+note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-calendar"
 description = "Calendar for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-calendar"
