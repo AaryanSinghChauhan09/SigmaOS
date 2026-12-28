@@ -50151,6 +50151,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-ts"
+description = "Timestamp input filter: strftime prefix per stdin line, -i/-s incremental modes, -m monotonic clock, subsecond specs (OpenBSD/moreutils ts port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ts"
+engine = "text_formatter"
+category = "System Utilities"
+language = "rust"
+inspirations = "openbsd"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ts", "ts", "timestamp-filter"]
+note = "Implemented locally; publish pending (gh repo create rate-limited)."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

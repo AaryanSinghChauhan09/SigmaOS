@@ -2673,3 +2673,15 @@ inspirations = ["procps-ng"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-free", "free", "memory-usage-reporter"]
+
+[[component]]
+name = "SigmaOS-ts"
+description = "Timestamp input filter: strftime prefix per stdin line, -i/-s incremental modes, -m monotonic clock, subsecond specs"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ts.git"
+engine = "ts"
+category = "System Services"
+language = "rust"
+inspirations = ["openbsd", "moreutils"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ts", "ts", "timestamp-filter"]
