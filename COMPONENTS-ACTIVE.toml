@@ -3010,3 +3010,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-pivot-root", "pivot_root", "change-root-filesystem"]
+
+[[component]]
+name = "SigmaOS-swaplabel"
+description = "Display or change swap area label/UUID via libblkid probing and fixed-offset header writes (util-linux swaplabel port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-swaplabel.git"
+engine = "swaplabel"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-swaplabel", "swaplabel", "swap-label"]
