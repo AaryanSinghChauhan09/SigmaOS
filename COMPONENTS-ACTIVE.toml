@@ -2963,4 +2963,16 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-ctrlaltdel", "ctrlaltdel", "cad"]
 
+[[component]]
+name = "SigmaOS-fsfreeze"
+description = "Filesystem suspend/resume via FIFREEZE/FITHAW ioctls (util-linux fsfreeze port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fsfreeze.git"
+engine = "fsfreeze"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fsfreeze", "fsfreeze", "filesystem-freeze"]
+
 
