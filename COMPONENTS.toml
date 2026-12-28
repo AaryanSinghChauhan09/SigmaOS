@@ -8163,7 +8163,7 @@ category = "Utilities"
 language = "rust"
 inspirations = "inotifywait, fswatch"
 status = "implemented"
-note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
+note = "Implemented and published to GitHub."
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["sigmaos-path-monitor", "path_monitor"]
@@ -8496,7 +8496,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["journaled-tx", "atomic-ops", "crash-recovery", "undo-log"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-repository-browser"
@@ -8557,7 +8557,7 @@ inspirations = "procps/top"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["proc-sampling", "cpu-percent", "process-table", "rss-report"]
-note = "Implemented locally (repo creation rate-limited, publish pending): /proc jiffies-delta CPU% sampler, comm-safe stat parser, VmRSS, cpuN counting, top/--json/--pid CLI; 10 tests green; live-verified 385 processes."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-package-verify"
@@ -8726,7 +8726,7 @@ status = "implemented"
 visibility = "public"
 depends_on = ["SigmaOS-system"]
 provides = ["permission-policy", "rule-engine", "path-glob", "allow-deny"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-package-lister"
@@ -12875,7 +12875,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["b2b-checksum", "blake2b", "checksum-verify"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-backintime"
@@ -14798,7 +14798,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["system-stats", "proc-sampling", "rate-counters", "csv-export"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-dtach"
@@ -14870,7 +14870,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["disk-usage", "du-tree", "size-aggregation", "json-export"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-dwarfdump"
@@ -20117,7 +20117,7 @@ dependencies = []
 public = true
 inspirations = "GNOME Weather"
 status = "implemented"
-note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-clock"
@@ -20166,7 +20166,7 @@ dependencies = []
 public = true
 inspirations = "GNOME Pomodoro"
 status = "implemented"
-note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-disk-manager"
@@ -24907,7 +24907,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["smbios-decoder", "hardware-inventory", "dmi-info"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Implemented and published to GitHub."
 
 [[component]]
 name = "SigmaOS-dos-basic"
