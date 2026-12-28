@@ -2925,3 +2925,16 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-colrm", "colrm", "column-filter"]
+
+
+[[component]]
+name = "SigmaOS-fadvise"
+description = "posix_fadvise wrapper: file/fd modes, ul_parse_size ranges, strtos32 fd, errno-valued return (util-linux fadvise port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fadvise.git"
+engine = "fadvise"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fadvise", "fadvise", "posix-fadvise"]
