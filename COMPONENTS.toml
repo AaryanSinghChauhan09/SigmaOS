@@ -50411,6 +50411,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-uclampset"
+description = "Show or change CPU utilization clamping attributes: sched_getattr/sched_setattr per-pid/thread, system-wide sysctl mode, exec-mode clamp injection, strtos32-faithful parsing, non-permuting getopt_long (util-linux uclampset port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-uclampset"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-uclampset", "uclampset", "utilization-clamping"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
