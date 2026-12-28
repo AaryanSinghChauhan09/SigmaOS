@@ -50369,6 +50369,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-mountpoint"
+description = "Check whether a directory or file is a mountpoint: /proc/self/mountinfo target matching (canonicalized, last wins) with stat(path/..) fallback, --nofollow lstat, -d/-x maj:min device numbers, util-linux-faithful getopt diagnostics and exit code 32 (util-linux mountpoint port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mountpoint"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-mountpoint", "mountpoint", "mount-check"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

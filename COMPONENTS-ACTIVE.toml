@@ -2851,3 +2851,15 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-mcookie", "mcookie", "xauth-cookie"]
 
+
+[[component]]
+name = "SigmaOS-mountpoint"
+description = "Check whether a directory or file is a mountpoint; mountinfo target matching + stat fallback, --nofollow, -d/-x devno (util-linux mountpoint port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mountpoint.git"
+engine = "mountpoint"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-mountpoint", "mountpoint", "mount-check"]
