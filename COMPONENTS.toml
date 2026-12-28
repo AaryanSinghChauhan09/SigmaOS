@@ -13855,15 +13855,17 @@ depends_on = []
 
 [[component]]
 name = "SigmaOS-data-diff"
-description = "SigmaOS-data-diff \u2014 Data Engineering component for SigmaOS. Declared scope; repository pending publication."
+description = "Line-based text diff: patience-diff engine with LIS anchors, LCS fallback, unified/JSON hunk output"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-diff"
 engine = "data_engineering"
 category = "Data Engineering"
 language = "rust"
-status = "planned"
+inspirations = "GNU diffutils"
 visibility = "public"
 depends_on = []
-
+provides = ["data-diff", "sigmaos-data-diff", "unified-diff"]
+note = "Implemented and published to GitHub."
+status = "implemented"
 [[component]]
 name = "SigmaOS-data-diff-engine"
 description = "SigmaOS-data-diff-engine \u2014 Data Engineering component for SigmaOS. Declared scope; repository pending publication."

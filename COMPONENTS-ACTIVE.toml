@@ -2603,3 +2603,15 @@ inspirations = ["POSIX umask"]
 visibility = "public"
 provides = ["umask", "sigmaos-umask"]
 depends_on = []
+
+[[component]]
+name = "SigmaOS-data-diff"
+description = "Line-based text diff: patience-diff engine, unified hunks, JSON output"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-diff"
+engine = "data_engineering"
+category = "Data Engineering"
+language = "rust"
+inspirations = ["GNU diffutils"]
+visibility = "public"
+depends_on = []
+provides = ["data-diff", "sigmaos-data-diff", "unified-diff"]
