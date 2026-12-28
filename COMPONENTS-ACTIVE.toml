@@ -2828,3 +2828,14 @@ depends_on = []
 provides = ["sigmaos-unshare", "unshare", "namespace-isolation"]
 
 
+[[component]]
+name = "SigmaOS-uuidgen"
+description = "Create a new UUID; random/time/v6/v7/md5/sha1 generation, uuidd daemon protocol, namespace aliases (util-linux uuidgen port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-uuidgen.git"
+engine = "uuidgen"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-uuidgen", "uuidgen", "uuid"]
