@@ -50383,6 +50383,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-namei"
+description = "Follow a pathname until a terminal point is found: component-wise lstat chain, recursive symlink resolution (MAXSYMLINKS=20 via sys/param.h), mount-point D markers, -m/-o/-l/-v/-Z listing modes, NSS idcache, util-linux-faithful getopt diagnostics (util-linux namei port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-namei"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-namei", "namei", "path-resolution"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

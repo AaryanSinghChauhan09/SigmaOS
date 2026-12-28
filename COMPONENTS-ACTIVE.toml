@@ -2863,3 +2863,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-mountpoint", "mountpoint", "mount-check"]
+
+[[component]]
+name = "SigmaOS-namei"
+description = "Follow a pathname to its terminal point; lstat chain + symlink resolution, mount markers, mode/owner/context listings (util-linux namei port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-namei.git"
+engine = "namei"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-namei", "namei", "path-resolution"]
