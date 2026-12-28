@@ -2744,6 +2744,18 @@ depends_on = []
 provides = ["sigmaos-ionice", "ionice", "io-priority"]
 
 [[component]]
+name = "SigmaOS-chrt"
+description = "Show or change real-time scheduling attributes: policies, deadline params, -p/-a/-R/-v, exec mode"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-chrt.git"
+engine = "chrt"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-chrt", "chrt", "sched-policy"]
+
+[[component]]
 name = "SigmaOS-taskset"
 description = "Show or change CPU affinity of a process: hex-mask and cpu-list specs, -p query/set reporting, -a all-threads, exec mode"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-taskset.git"

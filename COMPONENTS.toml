@@ -50255,6 +50255,21 @@ provides = ["sigmaos-ionice", "ionice", "io-priority"]
 note = "Published to GitHub."
 status = "implemented"
 
+
+[[component]]
+name = "SigmaOS-chrt"
+description = "Show or change real-time scheduling attributes: SCHED_OTHER/FIFO/RR/BATCH/IDLE/DEADLINE policies, deadline runtime/period params, -p/-a/-R/-v, exec mode (util-linux chrt port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-chrt"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-chrt", "chrt", "sched-policy"]
+note = "Published to GitHub."
+status = "implemented"
+
 [[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
