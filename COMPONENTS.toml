@@ -48455,6 +48455,19 @@ depends_on = []
 provides = ["sigmaos-rtcwake", "rtcwake", "rtc-wake"]
 note = "Published to GitHub."
 
+
+[[component]]
+name = "SigmaOS-wdctl"
+description = "wdctl(8)-compatible hardware watchdog status tool: identity/options/status/bootstatus/timeouts via WDIOC_* ioctls + /sys/dev/char backend, flags table (libsmartcols), -s/-p/-g watchdog configuration with magic-close disarm (util-linux wdctl port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-wdctl", "wdctl", "watchdog-status"]
+note = "Published to GitHub."
 [[component]]
 name = "SigmaOS-dpkg-query"
 description = "dpkg-query(1)-compatible package database query tool: -l/-W/--showformat/-s/-S/-L against a dpkg admindir + .deb overlay packaging"
@@ -50608,6 +50621,20 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-rtcwake", "rtcwake", "rtc-wake"]
 note = "Published to GitHub."
+
+[[component]]
+name = "SigmaOS-wdctl"
+description = "wdctl(8)-compatible hardware watchdog status tool: identity/options/status/bootstatus/timeouts via WDIOC_* ioctls + /sys/dev/char backend, flags table (libsmartcols), -s/-p/-g watchdog configuration with magic-close disarm (util-linux wdctl port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-wdctl", "wdctl", "watchdog-status"]
+note = "Published to GitHub."
+
 [[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"

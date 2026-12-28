@@ -3063,10 +3063,22 @@ provides = ["sigmaos-whereis", "whereis", "locate-command"]
 name = "SigmaOS-rtcwake"
 description = "rtcwake(8)-compatible RTC alarm wake-from-suspend tool: suspend modes (off/no/on/disable/show + /sys/power/state states), --seconds/--time/--date wake times, RTC wakealarm ioctls, adjtime clock modes (util-linux rtcwake port)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rtcwake.git"
-engine = "whereis"
+engine = "rtcwake"
 category = "System Services"
 language = "rust"
 inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-rtcwake", "rtcwake", "rtc-wake"]
+
+[[component]]
+name = "SigmaOS-wdctl"
+description = "wdctl(8)-compatible hardware watchdog status tool: identity/options/status/bootstatus/timeouts via WDIOC_* ioctls + /sys/dev/char backend, flags table (libsmartcols), -s/-p/-g watchdog configuration with magic-close disarm (util-linux wdctl port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wdctl.git"
+engine = "wdctl"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-wdctl", "wdctl", "watchdog-status"]
