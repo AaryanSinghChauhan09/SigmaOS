@@ -3082,3 +3082,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-wdctl", "wdctl", "watchdog-status"]
+
+[[component]]
+name = "SigmaOS-switch_root"
+description = "switch_root(8)-compatible initramfs handoff tool: moves /dev /proc /sys /run mounts into the new root, MS_MOVE pivot + chroot, recursiveRemove cleanup child, POSIX getopt(+Vh) with literal argv indexing (util-linux switch_root port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-switch_root.git"
+engine = "wdctl"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-switch_root", "switch_root", "switch-root"]
