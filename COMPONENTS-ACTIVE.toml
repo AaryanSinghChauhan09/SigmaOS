@@ -2615,3 +2615,14 @@ inspirations = ["GNU diffutils"]
 visibility = "public"
 depends_on = []
 provides = ["data-diff", "sigmaos-data-diff", "unified-diff"]
+[[component]]
+name = "SigmaOS-data-compare"
+description = "Structured data comparison: CSV keyed/positional diff, JSON path-addressed diff"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-data-compare"
+engine = "data_engineering"
+category = "Data Engineering"
+language = "rust"
+inspirations = ["daff", "json-diff"]
+visibility = "public"
+depends_on = []
+provides = ["data-compare", "sigmaos-data-compare", "csv-diff", "json-diff"]
