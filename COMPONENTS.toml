@@ -50271,6 +50271,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-prlimit"
+description = "Show or change process resource limits: all 16 RLIMIT_* resources, soft:hard specs, -p/--pid, -o column selection, --noheadings/--raw/--verbose, exec mode (util-linux prlimit port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-prlimit"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-prlimit", "prlimit", "rlimit"]
+note = "Implemented locally; GitHub publish pending (rate-limited)."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
