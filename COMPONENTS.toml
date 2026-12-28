@@ -50166,6 +50166,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-hostname"
+description = "System hostname tool: get/set nodename and NIS domain, FQDN/alias/IP display via getaddrinfo/getifaddrs/getnameinfo, domainname-family progname dispatch (netkit hostname port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hostname"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "netkit-hostname"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-hostname", "hostname", "hostname-tool"]
+note = "Published to GitHub."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

@@ -2685,3 +2685,15 @@ inspirations = ["openbsd", "moreutils"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-ts", "ts", "timestamp-filter"]
+
+[[component]]
+name = "SigmaOS-hostname"
+description = "System hostname tool: get/set nodename and NIS domain, FQDN/alias/IP display, domainname-family progname dispatch"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-hostname.git"
+engine = "hostname"
+category = "System Services"
+language = "rust"
+inspirations = ["netkit-hostname"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-hostname", "hostname", "hostname-tool"]
