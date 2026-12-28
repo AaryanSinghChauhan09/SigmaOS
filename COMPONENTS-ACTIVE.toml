@@ -2951,4 +2951,16 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-isosize", "isosize", "iso9660-size"]
 
+[[component]]
+name = "SigmaOS-ctrlaltdel"
+description = "Ctrl-Alt-Del function control: proc read, reboot(2) CAD magic (util-linux ctrlaltdel port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ctrlaltdel.git"
+engine = "ctrlaltdel"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ctrlaltdel", "ctrlaltdel", "cad"]
+
 
