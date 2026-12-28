@@ -7824,7 +7824,7 @@ inspirations = "busybox cal"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-cal", "cal"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
@@ -13800,7 +13800,7 @@ inspirations = "daff/json-diff"
 visibility = "public"
 depends_on = []
 provides = ["data-compare", "sigmaos-data-compare", "csv-diff", "json-diff"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 [[component]]
 name = "SigmaOS-data-compare-engine"
@@ -14861,7 +14861,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["disk-free-table", "filesystem-usage", "mount-enumeration", "inode-usage", "json-export"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Published to GitHub."
 
 [[component]]
 name = "SigmaOS-duplicity"
@@ -17644,7 +17644,7 @@ inspirations = "Debian util-linux"
 visibility = "public"
 depends_on = []
 provides = ["renice", "sigmaos-renice"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 [[component]]
 name = "SigmaOS-repod"
@@ -17926,7 +17926,7 @@ inspirations = "starship"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-starship", "shell-prompt-renderer"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
@@ -20172,7 +20172,7 @@ dependencies = []
 public = true
 inspirations = "GNOME Clocks"
 status = "implemented"
-note = "Local implementation complete; GitHub repository pending publication (gh rate-limited)."
+note = "Published to GitHub."
 
 [[component]]
 name = "SigmaOS-pomodoro"
@@ -21401,7 +21401,7 @@ inspirations = "POSIX umask"
 visibility = "public"
 depends_on = []
 provides = ["umask", "sigmaos-umask"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 [[component]]
 name = "SigmaOS-aliases"
@@ -25018,7 +25018,7 @@ status = "implemented"
 visibility = "public"
 depends_on = []
 provides = ["directory-lister", "modern-ls", "tree-view"]
-note = "Implemented locally; GitHub publication pending (gh rate-limited)."
+note = "Published to GitHub."
 
 [[component]]
 name = "SigmaOS-fakeroot"
@@ -50131,7 +50131,7 @@ inspirations = "coreutils"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-sha256sum", "sha256sum"]
-note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+note = "Published to GitHub."
 status = "implemented"
 
 
