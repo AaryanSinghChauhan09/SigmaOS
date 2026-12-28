@@ -2912,3 +2912,16 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-findfs", "findfs", "filesystem-lookup"]
+
+
+[[component]]
+name = "SigmaOS-colrm"
+description = "Filter out specified columns from stdin: wide-char fgetwc/wcwidth column accounting, faithful ul_strtou64 args, permuting getopt_long (util-linux colrm port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-colrm.git"
+engine = "colrm"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-colrm", "colrm", "column-filter"]
