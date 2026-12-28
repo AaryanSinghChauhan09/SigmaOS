@@ -2661,3 +2661,15 @@ inspirations = ["coreutils"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-sha256sum", "sha256sum"]
+
+[[component]]
+name = "SigmaOS-free"
+description = "Memory usage reporter: /proc/meminfo parsing, procps-ng-compatible unit scaling and output layout"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-free.git"
+engine = "free"
+category = "System Utilities"
+language = "rust"
+inspirations = ["procps-ng"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-free", "free", "memory-usage-reporter"]

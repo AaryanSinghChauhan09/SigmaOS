@@ -50136,6 +50136,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-free"
+description = "Memory usage reporter: /proc/meminfo parsing, procps-ng-compatible unit scaling (-b/-k/-m/-g/-h/--si), -t/-l/-v/-w/-L rows, repeat mode"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-free"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "procps-ng"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-free", "free"]
+note = "Implemented locally; publish pending (gh repo create rate-limited)."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
