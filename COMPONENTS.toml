@@ -50517,6 +50517,19 @@ provides = ["sigmaos-blkdiscard", "blkdiscard", "discard-block-device"]
 note = "Published to GitHub."
 
 [[component]]
+name = "SigmaOS-blkpr"
+description = "blkpr(8)-compatible persistent-reservation ioctl tool (util-linux blkpr port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-blkpr"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-blkpr", "blkpr", "scsi-persistent-reservations"]
+note = "Published to GitHub."
+
+[[component]]
 name = "SigmaOS-pivot_root"
 description = "pivot_root(8)-compatible change of root filesystem via pivot_root(2) with util-linux CLI semantics (util-linux pivot_root port)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pivot_root"

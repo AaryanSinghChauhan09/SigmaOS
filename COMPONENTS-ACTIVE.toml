@@ -3000,6 +3000,18 @@ depends_on = []
 provides = ["sigmaos-blkdiscard", "blkdiscard", "discard-block-device"]
 
 [[component]]
+name = "SigmaOS-blkpr"
+description = "Manage SCSI persistent reservations via IOC_PR_* ioctls with command/type/flag tables (util-linux blkpr port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-blkpr.git"
+engine = "blkpr"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-blkpr", "blkpr", "scsi-persistent-reservations"]
+
+[[component]]
 name = "SigmaOS-pivot_root"
 description = "Change root filesystem via pivot_root(2) with util-linux CLI semantics (util-linux pivot_root port)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pivot_root.git"
