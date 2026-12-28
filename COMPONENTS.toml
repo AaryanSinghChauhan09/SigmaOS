@@ -50196,6 +50196,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-xargs"
+description = "Build and execute command lines from standard input: quote-aware lexer, NUL/custom delimiters, batching (-n/-L/-s), per-line {} replacement, parallelism, GNU exit codes (findutils xargs port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xargs"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "findutils"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-xargs", "xargs", "command-batch-runner"]
+note = "Published to GitHub."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

@@ -2709,3 +2709,14 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-watch", "watch", "command-monitor"]
 
+[[component]]
+name = "SigmaOS-xargs"
+description = "Build and execute command lines from standard input: quote-aware lexer, NUL/custom delimiters, batching, per-line replacement, parallelism, GNU exit codes"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xargs.git"
+engine = "xargs"
+category = "System Services"
+language = "rust"
+inspirations = ["findutils"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-xargs", "xargs", "command-batch-runner"]
