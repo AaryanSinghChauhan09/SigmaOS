@@ -3120,3 +3120,16 @@ depends_on = []
 provides = ["sigmaos-chcpu", "chcpu", "cpu-config"]
 note = "Published to GitHub."
 
+[[component]]
+name = "SigmaOS-chmem"
+description = "chmem(8)-compatible memory hotplug tool: enable/disable memory blocks via /sys/devices/system/memory state writes, size/range/block operands, zone filtering, versionsort dir ordering, permuting getopt_long with {d,e} exclusion and empty-split NULL-deref fidelity (util-linux chmem port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-chmem.git"
+engine = "chmem"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-chmem", "chmem", "memory-hotplug"]
+note = "Published to GitHub."
+
