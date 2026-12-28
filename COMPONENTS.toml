@@ -50452,6 +50452,19 @@ provides = ["sigmaos-fadvise", "fadvise", "posix-fadvise"]
 note = "Published to GitHub."
 
 [[component]]
+name = "SigmaOS-isosize"
+description = "isosize(8)-compatible ISO-9660 image sizer: PVD parsing, both-endian decode, -x/-d options, 0/32/64 exit codes (util-linux isosize port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-isosize"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-isosize", "isosize", "iso9660-size"]
+note = "Published to GitHub."
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
