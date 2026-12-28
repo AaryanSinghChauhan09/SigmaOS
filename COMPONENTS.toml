@@ -50226,6 +50226,21 @@ status = "implemented"
 
 
 [[component]]
+name = "SigmaOS-taskset"
+description = "Show or change CPU affinity of a process: hex-mask and cpu-list specs, -p query/set reporting, -a all-threads, exec mode (util-linux taskset port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-taskset"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-taskset", "taskset", "cpu-affinity"]
+note = "Published to GitHub."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
