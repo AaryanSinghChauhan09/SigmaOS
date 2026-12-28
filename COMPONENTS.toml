@@ -50121,6 +50121,21 @@ provides = ["md5sum"]
 
 
 [[component]]
+name = "SigmaOS-sha256sum"
+description = "SHA-256 checksum tool: streaming hash, --check verify mode, --tag BSD format; GNU sha256sum byte-compatible"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sha256sum"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "coreutils"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-sha256sum", "sha256sum"]
+note = "Implemented locally; GitHub publication pending (repo-create rate limit)."
+status = "implemented"
+
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

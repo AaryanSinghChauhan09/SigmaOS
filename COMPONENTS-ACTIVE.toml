@@ -2649,3 +2649,15 @@ inspirations = ["busybox cal"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-cal", "cal"]
+
+[[component]]
+name = "SigmaOS-sha256sum"
+description = "SHA-256 checksum tool: streaming hash, --check verify mode, --tag BSD format; GNU sha256sum byte-compatible"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sha256sum"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = ["coreutils"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-sha256sum", "sha256sum"]
