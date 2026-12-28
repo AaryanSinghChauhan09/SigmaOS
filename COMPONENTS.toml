@@ -50341,6 +50341,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-mcookie"
+description = "Generate magic cookies for xauth: MD5 over seed files (4096B/file default, --max-size), NUL separators, 128 getrandom bytes, -v byte counts, strtosize-faithful -m parsing (util-linux mcookie port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mcookie"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-mcookie", "mcookie", "xauth-cookie"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-uuidgen"
 description = "Create a new UUID: random v4, time v1 (uuidd bulk protocol + clock.txt state machine), v6, v7, md5/sha1 name-based with namespace aliases, -x hex names, -C count, util-linux-faithful getopt/exclusivity diagnostics (util-linux uuidgen/libuuid port)"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-uuidgen"

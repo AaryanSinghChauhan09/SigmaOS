@@ -2839,3 +2839,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-uuidgen", "uuidgen", "uuid"]
+[[component]]
+name = "SigmaOS-mcookie"
+description = "Generate magic cookies for xauth; MD5 seed-file + getrandom digest, verbose byte counts (util-linux mcookie port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mcookie.git"
+engine = "mcookie"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-mcookie", "mcookie", "xauth-cookie"]
+
