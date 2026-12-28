@@ -50313,6 +50313,20 @@ note = "Implemented locally; GitHub publish pending (rate-limited)."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-setarch"
+description = "Change reported architecture and set personality flags: personality(2) domains, --list/--show decode, -R/-B/-I/-S/-T/-F/-Z/-L/-X/-3/--uname-2.6, progname dispatch, /bin/sh fallback (util-linux setarch port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-setarch"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-setarch", "setarch", "personality-flags"]
+note = "Implemented locally; GitHub publish pending (rate-limited)."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
