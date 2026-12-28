@@ -50425,6 +50425,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-findfs"
+description = "Find a filesystem by label or UUID: blkid_evaluate_tag via dlopen'd libblkid (udev by-* links + cache scan), verbatim token echo, argc!=2 bad-usage gate, util-linux-faithful getopt diagnostics (util-linux findfs port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-findfs"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-findfs", "findfs", "filesystem-lookup"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
