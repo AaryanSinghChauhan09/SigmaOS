@@ -3034,3 +3034,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-uuidparse", "uuidparse", "uuid-info"]
+
+[[component]]
+name = "SigmaOS-whereis"
+description = "Locate binary, source and manual-page files with dir-list overrides, glob and env-aware search (util-linux whereis port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-whereis.git"
+engine = "whereis"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-whereis", "whereis", "locate-command"]
