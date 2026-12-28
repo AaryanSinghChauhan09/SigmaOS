@@ -3094,3 +3094,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-switch_root", "switch_root", "switch-root"]
+
+[[component]]
+name = "SigmaOS-ipcmk"
+description = "ipcmk(1)-compatible IPC resource creator: SysV shm/msg/sem via shmget/msgget/semget with random keys, POSIX shm_open/mq_open/sem_open, ul_parse_size suffix engine, strtos32 range check, octal mode parsing (util-linux ipcmk port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ipcmk.git"
+engine = "wdctl"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ipcmk", "ipcmk", "ipc-create"]
