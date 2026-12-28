@@ -2732,6 +2732,18 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-setsid", "setsid", "session-spawn"]
 [[component]]
+name = "SigmaOS-ionice"
+description = "Get or set the I/O scheduling class and priority of processes: -c class, -n classdata, -p/-P/-u targets, exec mode"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ionice.git"
+engine = "ionice"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ionice", "ionice", "io-priority"]
+
+[[component]]
 name = "SigmaOS-taskset"
 description = "Show or change CPU affinity of a process: hex-mask and cpu-list specs, -p query/set reporting, -a all-threads, exec mode"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-taskset.git"
