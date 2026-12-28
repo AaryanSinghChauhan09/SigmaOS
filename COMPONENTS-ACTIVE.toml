@@ -2697,3 +2697,15 @@ inspirations = ["netkit-hostname"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-hostname", "hostname", "hostname-tool"]
+[[component]]
+name = "SigmaOS-watch"
+description = "Periodically execute a command and display its output: interval scheduling, alt-screen redraw, change/error/equexit exits, diff highlighting"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-watch.git"
+engine = "watch"
+category = "System Services"
+language = "rust"
+inspirations = ["procps-ng"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-watch", "watch", "command-monitor"]
+

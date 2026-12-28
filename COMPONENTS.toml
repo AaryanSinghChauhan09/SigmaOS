@@ -50179,6 +50179,21 @@ provides = ["sigmaos-hostname", "hostname", "hostname-tool"]
 note = "Published to GitHub."
 status = "implemented"
 
+[[component]]
+name = "SigmaOS-watch"
+description = "Periodically execute a command and display its output: interval scheduling, alternate-screen redraw, change/error/equexit exits, diff highlighting (procps watch port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-watch"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "procps-ng"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-watch", "watch", "command-monitor"]
+note = "Published to GitHub."
+status = "implemented"
+
+
 
 [[component]]
 name = "SigmaOS-rev"
