@@ -3022,3 +3022,15 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-swaplabel", "swaplabel", "swap-label"]
+
+[[component]]
+name = "SigmaOS-uuidparse"
+description = "Decode UUID variant/type/timestamp fields with libscols table, JSON and raw output (util-linux uuidparse port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-uuidparse.git"
+engine = "uuidparse"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-uuidparse", "uuidparse", "uuid-info"]
