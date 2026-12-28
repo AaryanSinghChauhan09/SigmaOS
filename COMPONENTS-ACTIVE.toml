@@ -2780,6 +2780,18 @@ depends_on = []
 provides = ["sigmaos-fallocate", "fallocate", "file-prealloc"]
 
 [[component]]
+name = "SigmaOS-choom"
+description = "Display/adjust OOM-killer score via /proc oom_score_adj; show/change/exec modes"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-choom.git"
+engine = "choom"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-choom", "choom", "oom-score"]
+
+[[component]]
 name = "SigmaOS-taskset"
 description = "Show or change CPU affinity of a process: hex-mask and cpu-list specs, -p query/set reporting, -a all-threads, exec mode"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-taskset.git"
