@@ -2768,6 +2768,18 @@ depends_on = []
 provides = ["sigmaos-prlimit", "prlimit", "rlimit"]
 
 [[component]]
+name = "SigmaOS-fallocate"
+description = "Preallocate/deallocate file space: fallocate/posix modes, range ops, dig-holes, ul_parse_size"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fallocate.git"
+engine = "fallocate"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fallocate", "fallocate", "file-prealloc"]
+
+[[component]]
 name = "SigmaOS-taskset"
 description = "Show or change CPU affinity of a process: hex-mask and cpu-list specs, -p query/set reporting, -a all-threads, exec mode"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-taskset.git"

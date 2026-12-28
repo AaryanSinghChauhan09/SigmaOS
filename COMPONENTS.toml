@@ -50285,6 +50285,20 @@ note = "Implemented locally; GitHub publish pending (rate-limited)."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-fallocate"
+description = "Preallocate or deallocate file space: fallocate(2)/posix_fallocate modes, punch/zero/insert/collapse ranges, dig-holes SEEK_DATA scan, ul_parse_size suffixes (util-linux fallocate port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fallocate"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fallocate", "fallocate", "file-prealloc"]
+note = "Implemented locally; GitHub publish pending (rate-limited)."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"
