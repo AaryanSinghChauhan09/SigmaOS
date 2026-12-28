@@ -50327,6 +50327,20 @@ note = "Published to GitHub."
 status = "implemented"
 
 [[component]]
+name = "SigmaOS-unshare"
+description = "Run a program with unshared namespaces: user/mount/uts/ipc/net/pid/cgroup/time flags, uid/gid maps (single ids, ranges, subuid/subgid, kernel map, --owner), newuidmap/newgidmap helpers, setgroups, propagation, timens offsets, fork/kill-child (util-linux unshare port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-unshare"
+engine = "system_tool"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-unshare", "unshare", "namespace-isolation"]
+note = "Published to GitHub."
+status = "implemented"
+
+[[component]]
 name = "SigmaOS-rev"
 description = "rev(1)-compatible line reversal filter"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rev"

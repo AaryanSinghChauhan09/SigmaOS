@@ -2814,3 +2814,17 @@ inspirations = ["util-linux"]
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-taskset", "taskset", "cpu-affinity"]
+
+[[component]]
+name = "SigmaOS-unshare"
+description = "Run a program with unshared namespaces; uid/gid maps, --owner, newuidmap helpers, setgroups, propagation, timens, fork/kill-child (util-linux unshare port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-unshare.git"
+engine = "unshare"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-unshare", "unshare", "namespace-isolation"]
+
+
