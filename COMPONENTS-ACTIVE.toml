@@ -3187,3 +3187,15 @@ depends_on = []
 provides = ["sigmaos-ipcs", "ipcs", "ipc-info"]
 note = "Published to GitHub."
 
+[[component]]
+name = "SigmaOS-fstrim"
+description = "fstrim(8)-compatible filesystem discard tool: FITRIM ioctl on mounted filesystems, -a/--all mountinfo scan, -A/--fstab, -I/--listed-in, -i listed-in+fstab, -t type filter, -l/-o/-m byte ranges, -n dry-run, -v verbose, --quiet-unsupported, mountinfo/fstab parsers + blkid/udev spec resolution + sysfs discard detection (util-linux fstrim port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fstrim.git"
+engine = "fstrim"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fstrim", "fstrim", "fs-trim"]
+note = "Published to GitHub."

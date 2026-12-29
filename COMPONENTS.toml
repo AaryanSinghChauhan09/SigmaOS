@@ -43587,18 +43587,6 @@ depends_on = []
 provides = ["component"]
 
 [[component]]
-name = "SigmaOS-fstrim"
-description = "TRIM/discard management for SSDs"
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fstrim"
-engine = "-fstrim"
-category = "storage"
-language = "rust"
-inspirations = "native"
-visibility = "public"
-depends_on = []
-provides = ["trim", "discard"]
-
-[[component]]
 name = "SigmaOS-fyne"
 description = "SigmaOS Fyne — Go-based cross-platform GUI toolkit"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fyne"
@@ -48574,6 +48562,19 @@ inspirations = "util-linux"
 visibility = "public"
 depends_on = []
 provides = ["sigmaos-ipcs", "ipcs", "ipc-info"]
+note = "Published to GitHub."
+
+[[component]]
+name = "SigmaOS-fstrim"
+description = "fstrim(8)-compatible filesystem discard tool: FITRIM ioctl on mounted filesystems, -a/--all mountinfo scan, -A/--fstab, -I/--listed-in, -i listed-in+fstab, -t type filter, -l/-o/-m byte ranges, -n dry-run, -v verbose, --quiet-unsupported, mountinfo/fstab parsers + blkid/udev spec resolution + sysfs discard detection (util-linux fstrim port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-fstrim"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-fstrim", "fstrim", "fs-trim"]
 note = "Published to GitHub."
 
 [[component]]
