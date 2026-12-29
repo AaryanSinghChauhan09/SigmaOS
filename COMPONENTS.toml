@@ -48549,6 +48549,20 @@ depends_on = []
 provides = ["sigmaos-ldattach", "ldattach", "line-discipline"]
 note = "Published to GitHub."
 
+
+[[component]]
+name = "SigmaOS-ipcrm"
+description = "ipcrm(8)-compatible System V/POSIX IPC remover: shm/msg/sem by id or key, --posix-shmem/--posix-mqueue/--posix-semaphore by name, -a/--all[=cat] bulk removal, deprecated 'shm|msg|sem <id>...' form, SHM_STAT/MSG_STAT/SEM_STAT index scans plus posix_ipc_*_get_info dirent scanners, permuting getopt_long('q:m:s:Q:M:S:a::vhV') replica and close_stdout_atexit flush fidelity (util-linux ipcrm port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ipcrm"
+engine = "system"
+category = "System"
+language = "rust"
+inspirations = "util-linux"
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ipcrm", "ipcrm", "ipc-remove"]
+note = "Published to GitHub."
+
 [[component]]
 name = "SigmaOS-dpkg-query"
 description = "dpkg-query(1)-compatible package database query tool: -l/-W/--showformat/-s/-S/-L against a dpkg admindir + .deb overlay packaging"
