@@ -6,7 +6,6 @@ on:
     paths:
       - 'docs/**'
       - 'wiki/**'
-      - 'scripts/sync_wiki.sh'
       - '.github/workflows/github-pages-wiki-deploy.yml'
 
 permissions:
@@ -22,16 +21,52 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
 
-      - name: Sync Markdown Documentation Wiki
+      - name: Sync owned wiki pages
+        env:
+          GITHUB_TOKEN: ${{secrets.GITHUB_TOKEN}}
         run: |
-          chmod +x ./scripts/sync_wiki.sh
-          ./scripts/sync_wiki.sh
+          # This repo's GitHub wiki is the shared fleet wiki
+          # (SigmaOS.wiki.git). Sync only the pages this repo owns;
+          # generated Component-*.md pages are produced by
+          # scripts/generate_component_wiki.py and must not be stomped.
+          owned="Home.md Fleet-Connector.md Fleet-Development-Program.md"
+
+          if ! git ls-remote "https://github.com/AaryanSinghChauhan09/SigmaOS.wiki.git" >/dev/null 2>&1; then
+            echo "Wiki repo not materialised yet; skipping sync."
+            exit 0
+          fi
+
+          git clone -q "https://github.com/AaryanSinghChauhan09/SigmaOS.wiki.git" /tmp/wiki
+          cd /tmp/wiki
+          git config credential.helper '!f() { echo "username=x-access-token"; echo "password=$GITHUB_TOKEN"; }; f'
+          git config user.email "actions@github.com"
+          git config user.name "GitHub Actions"
+
+          # The fleet wiki keeps two branches: `master` (rendered) and
+          # `main` (generated pages). Converge them first so this sync
+          # never leaves the branches diverged; owned pages and generated
+          # Component-*.md pages touch disjoint files, so merges are clean.
+          git fetch -q origin main
+          if ! git merge --no-edit origin/main >/dev/null 2>&1; then
+            git merge --abort 2>/dev/null || true
+            echo "::warning::wiki branches diverged with conflicts; pushing to master only"
+            git push -q origin HEAD:master
+            exit 0
+          fi
+
+          for page in $owned; do
+            [ -f "$GITHUB_WORKSPACE/wiki/$page" ] && cp "$GITHUB_WORKSPACE/wiki/$page" "$page"
+          done
+
+          git add -A
+          git diff --cached --quiet || git commit -qm "docs: sync wiki from main [skip ci]"
+          git push -q origin HEAD:master HEAD:main
 
       - name: Build Pages Artifact
         run: |
           mkdir -p _site
-          cp -r docs/* _site/ || true
-          cp -r wiki/* _site/ || true
+          cp -r docs/* _site/ 2>/dev/null || true
+          cp -r wiki/* _site/
 
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3f7b0b83764b81b8214643 # v3.0.1

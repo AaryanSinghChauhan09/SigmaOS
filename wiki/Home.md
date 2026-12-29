@@ -1,106 +1,51 @@
 # SigmaOS
 
-Sovereign, modular operating system — two base tracks:
+SigmaOS is a Linux distribution shipped on two base tracks: an **Arch-based**
+edition (stock kernel + official Arch packages, pre-configured
+Hyprland desktop) and a **Debian-based** edition (Debian trixie, APT, XFCE
+live image, d-i preseed installer). It is not a custom-kernel project.
 
-- **Arch-derived** — stock Arch kernel/userspace, `pacman`/`libalpm`
-  package authority, Hyprland live ISO (`SigmaOS-ISO` archiso profile).
-- **Debian-derived** — Debian trixie base via live-build, d-i preseed
-  installer, signed `trixie-sigmaos` apt overlay (`SigmaOS-pkgs-deb`).
+## Try SigmaOS
 
-This repository is the **fleet connector/control plane**: the component
-registry (`COMPONENTS.toml`), consolidation maps, templates, and the
-`scripts/sigma_hub.sh` fleet-ops hub. Per-component source of truth for
-registry metadata is `SigmaOS-meta/COMPONENTS.toml`.
-
-## Try it
-
-**Arch track (live ISO):**
-
-```sh
-git clone https://github.com/AaryanSinghChauhan09/SigmaOS-ISO.git
-cd SigmaOS-ISO
-scripts/build_archiso.sh --validate-only   # check the profile
-scripts/build_archiso.sh --docker           # build on any Linux host
-# or download the rolling ISO from SigmaOS-ISO releases
-```
-
-**Debian track (live + install):**
-
-```sh
-# download sigmaos-debian-rolling release assets (ISO .part files + sha256)
-cat sigmaos-debian-amd64.hybrid.iso.*.part > sigmaos-debian-amd64.hybrid.iso
-sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
-# boot in QEMU/firmware, or install unattended — the ISO ships a
-# credential-free d-i preseed (guided LVM, trixie mirror, xfce-desktop)
-```
-
-Once installed, SigmaOS packages come from the signed `trixie-sigmaos`
-apt overlay — see "Debian edition readiness" below for its current state.
+- **Releases & ISOs:** [SigmaOS-ISO releases](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases)
+  — `sigmaos-rolling` (Arch, BIOS+UEFI, secureboot variant) and
+  `sigmaos-debian-rolling` (Debian trixie hybrid ISO), all with `.iso.sha256`
+- **Download page:** https://aaryansinghchauhan09.github.io/Sigma/download.html
+- **Verified:** unattended Debian install → LVM root → kernel/initrd check →
+  GRUB serial patch → SeaBIOS installed-disk boot, green in CI
+  (run `50739144257`); UEFI path covered by `qemu_installer_e2e.sh`/OVMF.
 
 ## Repository map
 
-| Repository | Responsibility |
-|---|---|
-| [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) | Fleet connector: registry, templates, hub (this repo) |
-| [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) | Control plane: `COMPONENTS.toml` registry source of truth, `make verify` |
-| [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Archiso + Debian live-build profiles, installer payload/preseed, QEMU e2e, rolling releases |
-| [SigmaOS-repo](https://github.com/AaryanSinghChauhan09/SigmaOS-repo) | Signed `repo.sigmaos` pacman overlay (Arch track) |
-| [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | `trixie-sigmaos` reprepro overlay, metapackages, signed `InRelease` |
-| `SigmaOS-*` components | ~1900 modular components registered in `COMPONENTS.toml` |
+| Repo | Role |
+|------|------|
+| [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Bootable images, live desktop, installers, releases |
+| `Sigma` (this repo) | Component registry & control plane — Rust system library, CLI tools, docs |
+| `SigmaOS-*` (2,000+ published component repositories) | Individual components: tools, desktops, themes, packaging, kernels |
 
-## Debian edition readiness (release gates)
+Fleet registry: `SigmaOS-meta/COMPONENTS.toml` (4,434 declarations across
+4,428 distinct components; each has a generated page in
+[Components](Components.md)).
+Distro-inspiration roadmap: [Future Plan — Linux & BSD Parity](Future-Plan-Linux-and-BSD-Parity.md)
+(Arch / Debian / Mint / NixOS / *BSD → SigmaOS actions).
 
-Ordered like a Debian/Mint release checklist — each gate must be green
-before the Debian track is "ready to use":
+## Documentation
 
-1. **Installer e2e green** — `SigmaOS-ISO` `debian-installer-e2e` QEMU job
-   (unattended d-i install → filesystem verify → installed-system boot).
-2. **Overlay repo live** — `SigmaOS-pkgs-deb` publishes `trixie-sigmaos` +
-   `-security` with GPG-signed `InRelease`, served over HTTPS and
-   referenced by `SIGMAOS_DEB_REPO_URL`.
-3. **GPG custody** — release/signing keys held by maintainers; reproducible
-   double-build SHA-256 match verified.
-4. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
-   lintian clean (changelog, conffiles, stripped binaries, copyright
-   `License-Reference`). Fleet sweep done 2026-12.
-5. **Upgrade path** — snapshot pinning documented; `sigmaos-changelog`
-   feeds `debian/changelog` for dpkg tooling.
-6. **Docs truthful** — each packaged component's `STATUS.md` carries a
-   "Debian-track readiness" section listing its open gates.
+- [Installation](Installation.md) — install paths for both tracks
+- [API](API.md) — system-library API surface
+- [Architecture](Core-Library-Architecture.md) — module layout & design
+- [5-Layer OS Architecture & Repo Mapping](OS-Layer-Architecture-Mapping.md) — `/boot`, `/kernel`, `/lib`, `/user`, `/build` mapping across the SigmaOS fleet
+- [SigmaOS 1.0 Product Integration & 90-Day Roadmap](SigmaOS-1.0-Product-Integration-Roadmap.md) — hardware certification, unified installer/recovery, package coherence, and fleet consolidation
+- [Debian & Derivatives Gap Analysis](Debian-And-Derivatives-Gap-Analysis.md) — `audit_debian_derivative_parity.py` (`205/205` passing, `0` failed) & `219/219` checked-out Rust suites passing `cargo test --offline`
+- [Mint 27 Parity & Gaps](Mint-27-Parity-And-Gaps.md) · [Pop!_OS Parity & Gaps](Pop-OS-Parity-And-Gaps.md) · [Remaining Work](REMAINING_WORK.md) · [Skills Registry](Skills-Registry.md)
+- [ISO Build](ISO-Build.md) — image pipeline
+- [Development](Development.md) · [Contributing](Contributing.md) ·
+  [Testing](Testing.md) · [Security](Security.md)
+- [FAQ](FAQ.md) · [Troubleshooting](Troubleshooting.md) ·
+  [Repository Restructuring](Repository-Restructuring.md)
 
-Component roles: `SigmaOS-ISO` (live-build, d-i preseed, e2e) ·
-`SigmaOS-pkgs-deb` (reprepro overlay + metapackages) ·
-`SigmaOS-changelog` (`debian/changelog` emission) ·
-`SigmaOS-reprepro` (archive manager) · `SigmaOS-dpkg-*`/`SigmaOS-apt-*`
-(Debian tool parity, all `.deb`-packaged).
+## Status legend
 
-## For AI agents
-
-- **Registry is truth:** `COMPONENTS.toml` files declare every component's
-  contract (`provides`/`depends_on`/maturity). Update in place; never
-  cross-copy registry files between repos.
-- **Per-repo rules:** each `SigmaOS-*` repo has `AGENTS.md` (build/test
-  gates, no-unsafe, GPL-3.0, SigmaOS identity) and a maintenance skill
-  under `.agents/skills/`.
-- **Status:** each repo's `STATUS.md` records working status and — for
-  packaged components — the "Debian-track readiness" gates still open.
-  Keep it truthful as gates flip.
-- **Verification:** `make verify` must stay green; Rust components gate on
-  `cargo fmt`/`clippy -D warnings`/`test`; shell components on `bash -n`
-  + their `tests/` suites.
-- **Conventions:** single `main` branch per repo, no stubs/demo code,
-  secrets via env/CI secrets only, docs staged in `wiki/` for the GitHub
-  Wiki.
-- **Fleet ops:** `./scripts/sigma_hub.sh list status|audit|health` for
-  inventory; `make verify` / `make debian-audit` before committing.
-
-## Component Contract
-
-See `COMPONENT.toml` for the machine-readable contract (`provides`,
-`depends_on`, maturity). See `AGENTS.md` for agent/contributor rules.
-
-## See Also
-
-- [Fleet Development Program](Fleet-Development-Program.md) — component, wiki, consolidation, and parity work plan
-- [SigmaOS-meta wiki](https://github.com/AaryanSinghChauhan09/SigmaOS-meta/wiki) — control-plane docs
-- [SigmaOS-ISO releases](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases)
+✅ verified end-to-end · 🧪 implemented, unit-tested · 📋 planned.
+Per-component truth lives in each repo's `COMPONENT.toml`, `STATUS.md`,
+`AGENTS.md`, and generated `AI-AGENT-STATUS.md`.
