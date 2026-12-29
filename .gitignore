@@ -156,3 +156,4 @@ __pycache__/
 work/
 out/
 .wiki/
+!wiki/Fleet-Connector.md
