@@ -20,7 +20,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "COMPONENTS.toml"
-FIELDS = ("description", "repo", "engine", "category", "language", "visibility", "status")
+FIELDS = ("description", "repo", "engine", "category", "language", "visibility", "status", "note")
 
 
 def slug(name: str) -> str:
@@ -98,6 +98,19 @@ def render_component(
             continue
         rendered = "<br>".join(inline(value) for value in values)
         lines.append(f"| `{field}` | {rendered} |")
+
+    provides = list(dict.fromkeys(
+        item
+        for record in records
+        for item in (record.get("provides", []) if isinstance(record.get("provides", []), list) else [record.get("provides")])
+        if item not in (None, "", "None")
+    ))
+    lines += ["", "## Provides", ""]
+    if provides:
+        for item in provides:
+            lines.append(f"- `{inline(item)}`")
+    else:
+        lines.append("- None declared.")
 
     dependencies = list(dict.fromkeys(dep for record in records for dep in record.get("depends_on", [])))
     lines += ["", "## Dependencies", ""]
