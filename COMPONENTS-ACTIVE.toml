@@ -3174,3 +3174,16 @@ depends_on = []
 provides = ["sigmaos-ipcrm", "ipcrm", "ipc-remove"]
 note = "Published to GitHub."
 
+[[component]]
+name = "SigmaOS-ipcs"
+description = "ipcs(8)-compatible System V IPC information tool: shm/msg/sem listing, -l limits, -u status summary, -t/-p/-c formats, -i specific-id detail, -b/--human units, /proc/sysvipc parsing with *_STAT/*_INFO ctl fallbacks, ctime64 static-buffer and cgid=cuid upstream quirks, permuting getopt_long('i:qmsatpclubVh') replica (util-linux ipcs port)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ipcs.git"
+engine = "ipcs"
+category = "System Services"
+language = "rust"
+inspirations = ["util-linux"]
+visibility = "public"
+depends_on = []
+provides = ["sigmaos-ipcs", "ipcs", "ipc-info"]
+note = "Published to GitHub."
+
