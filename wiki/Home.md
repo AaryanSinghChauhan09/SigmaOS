@@ -7,10 +7,17 @@ live image, d-i preseed installer). It is not a custom-kernel project.
 
 ## Try SigmaOS
 
-- **Releases & ISOs:** [SigmaOS-ISO releases](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases)
-  — `sigmaos-rolling` (Arch, BIOS+UEFI, secureboot variant) and
-  `sigmaos-debian-rolling` (Debian trixie hybrid ISO), all with `.iso.sha256`
-- **Download page:** https://aaryansinghchauhan09.github.io/Sigma/download.html
+- **Arch rolling ISO:** download the latest build from the
+  [ISO build workflow](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/workflows/build-iso.yml)
+  or the [SigmaOS download page](https://aaryansinghchauhan09.github.io/Sigma/download.html).
+  The Arch image is published as split parts; reassemble and check its
+  checksum using the steps in the [SigmaOS-ISO README](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/README.md).
+  The GitHub Releases
+  page is not the rolling download entry point.
+- **Debian trixie ISO:** use the
+  [`sigmaos-debian-rolling` release assets](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases/tag/sigmaos-debian-rolling);
+  the [Debian live build workflow](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/workflows/debian-live-build.yml)
+  builds and checks that image.
 - **Verified (2026-12-30):** Debian unattended install → installed-system boot → first-boot
   `sigmaos-base` install and component smoke check → `apt dist-upgrade` rc=0,
   green on **BIOS+UEFI** in [debian-installer-e2e run 52775096006](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006).
@@ -22,12 +29,14 @@ live image, d-i preseed installer). It is not a custom-kernel project.
 
 | Repo | Role |
 |------|------|
-| [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Bootable images, live desktop, installers, releases |
-| `Sigma` (this repo) | Component registry & control plane — Rust system library, CLI tools, docs |
-| `SigmaOS-*` (2,000+ published component repositories) | Individual components: tools, desktops, themes, packaging, kernels |
+| [SigmaOS](https://github.com/AaryanSinghChauhan09/SigmaOS) | Fleet connector, templates, hub, and project documentation |
+| [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) | Canonical `COMPONENTS.toml` registry and control-plane tooling |
+| [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Arch and Debian images, installers, CI checks, and rolling build workflows |
+| [SigmaOS-repo](https://github.com/AaryanSinghChauhan09/SigmaOS-repo) · [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | Arch pacman overlay · Debian APT overlay |
+| `SigmaOS-*` components | Individually maintained tools, libraries, desktops, themes, and packaging components; registry membership does not imply publication |
 
 Fleet registry: `SigmaOS-meta/COMPONENTS.toml` (4,428 declarations across
-4,428 distinct components; each has a generated page in
+4,428 distinct components in the current local registry; each has a generated page in
 [Components](Components.md)).
 Distro-inspiration roadmap: [Future Plan — Linux & BSD Parity](Future-Plan-Linux-and-BSD-Parity.md)
 (Arch / Debian / Mint / NixOS / *BSD → SigmaOS actions).
