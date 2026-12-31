@@ -35,7 +35,10 @@ sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
 ```
 
 Once installed, SigmaOS packages come from the live `trixie-sigmaos` apt
-overlay. Publish run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) (2026-12-31) deployed 101 binary package outputs to an archive declaring amd64/arm64.
+overlay. Publish run
+[`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
+(2026-12-31) deployed 101 binary package outputs to an archive declaring
+amd64/arm64.
 Only five `Architecture: all` packages have arm64 entries; compiled payload
 packages are amd64-only, so `sigmaos-base` cannot install on arm64. The
 workflow apt-installed every built package before deployment; the served
