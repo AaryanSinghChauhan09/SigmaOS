@@ -35,10 +35,11 @@ sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
 ```
 
 Once installed, SigmaOS packages come from the live `trixie-sigmaos` apt
-overlay. A 2026-12-31 status update reports signing artifacts served from
-Pages, but no linked signature check for the expanded package set. See
-"Debian edition readiness" for the current evidence.
-
+overlay. Publish run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) (2026-12-31) deployed 101 binary packages
+across amd64 and arm64. The workflow apt-installed every built package before
+deployment; the served `InRelease` and `Release.gpg` verified with
+`gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot co-install
+of the full published set remains open. See [Debian edition readiness](#debian-edition-readiness).
 ## Repository map
 
 | Repository | Responsibility |
@@ -52,33 +53,33 @@ Pages, but no linked signature check for the expanded package set. See
 
 ## Debian edition readiness (release gates)
 
-Ordered like a Debian/Mint release checklist — each gate must be green
-before the Debian track is "ready to use":
-
 1. **Installer e2e green** — `SigmaOS-ISO` run
    [`52775096006`](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006)
    passed unattended install, first-boot package smoke, and `apt dist-upgrade`
    on BIOS and UEFI.
-2. **Overlay repo live** — publish run `52801989403` deployed the expanded
-   index with 55 packages across 53 component repos. Its workflow installed
-   every built package before deployment; the index is served over HTTPS and
-   referenced by `SIGMAOS_DEB_REPO_URL`.
-3. **Expanded archive signature verification** — still open. The latest
-   linked successful signature check, run `52115057146` (2026-12-27), predates
-   the expanded package set; verify the expanded archive's `InRelease`.
+2. **Expanded signed overlay published** — `SigmaOS-pkgs-deb` run
+   [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) deployed 101 binary packages across amd64 and arm64. The workflow
+   apt-installed every built package before deployment; the served `InRelease`
+   and `Release.gpg` verified with `gpg --verify` against
+   `sigmaos-archive-keyring`.
+3. **Pinned-snapshot co-install** — still open for the full published set.
+   The workflow defines this gate, but its definition is not evidence of a
+   passing run for the current set.
 4. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
    lintian clean (changelog, conffiles, stripped binaries, copyright
    `License-Reference`). Fleet sweep done 2026-12.
-5. **Upgrade path** — snapshot pinning documented; `sigmaos-changelog`
-   feeds `debian/changelog` for dpkg tooling.
-6. **Docs truthful** — each packaged component's `STATUS.md` carries a
-   "Debian-track readiness" section listing its open gates.
+5. **Upgrade path** — unattended install and `apt dist-upgrade` passed in
+   QEMU on BIOS and UEFI in run `52775096006`.
+6. **Signing-key custody** — archive signature verification is recorded;
+   offline primary-key custody still requires a separate audit, because a
+   valid signature does not prove what secret material CI stores.
 
 Component roles: `SigmaOS-ISO` (live-build, d-i preseed, e2e) ·
 `SigmaOS-pkgs-deb` (reprepro overlay + metapackages) ·
 `SigmaOS-changelog` (`debian/changelog` emission) ·
 `SigmaOS-reprepro` (archive manager) · `SigmaOS-dpkg-*`/`SigmaOS-apt-*`
 (Debian tool parity, all `.deb`-packaged).
+
 
 ## For AI agents
 
