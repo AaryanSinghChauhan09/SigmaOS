@@ -11,9 +11,11 @@ live image, d-i preseed installer). It is not a custom-kernel project.
   — `sigmaos-rolling` (Arch, BIOS+UEFI, secureboot variant) and
   `sigmaos-debian-rolling` (Debian trixie hybrid ISO), all with `.iso.sha256`
 - **Download page:** https://aaryansinghchauhan09.github.io/Sigma/download.html
-- **Verified:** unattended Debian install → LVM root → kernel/initrd check →
-  GRUB serial patch → SeaBIOS installed-disk boot, green in CI
-  (run `50739144257`); UEFI path covered by `qemu_installer_e2e.sh`/OVMF.
+- **Verified (2026-12-30):** Debian unattended install → installed-system boot → first-boot
+  `sigmaos-base` install and component smoke check → `apt dist-upgrade` rc=0,
+  green on **BIOS+UEFI** in [debian-installer-e2e run 52775096006](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006).
+  Arch full-install QEMU also passed on both firmwares in
+  [installer-e2e run 52516130424](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52516130424).
 
 ## Repository map
 
@@ -23,7 +25,7 @@ live image, d-i preseed installer). It is not a custom-kernel project.
 | `Sigma` (this repo) | Component registry & control plane — Rust system library, CLI tools, docs |
 | `SigmaOS-*` (2,000+ published component repositories) | Individual components: tools, desktops, themes, packaging, kernels |
 
-Fleet registry: `SigmaOS-meta/COMPONENTS.toml` (4,434 declarations across
+Fleet registry: `SigmaOS-meta/COMPONENTS.toml` (4,428 declarations across
 4,428 distinct components; each has a generated page in
 [Components](Components.md)).
 Distro-inspiration roadmap: [Future Plan — Linux & BSD Parity](Future-Plan-Linux-and-BSD-Parity.md)

@@ -46,7 +46,7 @@ apt overlay — see "Debian edition readiness" below for its current state.
 | [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Archiso + Debian live-build profiles, installer payload/preseed, QEMU e2e, rolling releases |
 | [SigmaOS-repo](https://github.com/AaryanSinghChauhan09/SigmaOS-repo) | Signed `repo.sigmaos` pacman overlay (Arch track) |
 | [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | `trixie-sigmaos` reprepro overlay, metapackages, signed `InRelease` |
-| `SigmaOS-*` components | ~1900 modular components registered in `COMPONENTS.toml` |
+| `SigmaOS-*` components | 4,428 modular components registered in `SigmaOS-meta/COMPONENTS.toml` |
 
 ## Debian edition readiness (release gates)
 
