@@ -749,6 +749,7 @@ def main() -> int:
     skills_created = 0
     skills_preserved = 0
     supp_skills_written = 0
+    skills_mirrored = 0
     agents_updated = 0
     status_created = 0
 
@@ -781,6 +782,16 @@ def main() -> int:
                     supp_path.write_text(supp_md, encoding="utf-8")
                 supp_skills_written += 1
 
+        # Keep the root-level skills/ mirror in sync — tools that read
+        # skills/<name>-maintenance/SKILL.md must see the canonical content.
+        canonical = repo / ".agents" / "skills" / skill_name / "SKILL.md"
+        mirror = repo / "skills" / skill_name / "SKILL.md"
+        if canonical.is_file() and (args.force or not mirror.is_file() or mirror.read_text(encoding="utf-8") != canonical.read_text(encoding="utf-8")):
+            if not args.dry_run:
+                mirror.parent.mkdir(parents=True, exist_ok=True)
+                mirror.write_text(canonical.read_text(encoding="utf-8"), encoding="utf-8")
+            skills_mirrored += 1
+
         if ensure_agents_md(repo, skill_name, args.dry_run):
             agents_updated += 1
         if ensure_status_md(repo, meta, domain, metrics, args.dry_run):
@@ -788,7 +799,7 @@ def main() -> int:
 
     print(
         f"Targets: {len(targets)} | skills_created: {skills_created} | "
-        f"skills_preserved: {skills_preserved} | supp_skills_written: {supp_skills_written} | "
+        f"skills_preserved: {skills_preserved} | supp_skills_written: {supp_skills_written} | skills_mirrored: {skills_mirrored} | "
         f"agents_updated: {agents_updated} | status_created: {status_created} | dry_run={args.dry_run}"
     )
     return 0
