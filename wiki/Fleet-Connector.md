@@ -35,11 +35,13 @@ sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
 ```
 
 Once installed, SigmaOS packages come from the live `trixie-sigmaos` apt
-overlay. Publish run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) (2026-12-31) deployed 101 binary packages
-across amd64 and arm64. The workflow apt-installed every built package before
-deployment; the served `InRelease` and `Release.gpg` verified with
-`gpg --verify` against `sigmaos-archive-keyring`. A pinned-snapshot co-install
-of the full published set remains open. See [Debian edition readiness](#debian-edition-readiness).
+overlay. Publish run [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) (2026-12-31) deployed 101 binary package outputs to an archive declaring amd64/arm64.
+Only five `Architecture: all` packages have arm64 entries; compiled payload
+packages are amd64-only, so `sigmaos-base` cannot install on arm64. The
+workflow apt-installed every built package before deployment; the served
+`InRelease` and `Release.gpg` verified with `gpg --verify` against
+`sigmaos-archive-keyring`. A pinned-snapshot co-install of the full published
+set also remains open. See [Debian edition readiness](#debian-edition-readiness).
 ## Repository map
 
 | Repository | Responsibility |
@@ -58,11 +60,15 @@ of the full published set remains open. See [Debian edition readiness](#debian-e
    passed unattended install, first-boot package smoke, and `apt dist-upgrade`
    on BIOS and UEFI.
 2. **Expanded signed overlay published** — `SigmaOS-pkgs-deb` run
-   [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) deployed 101 binary packages across amd64 and arm64. The workflow
-   apt-installed every built package before deployment; the served `InRelease`
-   and `Release.gpg` verified with `gpg --verify` against
+   [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) deployed 101 binary package outputs. The archive declares amd64/arm64, but
+   only five `Architecture: all` packages have arm64 entries; compiled payload
+   packages are amd64-only, so `sigmaos-base` cannot install on arm64. The
+   workflow apt-installed every built package before deployment; the served
+   `InRelease` and `Release.gpg` verified with `gpg --verify` against
    `sigmaos-archive-keyring`.
-3. **Pinned-snapshot co-install** — still open for the full published set.
+3. **Architecture coverage and pinned-snapshot co-install** — compiled
+   package builds for arm64 and a pinned-snapshot co-install of the full
+   published set remain open.
    The workflow defines this gate, but its definition is not evidence of a
    passing run for the current set.
 4. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
