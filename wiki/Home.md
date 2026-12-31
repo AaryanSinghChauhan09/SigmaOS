@@ -16,6 +16,7 @@ live image, d-i preseed installer). It is not a custom-kernel project.
   green on **BIOS+UEFI** in [debian-installer-e2e run 52775096006](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006).
   Arch full-install QEMU also passed on both firmwares in
   [installer-e2e run 52516130424](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52516130424).
+  [Signed Debian overlay run 53015641196](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) published 101 binary package outputs. The index declares amd64/arm64, but only five `Architecture: all` packages have arm64 entries; compiled packages are amd64-only, so `sigmaos-base` cannot install on arm64. The served signatures verified; the full pinned-snapshot co-install remains open.
 
 ## Repository map
 
