@@ -5,7 +5,7 @@ Sovereign, modular operating system — two base tracks:
 - **Arch-derived** — stock Arch kernel/userspace, `pacman`/`libalpm`
   package authority, Hyprland live ISO (`SigmaOS-ISO` archiso profile).
 - **Debian-derived** — Debian trixie base via live-build, d-i preseed
-  installer, signed `trixie-sigmaos` apt overlay (`SigmaOS-pkgs-deb`).
+  installer, and the `trixie-sigmaos` apt overlay (`SigmaOS-pkgs-deb`).
 
 This repository is the **fleet connector/control plane**: the component
 registry (`COMPONENTS.toml`), consolidation maps, templates, and the
@@ -34,8 +34,10 @@ sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
 # credential-free d-i preseed (guided LVM, trixie mirror, xfce-desktop)
 ```
 
-Once installed, SigmaOS packages come from the signed `trixie-sigmaos`
-apt overlay — see "Debian edition readiness" below for its current state.
+Once installed, SigmaOS packages come from the live `trixie-sigmaos` apt
+overlay. A 2026-12-31 status update reports signing artifacts served from
+Pages, but no linked signature check for the expanded package set. See
+"Debian edition readiness" for the current evidence.
 
 ## Repository map
 
@@ -45,7 +47,7 @@ apt overlay — see "Debian edition readiness" below for its current state.
 | [SigmaOS-meta](https://github.com/AaryanSinghChauhan09/SigmaOS-meta) | Control plane: `COMPONENTS.toml` registry source of truth, `make verify` |
 | [SigmaOS-ISO](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO) | Archiso + Debian live-build profiles, installer payload/preseed, QEMU e2e, rolling releases |
 | [SigmaOS-repo](https://github.com/AaryanSinghChauhan09/SigmaOS-repo) | Signed `repo.sigmaos` pacman overlay (Arch track) |
-| [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | `trixie-sigmaos` reprepro overlay, metapackages, signed `InRelease` |
+| [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | `trixie-sigmaos` reprepro overlay, metapackages, and archive publication |
 | `SigmaOS-*` components | 4,428 modular components registered in `SigmaOS-meta/COMPONENTS.toml` |
 
 ## Debian edition readiness (release gates)
@@ -53,13 +55,17 @@ apt overlay — see "Debian edition readiness" below for its current state.
 Ordered like a Debian/Mint release checklist — each gate must be green
 before the Debian track is "ready to use":
 
-1. **Installer e2e green** — `SigmaOS-ISO` `debian-installer-e2e` QEMU job
-   (unattended d-i install → filesystem verify → installed-system boot).
-2. **Overlay repo live** — `SigmaOS-pkgs-deb` publishes `trixie-sigmaos` +
-   `-security` with GPG-signed `InRelease`, served over HTTPS and
+1. **Installer e2e green** — `SigmaOS-ISO` run
+   [`52775096006`](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006)
+   passed unattended install, first-boot package smoke, and `apt dist-upgrade`
+   on BIOS and UEFI.
+2. **Overlay repo live** — publish run `52801989403` deployed the expanded
+   index with 55 packages across 53 component repos. Its workflow installed
+   every built package before deployment; the index is served over HTTPS and
    referenced by `SIGMAOS_DEB_REPO_URL`.
-3. **GPG custody** — release/signing keys held by maintainers; reproducible
-   double-build SHA-256 match verified.
+3. **Expanded archive signature verification** — still open. The latest
+   linked successful signature check, run `52115057146` (2026-12-27), predates
+   the expanded package set; verify the expanded archive's `InRelease`.
 4. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
    lintian clean (changelog, conffiles, stripped binaries, copyright
    `License-Reference`). Fleet sweep done 2026-12.
