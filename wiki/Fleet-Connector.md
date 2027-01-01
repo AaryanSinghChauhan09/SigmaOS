@@ -71,7 +71,10 @@ before the Debian track is "ready to use":
    `Architecture: all`). The workflow apt-installed every built package
    before deployment; the served `InRelease` and `Release.gpg` verified
    with `gpg --verify` against `sigmaos-archive-keyring`, and
-   `sigmaos-base` installed cleanly on an arm64 trixie container.
+   `sigmaos-base` installed cleanly on an arm64 trixie container. This
+   confirms signature validity under the keyring; the keyring's trust must
+   be established through a separately authenticated channel. Offline
+   primary-key custody remains a separate audit item.
 3. **Pinned-snapshot co-install — PASSED (2026-12-31).** All 101 published
    `sigmaos-*` packages installed in a `debian:trixie-slim` container with
    the Debian archive pinned to snapshot `20261220T000000Z` (the ISO's
