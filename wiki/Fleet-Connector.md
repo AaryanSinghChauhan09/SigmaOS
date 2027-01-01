@@ -35,13 +35,14 @@ sha256sum -c sigmaos-debian-amd64.hybrid.iso.sha256
 ```
 
 Once installed, SigmaOS packages come from the live `trixie-sigmaos` apt
-overlay. Publish run
+overlay. Publish runs
 [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
-(2026-12-31) deployed 101 binary package outputs per architecture.
-Follow-up publish run [`53030437441`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441) (2026-12-31) cross-built every component for arm64 — the archive now serves the full 101-package set on both amd64 and arm64, and `sigmaos-base` installed cleanly on an arm64 trixie container. The
-workflow apt-installed every built package before deployment; the served
-`InRelease` and `Release.gpg` verified with `gpg --verify` against
-`sigmaos-archive-keyring`. A pinned-snapshot co-install of the full published set **passed 2026-12-31**: all 101 packages installed on trixie pinned to snapshot `20261220T000000Z` via the signed repo (see `SigmaOS-pkgs-deb/wiki/Regression-matrix.md`). See [Debian edition readiness](#debian-edition-readiness).
+and [`53030437441`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441)
+(2026-12-31) deployed all 101 package outputs on amd64 and arm64.
+`sigmaos-base` installed in an arm64 trixie container, and the full set
+passed a pinned-snapshot co-install. The served archive signatures were
+verified; see "Debian edition readiness" for scope and trust caveats.
+
 ## Repository map
 
 | Repository | Responsibility |
@@ -58,44 +59,41 @@ workflow apt-installed every built package before deployment; the served
 Ordered like a Debian/Mint release checklist — each gate must be green
 before the Debian track is "ready to use":
 
-
 1. **Installer e2e green** — `SigmaOS-ISO` run
    [`52775096006`](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006)
    passed unattended install, first-boot package smoke, and `apt dist-upgrade`
    on BIOS and UEFI.
-2. **Expanded signed overlay published** — `SigmaOS-pkgs-deb` runs
+2. **Expanded overlay published and install-checked** — publish runs
    [`53015641196`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196)
-   and [`53030437441`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441)
-   (2026-12-31) deployed the full 101-package set on **both amd64 and arm64**
-   (arm64 via `SIGMAOS_DEB_ARCH` cross-builds; `sigmaos-archive-keyring` is
-   `Architecture: all`). The workflow apt-installed every built package
-   before deployment; the served `InRelease` and `Release.gpg` verified
-   with `gpg --verify` against `sigmaos-archive-keyring`, and
-   `sigmaos-base` installed cleanly on an arm64 trixie container. This
-   confirms signature validity under the keyring; the keyring's trust must
-   be established through a separately authenticated channel. Offline
-   primary-key custody remains a separate audit item.
-3. **Pinned-snapshot co-install — PASSED (2026-12-31).** All 101 published
-   `sigmaos-*` packages installed in a `debian:trixie-slim` container with
-   the Debian archive pinned to snapshot `20261220T000000Z` (the ISO's
-   pin), via the signed `trixie-sigmaos` repo and shipped keyring —
-   `dpkg --audit`/`apt-get check` clean. See
-   `SigmaOS-pkgs-deb/wiki/Regression-matrix.md`.
-4. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
+   (amd64) and
+   [`53030437441`](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441)
+   (arm64 cross-build) deployed the full 101-package set per architecture;
+   the workflow apt-installed all built packages before deployment.
+   `sigmaos-base` install was verified on an arm64 trixie container.
+3. **Expanded archive signature verification** — the served `InRelease`
+   and `Release.gpg` verified locally with `gpg --verify` (GOODSIG/VALIDSIG)
+   against the `sigmaos-archive-keyring` deb shipped in the same archive
+   (signing key `5D84 C58B A312 2A43 7E37 D03A 88FE 92B1 F887 1302`),
+   2026-12-31. This confirms signature validity under that keyring; using a
+   keyring package from the same archive does not independently establish
+   trust in the signing key. Verify the fingerprint through a separately
+   authenticated channel. Offline primary-key custody audit remains open.
+4. **Pinned-snapshot co-install — PASSED (2026-12-31).** All 101 published
+   packages installed in a `debian:trixie-slim` container pinned to Debian
+   snapshot `20261220T000000Z`, via the signed repo and shipped keyring;
+   `dpkg --audit` and `apt-get check` were clean. See the
+   [package overlay regression matrix](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/blob/main/wiki/Regression-matrix.md).
+5. **Component `.deb` parity** — every `scripts/build-deb.sh` repo passes
    lintian clean (changelog, conffiles, stripped binaries, copyright
    `License-Reference`). Fleet sweep done 2026-12.
-5. **Upgrade path** — unattended install and `apt dist-upgrade` passed in
-   QEMU on BIOS and UEFI in run `52775096006`.
-6. **Signing-key custody** — archive signature verification is recorded;
-   offline primary-key custody still requires a separate audit, because a
-   valid signature does not prove what secret material CI stores.
+6. **Installed-system upgrade** — unattended install and `apt dist-upgrade`
+   passed in QEMU on BIOS and UEFI in run `52775096006`.
 
 Component roles: `SigmaOS-ISO` (live-build, d-i preseed, e2e) ·
 `SigmaOS-pkgs-deb` (reprepro overlay + metapackages) ·
 `SigmaOS-changelog` (`debian/changelog` emission) ·
 `SigmaOS-reprepro` (archive manager) · `SigmaOS-dpkg-*`/`SigmaOS-apt-*`
 (Debian tool parity, all `.deb`-packaged).
-
 
 ## For AI agents
 
