@@ -11,8 +11,7 @@ live image, d-i preseed installer). It is not a custom-kernel project.
   [ISO build workflow](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/workflows/build-iso.yml)
   or the [SigmaOS download page](https://aaryansinghchauhan09.github.io/Sigma/download.html).
   The Arch image is published as split parts; reassemble and check its
-  checksum using the steps in the [SigmaOS-ISO README](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/blob/main/README.md).
-  The GitHub Releases
+  checksum using the steps in [ISO Build](ISO-Build.md). The GitHub Releases
   page is not the rolling download entry point.
 - **Debian trixie ISO:** use the
   [`sigmaos-debian-rolling` release assets](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/releases/tag/sigmaos-debian-rolling);
@@ -23,7 +22,7 @@ live image, d-i preseed installer). It is not a custom-kernel project.
   green on **BIOS+UEFI** in [debian-installer-e2e run 52775096006](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52775096006).
   Arch full-install QEMU also passed on both firmwares in
   [installer-e2e run 52516130424](https://github.com/AaryanSinghChauhan09/SigmaOS-ISO/actions/runs/52516130424).
-  [Signed Debian overlay run 53015641196](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53015641196) published 101 binary package outputs. The index declares amd64/arm64, but only five `Architecture: all` packages have arm64 entries; compiled packages are amd64-only, so `sigmaos-base` cannot install on arm64. The served signatures verified; the full pinned-snapshot co-install remains open.
+  [Signed Debian overlay runs 53015641196 + 53030437441](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb/actions/runs/53030437441) published the full 101-package set on amd64 **and** arm64 (arm64 via cross-builds; `sigmaos-base` install verified on arm64 trixie). Signatures verified, and the pinned-snapshot co-install of all 101 packages **passed** on snapshot `20261220T000000Z`.
 
 ## Repository map
 
@@ -49,6 +48,7 @@ Distro-inspiration roadmap: [Future Plan — Linux & BSD Parity](Future-Plan-Lin
 - [5-Layer OS Architecture & Repo Mapping](OS-Layer-Architecture-Mapping.md) — `/boot`, `/kernel`, `/lib`, `/user`, `/build` mapping across the SigmaOS fleet
 - [SigmaOS 1.0 Product Integration & 90-Day Roadmap](SigmaOS-1.0-Product-Integration-Roadmap.md) — hardware certification, unified installer/recovery, package coherence, and fleet consolidation
 - [Fleet Status](Fleet-Status.md) · [Fleet Connector & Control Plane](Fleet-Connector.md) — fleet evidence, repo roles, and current release gates
+- [Consolidation Guide](Consolidation-Plan.md) — dated inventory evidence and the safe repository migration process
 - [Debian Edition & Packaging Guide](Debian-Edition-And-Packaging-Guide.md) · [Debian Edition Parity Checklist](Debian-Edition-Parity-Checklist.md)
 - [Debian & Derivatives Gap Analysis](Debian-And-Derivatives-Gap-Analysis.md) — `audit_debian_derivative_parity.py` (`206/206` passing, `0` failed) & `219/219` checked-out Rust suites passing `cargo test --offline`
 - [Mint 27 Parity & Gaps](Mint-27-Parity-And-Gaps.md) · [Pop!_OS Parity & Gaps](Pop-OS-Parity-And-Gaps.md) · [Remaining Work](REMAINING_WORK.md) · [Skills Registry](Skills-Registry.md)
