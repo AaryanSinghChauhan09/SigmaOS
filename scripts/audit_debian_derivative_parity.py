@@ -326,18 +326,28 @@ def check_iso_debian_profile(fleet_root: Path) -> list[CheckResult]:
         )
     )
 
+    pkgs_deb_dist = fleet_root / "SigmaOS-pkgs-deb" / "repo" / "conf" / "distributions.in"
+    pkgs_deb_pkgs = fleet_root / "SigmaOS-pkgs-deb" / "packages"
     pkgs_overlay = fleet_root / "SigmaOS-pkgs" / "debian" / "sigmaos-meta" / "debian" / "control"
     pkgs_dist = fleet_root / "SigmaOS-pkgs" / "debian" / "conf" / "distributions"
-    overlay_ok = (
+    overlay_deb_ok = (
+        pkgs_deb_dist.is_file()
+        and pkgs_deb_pkgs.is_dir()
+        and "Codename: trixie-sigmaos" in pkgs_deb_dist.read_text(encoding="utf-8", errors="ignore")
+    )
+    overlay_legacy_ok = (
         pkgs_overlay.is_file()
         and pkgs_dist.is_file()
         and "Codename: trixie-sigmaos" in pkgs_dist.read_text(encoding="utf-8", errors="ignore")
     )
+    overlay_ok = overlay_deb_ok or overlay_legacy_ok
     results.append(
         CheckResult(
-            "SigmaOS-pkgs ships trixie-sigmaos deb overlay",
+            "SigmaOS-pkgs-deb ships trixie-sigmaos deb overlay",
             overlay_ok,
-            "debian/sigmaos-meta + conf/distributions" if overlay_ok else "missing trixie-sigmaos overlay",
+            "SigmaOS-pkgs-deb/repo/conf/distributions.in + packages/" if overlay_deb_ok else (
+                "SigmaOS-pkgs/debian/sigmaos-meta + conf/distributions" if overlay_legacy_ok else "missing trixie-sigmaos overlay"
+            ),
         )
     )
     return results
