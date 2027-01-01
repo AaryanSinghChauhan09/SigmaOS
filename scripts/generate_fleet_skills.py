@@ -522,6 +522,11 @@ def render_supplementary_skills(
         "- **`apt-listchanges`/`apt-listbugs` upgrade-review discipline:** user-visible behavior changes must be summarized in `CHANGELOG.md`/`NEWS` before release, matching Debian's changelog-driven upgrade review flow.",
         "- **`debdiff`/`dpkg-vendor` point-release review:** when tracking an upstream reference, diff point releases and record intentional deviations; silent drift is a defect.",
         "- **`debhelper` compat-level pinning:** build/packaging glue must declare an explicit compat level and use only the `dh_*` sequence commands appropriate to it — no implicit latest-compat assumptions.",
+        "- **`dpkg-architecture` multiarch discipline:** parameterize host/build/target triplets (`x86_64-linux-gnu`, `aarch64-linux-gnu`) and install paths (`/usr/lib/<triplet>`) cleanly instead of hardcoding `amd64` or `/usr/lib64`.",
+        "- **`policy-rc.d` & `deb-systemd-helper` init-freedom:** decouple service enablement/policy from PID-1 mechanism; honor `policy-rc.d` and support `systemd`, `OpenRC`, `runit`, and `s6` contracts.",
+        "- **`dpkg-trigger` deferred hook batching:** coalesce repeated post-install updates (icon caches, MIME DB, initramfs, ldconfig) into idempotent triggers rather than running N times per transaction.",
+        "- **`apt-pinning` & `needrestart` upgrade safety:** honor explicit suite/pocket priorities (`trixie` vs `trixie-sigmaos`) and signal reboot-required / service-restart state atomically after upgrades.",
+        "- **`debsums` & `dpkg-statoverride` integrity:** verify installed file checksums and preserve explicit admin permission overrides across upgrades.",
         "",
         "## 3. Packaging, FHS & Identity Rules",
         "",
@@ -542,6 +547,10 @@ def render_supplementary_skills(
         "- **Defensive programming:** validate all external input; assume malformed data, missing files, and hostile paths.",
         "- **Reproducibility:** deterministic output for identical input + `SOURCE_DATE_EPOCH`; no wall-clock or hashmap-order leakage.",
         "- **SemVer discipline:** `COMPONENT.toml` version moves only on contract-visible change; document breaking changes.",
+        "- **GRASP & Coupling:** assign responsibilities to the Information Expert/Creator/Controller; enforce Low Coupling, High Cohesion, and Law of Demeter (no train-wreck chaining across internals).",
+        "- **Mechanism vs. Policy & CQS:** separate mechanism (execution/I/O) from policy (config/rules), and keep Queries side-effect-free (CQS/CQRS).",
+        "- **Systems & Power of Ten:** bound all loops, queues, and allocations; check every return value; prefer Zero-Copy slicing, Locality of Reference, Mechanical Sympathy, and Priority Inversion Avoidance.",
+        "- **Evolution & Simplicity:** apply Gall's Law (grow complex systems from working simple ones), Rule of Three (extract on 3rd duplication), and Composition over Configuration.",
         "",
     ])
 
