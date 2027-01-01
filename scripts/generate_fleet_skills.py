@@ -563,6 +563,7 @@ def render_supplementary_skills(
         "## 2. Test Design Standards (AAA + FIRST)",
         "",
         "- Structure every test with explicit **Arrange / Act / Assert** phases and keep tests Fast, Isolated, Repeatable, Self-validating, and Timely (offline, no network).",
+        "- **Temp-fixture isolation:** tests run in parallel threads sharing one process — every filesystem fixture must get a unique path per test (test-name arg, atomic counter, or timestamp), never a shared `temp_dir()/name-{pid}` path; shared pid-only dirs race and flake only on faster CI runners.",
         "- Test both happy paths and negative/failure paths: malformed inputs, invalid CLI flags, missing files, permission errors, and boundary values.",
         "- Never add `todo!()`, `unimplemented!()`, or placeholder assertions; every check must execute real implementation code.",
         "",
