@@ -222,6 +222,8 @@ or unredacted sensitive logs here.
   dependency before full identity cutover.
 - **Pending:** `SigmaOS-pinky` local-only (GitHub repo-creation quota);
   retry loop running. Per-component GitHub Wikis are enabled but
-  `.wiki.git` materializes only after the Wiki tab is opened in the web
-  UI — no API workaround; `scripts/wiki_push.sh` skips unmaterialised
-  wikis cleanly.
+  `.wiki.git` materialises on first page creation; resolved 2026-12-31 —
+  `SigmaOS-meta/scripts/wiki_materialize.py` replays the `/wiki/_new`
+  form headlessly (session cookie), ~340 wikis materialised, and
+  `scripts/wiki_sync.sh` mirrors each repo's staging `wiki/*.md` to its
+  GitHub wiki (312 pushed; archived repos excepted).
