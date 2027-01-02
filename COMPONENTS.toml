@@ -51589,3 +51589,30 @@ depends_on = []
 provides = ["bison", "yacc", "sigmaos-bison"]
 note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+[[component]]
+name = "SigmaOS-flex"
+description = "Fast lexical analyzer generator (lex/flex) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-flex"
+engine = "flex"
+category = "Developer Tools"
+language = "rust"
+inspirations = "flex (GNU/BSD)"
+visibility = "public"
+depends_on = []
+provides = ["flex", "lex", "sigmaos-flex"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-e2fsprogs"
+description = "ext2/ext3/ext4 filesystem superblock inspector and mkfs/fsck planner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-e2fsprogs"
+engine = "e2fsprogs"
+category = "System Utilities"
+language = "rust"
+inspirations = "e2fsprogs (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["e2fsprogs", "mkfs.ext4", "fsck.ext4", "tune2fs", "sigmaos-e2fsprogs"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"

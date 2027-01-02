@@ -3355,3 +3355,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["bison", "yacc", "sigmaos-bison"]
+
+[[component]]
+name = "SigmaOS-flex"
+description = "Fast lexical analyzer generator (lex/flex) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-flex.git"
+engine = "flex"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["flex", "lex", "sigmaos-flex"]
+
+[[component]]
+name = "SigmaOS-e2fsprogs"
+description = "ext2/ext3/ext4 filesystem superblock inspector and mkfs/fsck planner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-e2fsprogs.git"
+engine = "e2fsprogs"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["e2fsprogs", "mkfs.ext4", "fsck.ext4", "tune2fs", "sigmaos-e2fsprogs"]
