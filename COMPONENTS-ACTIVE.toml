@@ -3379,3 +3379,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["e2fsprogs", "mkfs.ext4", "fsck.ext4", "tune2fs", "sigmaos-e2fsprogs"]
+
+[[component]]
+name = "SigmaOS-sudo"
+description = "Fail-closed privilege escalation policy evaluator and sudoers validator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sudo.git"
+engine = "sudo"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sudo", "sudoers", "sigmaos-sudo"]
+
+[[component]]
+name = "SigmaOS-shadow"
+description = "Local user/group/shadow account database validator and manager for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-shadow.git"
+engine = "shadow"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["shadow", "useradd", "passwd", "sigmaos-shadow"]

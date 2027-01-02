@@ -51616,3 +51616,30 @@ depends_on = []
 provides = ["e2fsprogs", "mkfs.ext4", "fsck.ext4", "tune2fs", "sigmaos-e2fsprogs"]
 note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+[[component]]
+name = "SigmaOS-sudo"
+description = "Fail-closed privilege escalation policy evaluator and sudoers validator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sudo"
+engine = "sudo"
+category = "Security"
+language = "rust"
+inspirations = "sudo"
+visibility = "public"
+depends_on = []
+provides = ["sudo", "sudoers", "sigmaos-sudo"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-shadow"
+description = "Local user/group/shadow account database validator and manager for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-shadow"
+engine = "shadow"
+category = "Security"
+language = "rust"
+inspirations = "shadow-utils (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["shadow", "useradd", "passwd", "sigmaos-shadow"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
