@@ -3979,3 +3979,99 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["glibc"]
 provides = ["findutils", "find", "xargs", "sigmaos-find"]
+
+[[component]]
+name = "SigmaOS-ca-certificates"
+description = "SigmaOS pure-Rust X.509 CA trust store validator and bundle updater"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ca-certificates.git"
+engine = "ca-certificates"
+category = "Security & Auth"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["openssl"]
+provides = ["ca-certificates", "update-ca-certificates", "sigmaos-ca-certificates"]
+
+[[component]]
+name = "SigmaOS-locales"
+description = "SigmaOS pure-Rust locale.gen parser, UTF-8 locale validator, and generator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-locales.git"
+engine = "locales"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc"]
+provides = ["locales", "locale-gen", "sigmaos-locales"]
+
+[[component]]
+name = "SigmaOS-tzdata"
+description = "SigmaOS pure-Rust timezone database validator and TZif header inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tzdata.git"
+engine = "tzdata"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc"]
+provides = ["tzdata", "tzselect", "sigmaos-tzdata"]
+
+[[component]]
+name = "SigmaOS-snapper"
+description = "SigmaOS pure-Rust Btrfs snapshot lifecycle and pre/post-apt rollback planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-snapper.git"
+engine = "snapper"
+category = "Backup"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["btrfs-progs", "apt"]
+provides = ["snapper", "sigmaos-snapper"]
+
+[[component]]
+name = "SigmaOS-tuned"
+description = "SigmaOS pure-Rust dynamic CPU, I/O, and sysctl performance profile daemon"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tuned.git"
+engine = "tuned"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["systemd", "procps"]
+provides = ["tuned", "tuned-adm", "sigmaos-tuned"]
+
+[[component]]
+name = "SigmaOS-wireplumber"
+description = "SigmaOS pure-Rust PipeWire session and audio/video policy manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wireplumber.git"
+engine = "wireplumber"
+category = "Multimedia"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["pipewire", "dbus"]
+provides = ["wireplumber", "wpctl", "sigmaos-wireplumber"]
+
+[[component]]
+name = "SigmaOS-cryptsetup"
+description = "SigmaOS pure-Rust LUKS2 header inspector and /etc/crypttab validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cryptsetup.git"
+engine = "cryptsetup"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["openssl", "lvm2"]
+provides = ["cryptsetup", "luks2", "sigmaos-cryptsetup"]
+
+[[component]]
+name = "SigmaOS-lvm2"
+description = "SigmaOS pure-Rust LVM2 physical/volume-group/logical-volume layout planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lvm2.git"
+engine = "lvm2"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["e2fsprogs"]
+provides = ["lvm2", "lvcreate", "vgdisplay", "sigmaos-lvm2"]

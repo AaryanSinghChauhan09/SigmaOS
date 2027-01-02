@@ -51680,3 +51680,48 @@ engine = "gtk"
 category = "Desktop & GUI"
 language = "rust"
 status = "Implemented"
+
+[[component]]
+name = "SigmaOS-ca-certificates"
+description = "SigmaOS pure-Rust X.509 CA trust store validator and bundle updater"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ca-certificates"
+engine = "ca-certificates"
+category = "Security & Auth"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-locales"
+description = "SigmaOS pure-Rust locale.gen parser, UTF-8 locale validator, and generator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-locales"
+engine = "locales"
+category = "System Utilities"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-tzdata"
+description = "SigmaOS pure-Rust timezone database validator and TZif header inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tzdata"
+engine = "tzdata"
+category = "System Utilities"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-cryptsetup"
+description = "SigmaOS pure-Rust LUKS2 header inspector and /etc/crypttab validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cryptsetup"
+engine = "cryptsetup"
+category = "Storage"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-lvm2"
+description = "SigmaOS pure-Rust LVM2 physical/volume-group/logical-volume layout planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lvm2"
+engine = "lvm2"
+category = "Storage"
+language = "rust"
+status = "Implemented"
