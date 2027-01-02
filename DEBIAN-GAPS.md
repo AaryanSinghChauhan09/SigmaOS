@@ -5,9 +5,6 @@
 
 ## Current Debian-Track Readiness Snapshot
 
-- **`.deb` Builder (`scripts/build-deb.sh` / `debian/control`):** Missing
-- **Registered in `SigmaOS-pkgs-deb` (`trixie-sigmaos`):** No
-- **`debian/` Packaging Metadata:** Missing
 - **Tests (`tests/` or inline):** Present
 - **CI Workflows (`.github/workflows/`):** Present
 - **Wiki Staging (`wiki/Home.md`):** Present
@@ -17,8 +14,6 @@
 
 ## Gaps to Fill for Full Debian Distribution Parity
 
-- [ ] **Debian `.deb` builder missing:** Add `scripts/build-deb.sh` (or `debian/control` + `debian/rules`) with `Architecture`, `Depends`, `Description`, `conffiles`, `changelog.Debian.gz`, DEP-5 `copyright`, and compressed manpage(s).
-- [ ] **Missing `debian/` metadata:** Add `debian/changelog` and DEP-5 `debian/copyright` for reproducible `.deb` packaging.
 - [ ] **Clean-room `piuparts` & `autopkgtest` (DEP-8):** Verify install -> upgrade -> purge lifecycle in a clean `debian:trixie` chroot (`piuparts`) and add `debian/tests/control` smoke tests.
 - [ ] **Reproducible build & multiarch parity:** Verify deterministic output with pinned `SOURCE_DATE_EPOCH` and cross-build parity for both `amd64` and `arm64`.
 - [ ] **Changelog missing:** Add `CHANGELOG.md` / `debian/changelog` tracking user-visible changes.

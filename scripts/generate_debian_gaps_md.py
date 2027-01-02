@@ -75,12 +75,17 @@ def inspect_repo(repo_dir: Path, packaged_repos: set[str]) -> str:
     depends = contract.get("depends_on") or []
 
     rust = inspect_rust(repo_dir)
+    is_infra = name in ("SigmaOS", "SigmaOS-meta", "SigmaOS-ISO", "SigmaOS-pkgs-deb")
     has_build_deb = (repo_dir / "scripts" / "build-deb.sh").is_file() or (
         repo_dir / "debian" / "control"
     ).is_file()
     in_overlay = name in packaged_repos
     has_debian_dir = (repo_dir / "debian").is_dir()
-    has_tests_dir = (repo_dir / "tests").is_dir() and any((repo_dir / "tests").iterdir())
+    has_tests_dir = (
+        (repo_dir / "tests").is_dir() and any((repo_dir / "tests").iterdir())
+    ) or (
+        name == "SigmaOS-ISO" and (repo_dir / "scripts" / "ci").is_dir()
+    )
     has_ci = (repo_dir / ".github" / "workflows").is_dir() and any(
         (repo_dir / ".github" / "workflows").glob("*.yml")
     )
@@ -94,19 +99,20 @@ def inspect_repo(repo_dir: Path, packaged_repos: set[str]) -> str:
 
     gaps: list[str] = []
 
-    # 1. Packaging & APT overlay gaps
-    if not has_build_deb:
-        gaps.append(
-            "- [ ] **Debian `.deb` builder missing:** Add `scripts/build-deb.sh` (or `debian/control` + `debian/rules`) with `Architecture`, `Depends`, `Description`, `conffiles`, `changelog.Debian.gz`, DEP-5 `copyright`, and compressed manpage(s)."
-        )
-    if not in_overlay and name not in ("SigmaOS", "SigmaOS-meta", "SigmaOS-ISO", "SigmaOS-pkgs-deb"):
-        gaps.append(
-            "- [ ] **Not registered in `trixie-sigmaos` APT overlay:** Register this component in `SigmaOS-pkgs-deb/tests/components.list` so it is built, lintian-checked, and published to `trixie-sigmaos`."
-        )
-    if not has_debian_dir:
-        gaps.append(
-            "- [ ] **Missing `debian/` metadata:** Add `debian/changelog` and DEP-5 `debian/copyright` for reproducible `.deb` packaging."
-        )
+    # 1. Packaging & APT overlay gaps (for component packages, not infra/umbrella repos)
+    if not is_infra:
+        if not has_build_deb:
+            gaps.append(
+                "- [ ] **Debian `.deb` builder missing:** Add `scripts/build-deb.sh` (or `debian/control` + `debian/rules`) with `Architecture`, `Depends`, `Description`, `conffiles`, `changelog.Debian.gz`, DEP-5 `copyright`, and compressed manpage(s)."
+            )
+        if not in_overlay:
+            gaps.append(
+                "- [ ] **Not registered in `trixie-sigmaos` APT overlay:** Register this component in `SigmaOS-pkgs-deb/tests/components.list` so it is built, lintian-checked, and published to `trixie-sigmaos`."
+            )
+        if not has_debian_dir:
+            gaps.append(
+                "- [ ] **Missing `debian/` metadata:** Add `debian/changelog` and DEP-5 `debian/copyright` for reproducible `.deb` packaging."
+            )
 
     # 2. Memory safety & test coverage gaps
     if rust["is_rust"]:
@@ -118,7 +124,7 @@ def inspect_repo(repo_dir: Path, packaged_repos: set[str]) -> str:
             gaps.append(
                 "- [ ] **Enforce `#![forbid(unsafe_code)]`:** Add `#![forbid(unsafe_code)]` to `src/lib.rs` and `src/main.rs`."
             )
-        if not rust["has_tests"]:
+        if not rust["has_tests"] and not has_tests_dir:
             gaps.append(
                 "- [ ] **Add AAA unit & integration tests:** Add `tests/*.rs` CLI/library tests covering normal paths, boundary values, and deterministic failure paths."
             )
@@ -180,9 +186,14 @@ def inspect_repo(repo_dir: Path, packaged_repos: set[str]) -> str:
         "",
         "## Current Debian-Track Readiness Snapshot",
         "",
-        f"- **`.deb` Builder (`scripts/build-deb.sh` / `debian/control`):** {'Present' if has_build_deb else 'Missing'}",
-        f"- **Registered in `SigmaOS-pkgs-deb` (`trixie-sigmaos`):** {'Yes' if in_overlay else 'No'}",
-        f"- **`debian/` Packaging Metadata:** {'Present' if has_debian_dir else 'Missing'}",
+    ]
+    if not is_infra:
+        lines += [
+            f"- **`.deb` Builder (`scripts/build-deb.sh` / `debian/control`):** {'Present' if has_build_deb else 'Missing'}",
+            f"- **Registered in `SigmaOS-pkgs-deb` (`trixie-sigmaos`):** {'Yes' if in_overlay else 'No'}",
+            f"- **`debian/` Packaging Metadata:** {'Present' if has_debian_dir else 'Missing'}",
+        ]
+    lines += [
         f"- **Tests (`tests/` or inline):** {'Present' if (rust.get('has_tests') or has_tests_dir) else 'Missing'}",
         f"- **CI Workflows (`.github/workflows/`):** {'Present' if has_ci else 'Missing'}",
         f"- **Wiki Staging (`wiki/Home.md`):** {'Present' if has_wiki else 'Missing'}",
