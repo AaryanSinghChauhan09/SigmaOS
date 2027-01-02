@@ -754,10 +754,11 @@ def main() -> int:
     parser.add_argument("--force", action="store_true", help="Overwrite existing SKILL.md for targeted repos")
     parser.add_argument("--force-supp", action="store_true", help="Overwrite only the supplementary (parity/testing/docs) skills, preserving curated maintenance skills")
     parser.add_argument("--limit", type=int, default=0)
+    parser.add_argument("--fleet-dir", type=Path, default=None)
     parser.add_argument("repos", nargs="*")
     args = parser.parse_args()
 
-    fleet = Path(__file__).resolve().parents[2]
+    fleet = args.fleet_dir if args.fleet_dir is not None else Path(__file__).resolve().parents[2]
     if args.repos:
         targets = [fleet / r for r in args.repos if (fleet / r / ".git").exists()]
     else:
