@@ -51725,3 +51725,66 @@ engine = "lvm2"
 category = "Storage"
 language = "rust"
 status = "Implemented"
+
+[[component]]
+name = "SigmaOS-rsyslog"
+description = "SigmaOS pure-Rust RFC 3164/5424 syslog router and rsyslog.conf validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rsyslog"
+engine = "rsyslog"
+category = "System Services"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-systemd-resolved"
+description = "SigmaOS pure-Rust stub DNS resolver, DNSSEC/DoT policy, and resolved.conf validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-systemd-resolved"
+engine = "systemd-resolved"
+category = "Networking"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-console-setup"
+description = "SigmaOS pure-Rust console font, XKB keymap, and /etc/default/console-setup manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-console-setup"
+engine = "console-setup"
+category = "System Utilities"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-cups"
+description = "SigmaOS pure-Rust IPP print queue, printer URI validator, and job spooler"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cups"
+engine = "cups"
+category = "System Services"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-udisks"
+description = "SigmaOS pure-Rust removable block device mount policy and partition inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-udisks"
+engine = "udisks"
+category = "Storage"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-squashfs-tools"
+description = "SigmaOS pure-Rust SquashFS superblock inspector and reproducible image planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-squashfs-tools"
+engine = "squashfs-tools"
+category = "Storage"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-xorriso"
+description = "SigmaOS pure-Rust ISO-9660 / El Torito UEFI+BIOS hybrid ISO layout planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xorriso"
+engine = "xorriso"
+category = "Boot & ISO"
+language = "rust"
+status = "Implemented"

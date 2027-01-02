@@ -4075,3 +4075,123 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["e2fsprogs"]
 provides = ["lvm2", "lvcreate", "vgdisplay", "sigmaos-lvm2"]
+
+[[component]]
+name = "SigmaOS-rsyslog"
+description = "SigmaOS pure-Rust RFC 3164/5424 syslog router and rsyslog.conf validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-rsyslog.git"
+engine = "rsyslog"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["systemd", "sysklogd"]
+provides = ["rsyslog", "rsyslogd", "sigmaos-rsyslog"]
+
+[[component]]
+name = "SigmaOS-systemd-resolved"
+description = "SigmaOS pure-Rust stub DNS resolver, DNSSEC/DoT policy, and resolved.conf validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-systemd-resolved.git"
+engine = "systemd-resolved"
+category = "Networking"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["systemd", "dbus"]
+provides = ["systemd-resolved", "resolvectl", "sigmaos-resolved"]
+
+[[component]]
+name = "SigmaOS-console-setup"
+description = "SigmaOS pure-Rust console font, XKB keymap, and /etc/default/console-setup manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-console-setup.git"
+engine = "console-setup"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["kbd", "locales"]
+provides = ["console-setup", "setupcon", "sigmaos-console-setup"]
+
+[[component]]
+name = "SigmaOS-cups"
+description = "SigmaOS pure-Rust IPP print queue, printer URI validator, and job spooler"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cups.git"
+engine = "cups"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "openssl"]
+provides = ["cups", "cupsd", "lp", "sigmaos-cups"]
+
+[[component]]
+name = "SigmaOS-bluez"
+description = "SigmaOS pure-Rust Bluetooth HCI adapter, BD_ADDR validator, and pairing policy manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bluez.git"
+engine = "bluez"
+category = "Drivers & Hardware"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "wireplumber"]
+provides = ["bluez", "bluetoothctl", "sigmaos-bluez"]
+
+[[component]]
+name = "SigmaOS-udisks"
+description = "SigmaOS pure-Rust removable block device mount policy and partition inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-udisks.git"
+engine = "udisks"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "util-linux"]
+provides = ["udisks", "udisksctl", "sigmaos-udisks"]
+
+[[component]]
+name = "SigmaOS-xdg-desktop-portal"
+description = "SigmaOS pure-Rust sandboxed desktop portal permission and backend router"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xdg-desktop-portal.git"
+engine = "xdg-desktop-portal"
+category = "Desktop"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "wayland", "pipewire"]
+provides = ["xdg-desktop-portal", "sigmaos-portal"]
+
+[[component]]
+name = "SigmaOS-squashfs-tools"
+description = "SigmaOS pure-Rust SquashFS superblock inspector and reproducible image planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-squashfs-tools.git"
+engine = "squashfs-tools"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["zstd", "xz", "lz4"]
+provides = ["squashfs-tools", "mksquashfs", "unsquashfs", "sigmaos-mksquashfs"]
+
+[[component]]
+name = "SigmaOS-xorriso"
+description = "SigmaOS pure-Rust ISO-9660 / El Torito UEFI+BIOS hybrid ISO layout planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xorriso.git"
+engine = "xorriso"
+category = "Boot & ISO"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["grub", "squashfs-tools"]
+provides = ["xorriso", "genisoimage", "mkisofs", "sigmaos-xorriso"]
+
+[[component]]
+name = "SigmaOS-podman"
+description = "SigmaOS pure-Rust rootless OCI container runtime and Containerfile planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-podman.git"
+engine = "podman"
+category = "Virtualization"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["libcap", "nftables"]
+provides = ["podman", "oci-runtime", "sigmaos-podman"]
