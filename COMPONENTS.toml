@@ -51535,3 +51535,30 @@ depends_on = []
 provides = ["iana-etc", "services-db", "sigmaos-iana-etc"]
 note = "Implemented and published on GitHub with 6 offline tests."
 status = "implemented"
+[[component]]
+name = "SigmaOS-kmod"
+description = "Linux kernel module (.ko) inspection, dependency, and load planner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kmod"
+engine = "kmod"
+category = "Kernel"
+language = "rust"
+inspirations = "kmod (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["kmod", "modprobe", "lsmod", "sigmaos-kmod"]
+note = "Implemented locally with 6 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-nftables"
+description = "Declarative nftables packet-filtering ruleset compiler and validator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-nftables"
+engine = "nftables"
+category = "Security"
+language = "rust"
+inspirations = "nftables (netfilter)"
+visibility = "public"
+depends_on = []
+provides = ["nftables", "nft", "sigmaos-nftables"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"

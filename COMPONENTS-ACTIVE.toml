@@ -3307,3 +3307,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["iana-etc", "services-db", "sigmaos-iana-etc"]
+
+[[component]]
+name = "SigmaOS-kmod"
+description = "Linux kernel module (.ko) inspection, dependency, and load planner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kmod.git"
+engine = "kmod"
+category = "Kernel"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["kmod", "modprobe", "lsmod", "sigmaos-kmod"]
+
+[[component]]
+name = "SigmaOS-nftables"
+description = "Declarative nftables packet-filtering ruleset compiler and validator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-nftables.git"
+engine = "nftables"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["nftables", "nft", "sigmaos-nftables"]
