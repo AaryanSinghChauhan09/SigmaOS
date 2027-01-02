@@ -34,11 +34,11 @@ live image, d-i preseed installer). It is not a custom-kernel project.
 | [SigmaOS-repo](https://github.com/AaryanSinghChauhan09/SigmaOS-repo) · [SigmaOS-pkgs-deb](https://github.com/AaryanSinghChauhan09/SigmaOS-pkgs-deb) | Arch pacman overlay · Debian APT overlay |
 | `SigmaOS-*` components | Individually maintained tools, libraries, desktops, themes, and packaging components; registry membership does not imply publication |
 
-Fleet registry: `SigmaOS-meta/COMPONENTS.toml` (4,428 declarations across
-4,428 distinct components in the current local registry; each has a generated page in
+Fleet registry: `SigmaOS/COMPONENTS.toml` (4,450 declarations across
+4,444 distinct components in the current local registry; each has a generated page in
 [Components](Components.md)).
-Distro-inspiration roadmap: [Future Plan — Linux & BSD Parity](Future-Plan-Linux-and-BSD-Parity.md)
-(Arch / Debian / Mint / NixOS / *BSD → SigmaOS actions).
+Distro-inspiration roadmaps: [Future Plan — Linux & BSD Parity](Future-Plan-Linux-and-BSD-Parity.md) ·
+[LFS & Core Linux / GNU Stack Plan](LFS-Core-Linux-GNU-Stack-Plan.md).
 
 ## Documentation
 
