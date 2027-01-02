@@ -3199,3 +3199,75 @@ visibility = "public"
 depends_on = []
 provides = ["sigmaos-fstrim", "fstrim", "fs-trim"]
 note = "Published to GitHub."
+
+[[component]]
+name = "SigmaOS-zram-generator"
+description = "Declarative compressed swap-in-RAM device generator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-zram-generator.git"
+engine = "zram-generator"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-system"]
+provides = ["zram-swap", "sigmaos-zram-generator"]
+
+[[component]]
+name = "SigmaOS-firewalld"
+description = "Dynamic zone-based firewall compiler over nftables for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-firewalld.git"
+engine = "firewalld"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-kernel"]
+provides = ["zone-firewall", "sigmaos-firewalld"]
+
+[[component]]
+name = "SigmaOS-iproute2"
+description = "Network interface, routing, and socket inspection utility suite for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-iproute2.git"
+engine = "iproute2"
+category = "Network"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-kernel"]
+provides = ["iproute2", "ip", "ss", "tc"]
+
+[[component]]
+name = "SigmaOS-btrfs-progs"
+description = "Btrfs subvolume, snapshot, and filesystem diagnostics suite for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-btrfs-progs.git"
+engine = "btrfs-progs"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["SigmaOS-kernel"]
+provides = ["btrfs-progs", "btrfs"]
+
+[[component]]
+name = "SigmaOS-gawk"
+description = "Pattern-scanning and field-processing language CLI for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gawk.git"
+engine = "gawk"
+category = "Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["gawk", "awk", "sigmaos-gawk"]
+
+[[component]]
+name = "SigmaOS-tar"
+description = "Safe tape archive creator, lister, and extractor for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tar.git"
+engine = "tar"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["tar", "sigmaos-tar"]
