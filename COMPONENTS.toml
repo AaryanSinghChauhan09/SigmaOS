@@ -51643,3 +51643,30 @@ depends_on = []
 provides = ["shadow", "useradd", "passwd", "sigmaos-shadow"]
 note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+[[component]]
+name = "SigmaOS-util-linux"
+description = "Essential Linux block, mount, and fstab utilities (lsblk/findmnt/mount planner) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-util-linux"
+engine = "util-linux"
+category = "System Utilities"
+language = "rust"
+inspirations = "util-linux (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["util-linux", "findmnt", "mount", "sigmaos-util-linux"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-sysklogd"
+description = "System and kernel log router, RFC 3164/5424 parser, and logrotate planner for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sysklogd"
+engine = "sysklogd"
+category = "System Services"
+language = "rust"
+inspirations = "sysklogd (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["sysklogd", "syslogd", "klogd", "sigmaos-sysklogd"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
