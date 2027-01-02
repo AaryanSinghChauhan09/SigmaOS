@@ -3331,3 +3331,27 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["nftables", "nft", "sigmaos-nftables"]
+
+[[component]]
+name = "SigmaOS-procps"
+description = "Process, memory, and sysctl inspection utilities (procps-ng) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-procps.git"
+engine = "procps"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["procps", "ps", "free", "sysctl", "sigmaos-procps"]
+
+[[component]]
+name = "SigmaOS-bison"
+description = "LALR/BNF grammar parser and table generator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bison.git"
+engine = "bison"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["bison", "yacc", "sigmaos-bison"]

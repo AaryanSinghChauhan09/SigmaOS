@@ -51562,3 +51562,30 @@ depends_on = []
 provides = ["nftables", "nft", "sigmaos-nftables"]
 note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+[[component]]
+name = "SigmaOS-procps"
+description = "Process, memory, and sysctl inspection utilities (procps-ng) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-procps"
+engine = "procps"
+category = "System Utilities"
+language = "rust"
+inspirations = "procps-ng (Linux)"
+visibility = "public"
+depends_on = []
+provides = ["procps", "ps", "free", "sysctl", "sigmaos-procps"]
+note = "Implemented locally with 6 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-bison"
+description = "LALR/BNF grammar parser and table generator for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bison"
+engine = "bison"
+category = "Developer Tools"
+language = "rust"
+inspirations = "bison (GNU)"
+visibility = "public"
+depends_on = []
+provides = ["bison", "yacc", "sigmaos-bison"]
+note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
+status = "implemented"
