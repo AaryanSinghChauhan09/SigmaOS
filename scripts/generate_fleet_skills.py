@@ -215,21 +215,21 @@ def classify_domain(name: str, category: str, desc: str) -> DomainSpec:
     text = f"{name} {category} {desc}".lower()
     if _kw(text, ("iso", "installer", "preseed", "live-build", "mmdebstrap", "debootstrap", "calamares", "welcome", "mintstick", "mintlocale", "mint-drivers")):
         return DOMAINS["iso_installer"]
-    if _kw(text, ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev")):
+    if _kw(text, ("kernel", "boot", "grub", "refind", "limine", "initramfs", "mkinitcpio", "dracut", "acpi", "ucode", "firmware", "driver", "udev", "coreboot", "openfirmware", "kbd", "kmod", "bootscripts")):
         return DOMAINS["kernel_boot"]
     if _kw(text, ("apt", "dpkg", "pacman", "dnf", "zypper", "xbps", "emerge", "pkgsrc", "aur", "yay", "paru", "pkg", "rpm", "flatpak", "ostree", "package")):
         return DOMAINS["package_mgmt"]
-    if _kw(text, ("init", "systemd", "openrc", "runit", "s6", "daemon", "service", "cron", "timer")):
+    if _kw(text, ("init", "systemd", "openrc", "runit", "s6", "sysvinit", "daemon", "service", "cron", "timer")):
         return DOMAINS["init_services"]
-    if _kw(text, ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "ufw", "pf-", "sandbox", "seccomp", "landlock", "firejail", "bubblewrap")):
+    if _kw(text, ("security", "auth", "pam", "polkit", "keyring", "gpg", "ssh", "sudo", "shadow", "libxcrypt", "libcap", "openssl", "gnutls", "selinux", "apparmor", "secret", "crypt", "keepass", "firewall", "nftables", "iptables", "ufw", "pf-", "sandbox", "seccomp", "landlock", "firejail", "bubblewrap")):
         return DOMAINS["security_auth"]
     if _kw(text, ("office", "betteroffice", "genoffice", "ilovepdf", "craft", "bi-", "analytics", "notebook", "jupyter", "duckdb", "superset", "metabase", "grafana", "pwa", "web-suite", "browser", "email")):
         return DOMAINS["web_suite"]
-    if _kw(text, ("network", "dhcp", "dns", "wifi", "bluetooth", "http", "tls", "vpn", "wireguard", "socket", "ipc", "dbus")):
+    if _kw(text, ("network", "networkmanager", "systemd-networkd", "inetutils", "iproute2", "dhcp", "dns", "wifi", "bluetooth", "http", "curl", "tls", "vpn", "wireguard", "socket", "ipc", "dbus")):
         return DOMAINS["network_ipc"]
-    if _kw(text, ("btrfs", "zfs", "snapshot", "timeshift", "snapper", "storage", "disk", "fs", "mount", "lvm", "raid", "rsync", "backup")):
+    if _kw(text, ("btrfs", "zfs", "e2fsprogs", "attr", "acl", "snapshot", "timeshift", "snapper", "storage", "disk", "fs", "mount", "lvm", "raid", "rsync", "backup")):
         return DOMAINS["storage_fs"]
-    if _kw(text, ("desktop", "hyprland", "sway", "river", "wayland", "x11", "theme", "waybar", "greetd", "sddm", "plymouth", "font", "icon", "cursor", "gtk", "qt", "kvantum", "display", "ui")):
+    if _kw(text, ("desktop", "hyprland", "sway", "river", "wayland", "x11", "xorg", "mesa", "pipewire", "pulseaudio", "theme", "waybar", "greetd", "sddm", "plymouth", "font", "icon", "cursor", "gtk", "qt", "kvantum", "display", "ui")):
         return DOMAINS["desktop_ui"]
     if _kw(text, ("docker", "podman", "container", "qemu", "kvm", "vm", "wine", "proton", "bottles", "virtual", "wasm", "wasi", "sandbox")):
         return DOMAINS["containers_virt"]
@@ -691,7 +691,7 @@ def ensure_agents_md(repo: Path, skill_name: str, dry_run: bool) -> bool:
         content = agents_path.read_text(encoding="utf-8", errors="ignore")
         updated = content
         changed = False
-        if ".agents/skills/" not in updated:
+        if f".agents/skills/{skill_name}/SKILL.md" not in updated:
             sep = "" if updated.endswith("\n") else "\n"
             updated = f"{updated}{sep}\n## Repository Skill\n\n{directive}\n"
             changed = True
@@ -763,6 +763,7 @@ def main() -> int:
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true", help="Overwrite existing SKILL.md for targeted repos")
     parser.add_argument("--force-supp", action="store_true", help="Overwrite only the supplementary (parity/testing/docs) skills, preserving curated maintenance skills")
+    parser.add_argument("--upgrade-generic", action="store_true", help="Replace generic component-maintenance stubs with repo-tailored <repo>-maintenance/SKILL.md")
     parser.add_argument("--limit", type=int, default=0)
     parser.add_argument("--fleet-dir", type=Path, default=None)
     parser.add_argument("repos", nargs="*")
@@ -796,7 +797,11 @@ def main() -> int:
         domain = classify_domain(repo.name, category, desc)
         metrics = count_code_metrics(repo)
 
-        if existing_skills and not args.force:
+        is_generic_only = (
+            len(existing_skills) == 1
+            and existing_skills[0].parent.name == "component-maintenance"
+        )
+        if existing_skills and not args.force and not (args.upgrade_generic and is_generic_only):
             skills_preserved += 1
             skill_name = existing_skills[0].parent.name
         else:
@@ -805,6 +810,10 @@ def main() -> int:
             if not args.dry_run:
                 skill_dir.mkdir(parents=True, exist_ok=True)
                 (skill_dir / "SKILL.md").write_text(skill_md, encoding="utf-8")
+                if is_generic_only and skill_name != "component-maintenance":
+                    import shutil
+                    shutil.rmtree(repo / ".agents" / "skills" / "component-maintenance", ignore_errors=True)
+                    shutil.rmtree(repo / "skills" / "component-maintenance", ignore_errors=True)
             skills_created += 1
 
         for supp_name, supp_md in render_supplementary_skills(repo, meta, domain, metrics):
