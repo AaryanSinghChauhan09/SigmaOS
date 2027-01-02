@@ -114,7 +114,7 @@ init_repo_structure() {
     # Create Cargo.toml for Rust components
     cat > Cargo.toml << EOF
 [package]
-name = "$(echo $component_name | tr '[:upper:]' '[:lower:] | tr '-' '_')"
+name = "$(echo "$component_name" | tr '[:upper:]' '[:lower:]' | tr '-' '_')"
 version = "0.1.0"
 edition = "2021"
 authors = ["SigmaOS Team"]
