@@ -687,6 +687,7 @@ def ensure_agents_md(repo: Path, skill_name: str, dry_run: bool) -> bool:
     agents_path = repo / "AGENTS.md"
     directive = f"- Read `.agents/skills/{skill_name}/SKILL.md` before changing code, tests, manifests, or documentation."
     multi_directive = "- Also load `.agents/skills/sigmaos-debian-mint-parity/SKILL.md`, `.agents/skills/sigmaos-testing-and-verification/SKILL.md`, and `.agents/skills/sigmaos-docs-wiki-and-security/SKILL.md`."
+    global_directive = "- Global standards: `~/.agents/skills/sigmaos-opensource-feature-absorption/SKILL.md`, `~/.agents/skills/sigmaos-lightweight-debian-distro/SKILL.md`, and `~/.agents/skills/sigmaos-security-stability-audit/SKILL.md`."
     if agents_path.is_file():
         content = agents_path.read_text(encoding="utf-8", errors="ignore")
         updated = content
@@ -708,6 +709,7 @@ def ensure_agents_md(repo: Path, skill_name: str, dry_run: bool) -> bool:
                 f"# AGENTS — {repo.name}\n\n"
                 f"{directive}\n"
                 f"{multi_directive}\n"
+                f"{global_directive}\n"
                 "- Maintain `#![forbid(unsafe_code)]`, `GPL-3.0-or-later`, SigmaOS identity only, single `main` branch, and zero hardcoded secrets.\n"
                 "- Run `cargo fmt --check`, `cargo clippy -- -D warnings`, `cargo build`, and `cargo test` (or `bash -n` for shell scripts) before committing.\n",
                 encoding="utf-8",
