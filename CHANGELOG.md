@@ -7,6 +7,16 @@ component repositories; each item links the repo that shipped it.
 
 ### Debian-distribution parity
 
+- 2027-01-02 — `SigmaOS-wireshark`: the last registry-only Debian/Kali-track
+  network-analysis component is implemented locally — bounded single-pass pcap
+  and pcapng parsing, total link/network/transport dissection (Ethernet/VLAN,
+  Linux cooked, loopback, raw-IP; ARP, IPv4, IPv6, ICMP/ICMPv6, TCP, UDP), and
+  a `sigmaos-wireshark` CLI (`info`/`list`/`conversations`/`protocols`/
+  `validate`) with `--json`, filters, and exit codes 0/1/2. Evidence: 21 library
+  + 9 CLI tests green; DEP-8 smoke green offline; byte-identical double `.deb`
+  builds under pinned `SOURCE_DATE_EPOCH`; `verify-deb-policy.sh` compliant;
+  overlay registration committed in `SigmaOS-pkgs-deb` (`tests/components.list`
+  plus desktop-suite recommends).
 - 2027-01-02 — init-freedom adapter family completed: `SigmaOS-init-systemd`
   (hardened unit normalization plus `.wants` enable-state), `SigmaOS-init-openrc`
   (`openrc-run` service scripts plus runlevel membership links), and

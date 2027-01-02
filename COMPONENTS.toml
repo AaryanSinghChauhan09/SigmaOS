@@ -19664,7 +19664,7 @@ status = "planned"
 
 [[component]]
 name = "SigmaOS-wireshark"
-description = "Wireshark network analyzer compatibility layer for SigmaOS"
+description = "Offline packet-capture analysis for SigmaOS — pcap and pcapng parsing, protocol summaries, endpoint conversations, and JSON reporting"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wireshark"
 engine = "app_integration"
 category = "Data Tools"
@@ -19672,7 +19672,8 @@ languages = ["Rust"]
 dependencies = []
 public = true
 inspirations = "None"
-status = "planned"
+provides = ["packet-capture-analysis", "capture-file-parsing", "network-diagnostics"]
+status = "implemented"
 
 [[component]]
 name = "SigmaOS-nmap"
