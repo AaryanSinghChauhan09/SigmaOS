@@ -43827,6 +43827,18 @@ depends_on = []
 provides = ["component"]
 
 [[component]]
+name = "SigmaOS-init-s6"
+description = "s6 supervision service-directory generator and enable-state manager for SigmaOS. Translates systemd-style unit files into s6 service directories and maintains maintainer-script enable-state ledgers."
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-s6"
+engine = "-init-s6"
+category = "sigmaos"
+language = "rust"
+inspirations = "native"
+visibility = "public"
+depends_on = []
+provides = ["init-s6", "unit-to-s6-translation", "enable-state-ledger"]
+
+[[component]]
 name = "SigmaOS-init-openrc"
 description = "OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI."
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-openrc"

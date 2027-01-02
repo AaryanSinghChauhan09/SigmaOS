@@ -18,7 +18,7 @@
 - [x] **Reproducible build & multiarch parity:** `SigmaOS-pkgs-deb` and `SigmaOS-piuparts` builders pin `SOURCE_DATE_EPOCH`, clamp staged mtimes, emit `.buildinfo` records validated at publish time, and their reproducibility tests prove byte-identical double builds; the publish workflow cross-builds the `arm64` set from the same `tests/components.list` loop as `amd64`.
 - [x] **Changelog present:** this repository now carries `CHANGELOG.md` tracking user-visible fleet changes alongside the per-component changelogs.
 - [x] **Fleet consolidation & checkout parity:** `scripts/audit_debian_derivative_parity.py` reports 206/206 passing checks — the last registry-only Debian-track entries (`SigmaOS-ilovepdf`, `SigmaOS-live-iso`) are checked out locally.
-- [ ] **Init-freedom CI matrix:** end-to-end `policy-rc.d` / `deb-systemd-helper` plus OpenRC/runit/s6 unit-adapter testing across the init component family.
+- [ ] **Init-freedom CI matrix:** end-to-end `policy-rc.d` / `deb-systemd-helper` plus OpenRC/runit/s6 unit-adapter testing across the init component family. First adapter landed: `SigmaOS-init-s6` (unit→s6 translation, enable-state ledger, DEP-8 smoke, reproducible `.deb`); systemd/OpenRC/runit adapters and the clean-room matrix run remain.
 
 ## References
 

@@ -7,6 +7,12 @@ component repositories; each item links the repo that shipped it.
 
 ### Debian-distribution parity
 
+- 2027-01-02 — `SigmaOS-init-s6`: new init-freedom adapter component —
+  systemd-style unit parsing translated into s6 service directories plus an
+  atomic enable-state ledger for maintainer scripts; ships DEP-8 smoke,
+  reproducible `.deb` + `.buildinfo` packaging, and a zero-dependency
+  offline Rust gate set (8 library and 5 CLI tests).
+
 - 2027-01-02 — `SigmaOS-piuparts`: DEP-8 autopkgtest metadata
   (`debian/tests/control` + offline `debian/tests/smoke`), deterministic
   `.deb` builds derived from the changelog-pinned `SOURCE_DATE_EPOCH`, and a
