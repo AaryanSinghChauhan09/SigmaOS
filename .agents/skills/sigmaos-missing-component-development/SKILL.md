@@ -12,10 +12,11 @@ Use this skill when building a **missing component** (not yet in `COMPONENTS.tom
 ## 1. Discovering Missing or Incomplete Components
 
 1. **Registry & Gap Audit:**
-   - Check `SigmaOS/COMPONENTS.toml` vs local checkouts (`2,381` registry entries currently lack local checkouts, e.g. `SigmaOS-mintinstall`, `SigmaOS-lxc`, `SigmaOS-cachyos`, `SigmaOS-elementaryos`, `SigmaOS-ostree`, `SigmaOS-wireshark`, `SigmaOS-firmware-manager`, `SigmaOS-enlightenment`).
+   - Check `SigmaOS/COMPONENTS.toml` vs local checkouts (`227` `SigmaOS-*` repos checked out locally; **`205/205`** `audit_debian_derivative_parity.py` checks passing, **`219/219`** checked-out Rust crates passing `cargo test --offline`).
    - Review curated distro-parity gap pages in `SigmaOS.wiki`:
-     - `Debian-And-Derivatives-Gap-Analysis.md` (`SigmaOS-ufw`, `SigmaOS-sbuild`, `SigmaOS-piuparts`, `SigmaOS-autopkgtest`, `SigmaOS-apparmor`, `SigmaOS-unattended-upgrades`, `SigmaOS-apt-cacher-ng`, `SigmaOS-firejail`, `SigmaOS-bubblewrap`, `SigmaOS-cloud-init`, `SigmaOS-pve-manager`)
-     - `Pop-OS-Parity-And-Gaps.md` (`SigmaOS-system76-power`, `SigmaOS-kernelstub`, `SigmaOS-cosmic*`, `SigmaOS-pop-shell`, `SigmaOS-hidpi-daemon`, `SigmaOS-popsicle`, `SigmaOS-repoman`)
+     - `Debian-And-Derivatives-Gap-Analysis.md` (`SigmaOS-ufw`, `SigmaOS-sbuild`, `SigmaOS-piuparts`, `SigmaOS-autopkgtest`, `SigmaOS-apparmor`, `SigmaOS-unattended-upgrades`, `SigmaOS-apt-cacher-ng`, `SigmaOS-firejail`, `SigmaOS-bubblewrap`, `SigmaOS-cloud-init`, `SigmaOS-pve-manager`, `SigmaOS-dpkg-dev`, `SigmaOS-devscripts`, `SigmaOS-mintinstall`, `SigmaOS-lxc`, `SigmaOS-live-build`, `SigmaOS-debian-installer`, `SigmaOS-calamares`, `SigmaOS-mx-tools` — all implemented & test-verified)
+     - `Mint-27-Parity-And-Gaps.md` (`SigmaOS-mintupdate`, `SigmaOS-mintsources`, `SigmaOS-mintbackup`, `SigmaOS-mint-drivers`, `SigmaOS-mintstick`, `SigmaOS-mintlocale`, `SigmaOS-mintnanny`, `SigmaOS-aptkit`, `SigmaOS-cinnamon*`, `SigmaOS-file-manager-system`, `SigmaOS-image-viewer`, `SigmaOS-ilovepdf`, `SigmaOS-mint-editor`, `SigmaOS-mint`, `SigmaOS-network-setup`)
+     - `Pop-OS-Parity-And-Gaps.md` (`SigmaOS-system76-power`, `SigmaOS-kernelstub`, `SigmaOS-popsicle`, `SigmaOS-repoman`, `SigmaOS-hidpi-daemon`, `SigmaOS-fwupd`, `SigmaOS-firmware-manager`, `SigmaOS-nvidia-settings` — all implemented & test-verified; `SigmaOS-cosmic*`/`SigmaOS-pop-shell` remain future targets)
      - `Bodhi-Linux-Parity-And-Gaps.md` (`SigmaOS-enlightenment`, minimal low-RAM `zram` ISO profile)
      - `Multi-Distro-Parity-And-Gaps.md` (Arch, CachyOS, elementary OS, Fedora, Gentoo, Kali Linux, Qubes OS, and GNU `gitGNU`: `SigmaOS-gcc`, `SigmaOS-make`, `SigmaOS-autoconf`, `SigmaOS-gdb-multiarch`, `SigmaOS-gnu-*`, `SigmaOS-grep`, `SigmaOS-sed`)
 2. **Existing Component Inspection:**
@@ -52,9 +53,15 @@ If GitHub `createRepository` rate-limits (`gh repo create` warning), retry `gh r
 
 ## 4. Generating Skills, Docs & Verifying
 
-1. Generate the 4 repo-tailored AI agent skills and update `AGENTS.md` + `STATUS.md`:
+1. Generate/refresh the 4 repo-tailored AI agent skills (`--force-supp` preserves custom maintenance skills; `--fleet-dir` targets alternate checkouts) and update `AGENTS.md` + `STATUS.md`:
    ```sh
-   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_fleet_skills.py SigmaOS-<name>
+   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_fleet_skills.py --force-supp SigmaOS-<name>
+   ```
+2. Update `DEBIAN-GAPS.md` and, for packaged `.deb` components, verify Debian Policy and reproducibility gates:
+   ```sh
+   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_debian_gaps_md.py
+   bash /home/aaryansinghchauhan/sigmaos-work/SigmaOS-pkgs-deb/tests/verify-deb-policy.sh
+   bash /home/aaryansinghchauhan/sigmaos-work/SigmaOS-pkgs-deb/tests/verify-deb-repro.sh
    ```
 2. Generate `AI-AGENT-STATUS.md`:
    ```sh

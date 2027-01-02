@@ -23,11 +23,3 @@ Maintain compatibility/fallback layers and feature parity against:
 ## 3. Quota & New Component Policy
 - Consolidate duplicate/overlapping repos before creating new ones.
 - If GitHub repo creation quota is reached, document the missing component in the consolidated future plan (Linux & BSD roadmap) in `SigmaOS.wiki.git` and stage implementations in existing canonical fleet repos.
-
-## 4. Debian-Derived Swapping Practices
-
-- **`update-alternatives` mechanics:** every swappable component must register a priority-ordered alternative so `sigmaos-pm`/hub can select, symlink, and roll back implementations deterministically.
-- **Diversion model:** when a component shadows a system path, use explicit diversion/overlay rules rather than silent file replacement — preserve the admin's original and record the mapping.
-- **Essential/required semantics:** mark components that the system cannot boot without; the installer and rollback paths must treat them as non-removable.
-- **Conffile preservation:** configuration owned by the user survives package/component swaps — merge new defaults, never clobber.
-- **Pin-before-swap:** record the active implementation + version before switching; every swap must be reversible in one step (dpkg `--force` downgrade analog).

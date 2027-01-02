@@ -53,9 +53,15 @@ If GitHub `createRepository` rate-limits (`gh repo create` warning), retry `gh r
 
 ## 4. Generating Skills, Docs & Verifying
 
-1. Generate the 4 repo-tailored AI agent skills and update `AGENTS.md` + `STATUS.md`:
+1. Generate/refresh the 4 repo-tailored AI agent skills (`--force-supp` preserves custom maintenance skills; `--fleet-dir` targets alternate checkouts) and update `AGENTS.md` + `STATUS.md`:
    ```sh
-   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_fleet_skills.py SigmaOS-<name>
+   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_fleet_skills.py --force-supp SigmaOS-<name>
+   ```
+2. Update `DEBIAN-GAPS.md` and, for packaged `.deb` components, verify Debian Policy and reproducibility gates:
+   ```sh
+   python3 /home/aaryansinghchauhan/sigmaos-work/SigmaOS/scripts/generate_debian_gaps_md.py
+   bash /home/aaryansinghchauhan/sigmaos-work/SigmaOS-pkgs-deb/tests/verify-deb-policy.sh
+   bash /home/aaryansinghchauhan/sigmaos-work/SigmaOS-pkgs-deb/tests/verify-deb-repro.sh
    ```
 2. Generate `AI-AGENT-STATUS.md`:
    ```sh
