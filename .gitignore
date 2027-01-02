@@ -26,6 +26,7 @@ __pycache__/
 # Root-level .md/.txt files are banned from main (move to docs branch)
 *.md
 !README.md
+!CHANGELOG.md
 !CONTRIBUTING.md
 !AGENTS.md
 !SECURITY.md
