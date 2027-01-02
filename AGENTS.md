@@ -21,3 +21,6 @@ cargo fmt --check
 - Also load `~/.agents/skills/sigmaos-engineering-principles-extended/SKILL.md` (fleet state, competitor gap analysis, CI/CD).
 - Also load `~/.agents/skills/sigmaos-fleet-and-wiki-sync/SKILL.md` (fleet registry and wiki synchronization).
 - Also load `~/.agents/skills/sigmaos-security-auth-maintenance/SKILL.md` (security hygiene across the fleet).
+- Also load `~/.agents/skills/sigmaos-security-stability-audit/SKILL.md` (policy-driven security & stability audit and remediation).
+- Also load `~/.agents/skills/sigmaos-opensource-feature-absorption/SKILL.md` (clean-room absorption of open-source features into SigmaOS components, plus domain absorption skills).
+- Also load `~/.agents/skills/sigmaos-lightweight-debian-distro/SKILL.md` (lightweight, fast Debian-based SigmaOS architecture and packaging standards).
