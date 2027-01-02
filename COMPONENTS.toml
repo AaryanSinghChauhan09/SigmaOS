@@ -43840,39 +43840,39 @@ provides = ["init-s6", "unit-to-s6-translation", "enable-state-ledger"]
 
 [[component]]
 name = "SigmaOS-init-openrc"
-description = "OpenRC init system component for SigmaOS. Provides /etc/init.d/ service scripts for SigmaOS services and sets the default runlevel to boot. The installer can select this init system via the TUI."
+description = "OpenRC service-script generator, unit translator, and runlevel enable-state manager for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-openrc"
 engine = "-init-openrc"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
-provides = ["init"]
+provides = ["init-openrc", "unit-to-openrc-translation", "openrc-runlevel-links"]
 
 [[component]]
 name = "SigmaOS-init-runit"
-description = "runit init system component for SigmaOS. Provides service scripts for SigmaOS services."
+description = "runit service-directory generator, unit translator, and supervision enable-state manager for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-runit"
 engine = "-init-runit"
 category = "sigmaos"
-language = "shell"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
-provides = ["init"]
+provides = ["init-runit", "unit-to-runit-translation", "runit-supervision-links"]
 
 [[component]]
 name = "SigmaOS-init-systemd"
-description = "SigmaOS service unit files; the Arch installer copies and enables the persistent weekly Btrfs snapshot timer. The profile unit remains unintegrated until its executable is packaged."
+description = "systemd unit renderer, unit normalizer, and enable-state manager for SigmaOS"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-init-systemd"
 engine = "-init-systemd"
 category = "sigmaos"
-language = "systemd-unit"
+language = "rust"
 inspirations = "native"
 visibility = "public"
 depends_on = []
-provides = ["init"]
+provides = ["init-systemd", "unit-normalization", "systemd-enable-state-ledger"]
 
 [[component]]
 name = "SigmaOS-input-manager"

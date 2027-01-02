@@ -1,0 +1,92 @@
+name: Init-Freedom Matrix
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+
+jobs:
+  matrix:
+    name: systemd / OpenRC / runit / s6 adapter gates
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        adapter: [systemd, openrc, runit, s6]
+    steps:
+      - name: Checkout hub registry
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+
+      - name: Checkout adapter repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          repository: AaryanSinghChauhan09/SigmaOS-init-${{ matrix.adapter }}
+          path: fleet/SigmaOS-init-${{ matrix.adapter }}
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@39008827e6b4319a349e9a42dfc90579dd25f1ca # stable
+        with:
+          components: rustfmt, clippy
+
+      - name: Adapter offline gates + DEP-8 + reproducible .deb
+        run: |
+          set -euo pipefail
+          cd "fleet/SigmaOS-init-${{ matrix.adapter }}"
+          cargo fmt --all -- --check
+          cargo clippy --offline --all-targets --all-features -- -D warnings
+          cargo build --offline
+          cargo test --offline
+          cargo build --release --offline
+          bash -n scripts/build-deb.sh debian/tests/smoke tests/dep8_smoke.sh tests/reproducible-deb.sh
+          bash tests/dep8_smoke.sh
+          bash tests/reproducible-deb.sh
+
+      - name: Install packaging tools for cross-adapter contract
+        run: sudo apt-get update && sudo apt-get install -y dpkg-dev
+
+      - name: Cross-adapter convert + enable-state contract
+        run: |
+          set -euo pipefail
+          HUB="${GITHUB_WORKSPACE}"
+          ADAPTER="SigmaOS-init-${{ matrix.adapter }}"
+          BIN="${HUB}/fleet/${ADAPTER}/target/release/sigmaos-init-${{ matrix.adapter }}"
+          PROBE="$(mktemp -d)/sigma-agent.service"
+          cat > "$PROBE" <<'EOF'
+          [Unit]
+          Description=SigmaOS matrix probe
+
+          [Service]
+          ExecStart=/usr/bin/sigmaos-matrix-probe --foreground
+          Restart=always
+
+          [Install]
+          WantedBy=multi-user.target
+          EOF
+          STATE="$(mktemp -d)"
+          TARGET_ARGS=""
+          if [[ "${{ matrix.adapter }}" != "runit" ]]; then TARGET_ARGS="--target multi-user.target"; fi
+          "$BIN" --help > /dev/null
+          "$BIN" --version > /dev/null
+          if "$BIN" no-such-command > /dev/null 2>&1; then echo "unknown command must fail" >&2; exit 1; fi
+          OUT="$(mktemp -d)"
+          "$BIN" convert --unit "$PROBE" --out "$OUT" > /dev/null
+          "$BIN" convert --unit "$PROBE" --out "${OUT}-dry" --dry-run > /dev/null
+          if "$BIN" is-enabled --unit sigma-agent.service $TARGET_ARGS --state "$STATE" > /dev/null 2>&1; then echo "is-enabled must fail before enabling" >&2; exit 1; fi
+          "$BIN" enable --unit sigma-agent.service $TARGET_ARGS --state "$STATE" > /dev/null
+          "$BIN" is-enabled --unit sigma-agent.service $TARGET_ARGS --state "$STATE" --json | grep -q '"enabled":true'
+          "$BIN" disable --unit sigma-agent.service $TARGET_ARGS --state "$STATE" > /dev/null
+          echo "cross-adapter contract passed for ${ADAPTER}"

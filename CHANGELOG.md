@@ -7,6 +7,20 @@ component repositories; each item links the repo that shipped it.
 
 ### Debian-distribution parity
 
+- 2027-01-02 — init-freedom adapter family completed: `SigmaOS-init-systemd`
+  (hardened unit normalization plus `.wants` enable-state), `SigmaOS-init-openrc`
+  (`openrc-run` service scripts plus runlevel membership links), and
+  `SigmaOS-init-runit` (service directories plus supervision links) now match
+  the landed `SigmaOS-init-s6` contract — zero-dependency offline Rust library
+  + CLI, AAA library/CLI tests (9/7, 9/6, 9/6, 8/5 respectively), DEP-8
+  smoke metadata, and reproducible `.deb` + `.buildinfo` packaging.
+- 2027-01-02 — hub `make init-freedom-matrix` (`scripts/init_freedom_matrix.sh`):
+  clean-room matrix gate that re-runs every adapter's fmt/clippy/build/test/
+  DEP-8/reproducible-deb gates and exercises one shared maintainer-script
+  contract (convert, dry-run, is-enabled-before-enable, enable, is-enabled,
+  disable) across the systemd/OpenRC/runit/s6 release binaries; all twelve
+  checks pass locally. Published-runner wiring committed as
+  `.github/workflows/init-freedom-matrix.yml`.
 - 2027-01-02 — `SigmaOS-init-s6`: new init-freedom adapter component —
   systemd-style unit parsing translated into s6 service directories plus an
   atomic enable-state ledger for maintainer scripts; ships DEP-8 smoke,

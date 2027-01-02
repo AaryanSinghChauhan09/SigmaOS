@@ -1,4 +1,4 @@
-.PHONY: all verify registry-audit consolidation-audit debian-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire hub-swap
+.PHONY: all verify registry-audit consolidation-audit debian-audit doctor sync-wiki sync-github lint clean help hub hub-list hub-status hub-audit hub-create hub-upgrade hub-sync hub-search hub-info hub-depends hub-families hub-consolidate hub-test hub-health hub-dupes hub-connect hub-graph hub-wire hub-swap init-freedom-matrix
 
 PYTHON ?= python3
 BASH ?= bash
@@ -24,6 +24,11 @@ consolidation-audit:
 # Read-only validation of Debian & Debian-derivative parity across core components.
 debian-audit:
 	@$(PYTHON) scripts/audit_debian_derivative_parity.py
+
+# Clean-room init-freedom matrix: full offline gate set plus one shared
+# maintainer-script contract across the systemd/OpenRC/runit/s6 adapters.
+init-freedom-matrix:
+	@$(BASH) scripts/init_freedom_matrix.sh --repos ..
 
 # Component-repository hub: this repo is the connector for the SigmaOS-*
 # fleet. See scripts/sigma_hub.sh --help for the full command set.
