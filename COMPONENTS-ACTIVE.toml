@@ -4195,3 +4195,135 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["libcap", "nftables"]
 provides = ["podman", "oci-runtime", "sigmaos-podman"]
+
+[[component]]
+name = "SigmaOS-resolvconf"
+description = "SigmaOS pure-Rust /etc/resolv.conf nameserver and search domain validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-resolvconf.git"
+engine = "resolvconf"
+category = "Networking"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["systemd-resolved"]
+provides = ["resolvconf", "sigmaos-resolvconf"]
+
+[[component]]
+name = "SigmaOS-ifupdown"
+description = "SigmaOS pure-Rust /etc/network/interfaces parser and ifup/ifdown planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ifupdown.git"
+engine = "ifupdown"
+category = "Networking"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["iproute2"]
+provides = ["ifupdown", "ifup", "ifdown", "sigmaos-ifupdown"]
+
+[[component]]
+name = "SigmaOS-distrobox"
+description = "SigmaOS pure-Rust declarative pet-container manager over podman/OCI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-distrobox.git"
+engine = "distrobox"
+category = "Virtualization"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["podman"]
+provides = ["distrobox", "sigmaos-distrobox"]
+
+[[component]]
+name = "SigmaOS-cockpit"
+description = "SigmaOS pure-Rust offline-first local web system administration console"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-cockpit.git"
+engine = "cockpit"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["systemd", "doctor"]
+provides = ["cockpit", "sigmaos-cockpit"]
+
+[[component]]
+name = "SigmaOS-colord"
+description = "SigmaOS pure-Rust ICC color profile validator and display calibration manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-colord.git"
+engine = "colord"
+category = "Desktop"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "wayland"]
+provides = ["colord", "colormgr", "sigmaos-colord"]
+
+[[component]]
+name = "SigmaOS-modemmanager"
+description = "SigmaOS pure-Rust WWAN/LTE modem state and APN profile validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-modemmanager.git"
+engine = "modemmanager"
+category = "Drivers & Hardware"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "networkmanager"]
+provides = ["modemmanager", "mmcli", "sigmaos-modemmanager"]
+
+[[component]]
+name = "SigmaOS-gdm"
+description = "SigmaOS pure-Rust Wayland/X11 display manager greeter and session validator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gdm.git"
+engine = "gdm"
+category = "Desktop"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["pam", "wayland", "systemd"]
+provides = ["gdm", "gdm3", "display-manager", "sigmaos-gdm"]
+
+[[component]]
+name = "SigmaOS-mdadm"
+description = "SigmaOS pure-Rust Linux software RAID mdadm.conf and array planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mdadm.git"
+engine = "mdadm"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["e2fsprogs", "udev"]
+provides = ["mdadm", "sigmaos-mdadm"]
+
+[[component]]
+name = "SigmaOS-ntfs-3g"
+description = "SigmaOS pure-Rust NTFS boot-sector OEM inspector and safe mount planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ntfs-3g.git"
+engine = "ntfs-3g"
+category = "Storage"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["util-linux"]
+provides = ["ntfs-3g", "ntfs3", "sigmaos-ntfs-3g"]
+
+[[component]]
+name = "SigmaOS-flatpak"
+description = "SigmaOS pure-Rust sandboxed application ref validator and permission auditor"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-flatpak.git"
+engine = "flatpak"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["xdg-desktop-portal", "ostree"]
+provides = ["flatpak", "sigmaos-flatpak"]
+
+[[component]]
+name = "SigmaOS-popularity-contest"
+description = "SigmaOS pure-Rust opt-in anonymous package telemetry policy validator (off by default)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-popularity-contest.git"
+engine = "popularity-contest"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["apt"]
+provides = ["popularity-contest", "sigmaos-popcon"]
