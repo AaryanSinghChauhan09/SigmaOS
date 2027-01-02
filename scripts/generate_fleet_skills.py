@@ -418,6 +418,7 @@ def render_skill(repo: Path, meta: dict, domain: DomainSpec, metrics: tuple[str,
         "",
         "- `COMPONENT.toml`: component contract (`provides`, `depends_on`), version, and maturity.",
         "- `STATUS.md` & `wiki/`: current working status, connections, and dated roadmap.",
+        "- `wiki/Development-Plan.md`: per-component phased roadmap and open-source OS parity targets.",
         "- `tools-sigmaos.sh`: fleet interconnect hook.",
     ]
     if src_list:

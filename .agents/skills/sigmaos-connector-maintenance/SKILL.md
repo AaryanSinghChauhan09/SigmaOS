@@ -13,6 +13,7 @@ Use this skill whenever modifying `SigmaOS` (`COMPONENTS.toml`, `COMPONENTS-ACTI
 - `CONSOLIDATION.toml`: canonical suite mappings and archival targets.
 - `scripts/sigma_hub.sh` & `Makefile`: fleet orchestration (`make verify`, `make sync-wiki`, `make hub-*`).
 - `wiki/Fleet-Development-Program.md`: staged program and audit log.
+- `SigmaOS.wiki/Future-Plan-Linux-and-BSD-Parity.md` & `SigmaOS.wiki/Competitor-Parity-And-Gap-Matrix.md`: cross-distro parity roadmap and gap matrix.
 
 ## 2. Rules & Open-Source OS Parity
 
