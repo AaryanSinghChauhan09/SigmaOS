@@ -70,7 +70,18 @@ SigmaOS synthesizes proven mechanisms from multiple open-source OS families whil
 
 ---
 
-## 6. Verification & Release Gates
+## 6. Foundational Upstream Stack Tracks
+
+- **Kernel, Boot & Firmware (`Linux Kernel`, `GRUB`, `coreboot`, `OpenFirmware`):** Standardize Unified Kernel Images (UKI) + `shim-signed` UEFI Secure Boot, coreboot/OpenFirmware devicetree/ACPI validation, and atomic A/B boot-slot rollback (`SigmaOS-ab-boot`, `SigmaOS-grub`, `SigmaOS-kernel`).
+- **Toolchain, Build & VCS (`GCC`, `LLVM/Clang`, `GNU Binutils`, `GNU Make`, `Git`, `Rust`):** Enforce `#![forbid(unsafe_code)]` across userland Rust, `SOURCE_DATE_EPOCH` deterministic builds (`SigmaOS-pkgs-deb/scripts/emit-buildinfo.sh`), and sanitizer/clippy `-D warnings` CI gates.
+- **Core Userspace & IPC (`glibc`, `D-Bus`, `systemd`, `GNU Coreutils`, `util-linux`, `GNU Bash`):** Full POSIX/GNU streaming CLI parity (`SIGPIPE`/`EPIPE`, `LC_ALL`, `--`), typed D-Bus service contracts, systemd socket/watchdog readiness, and `policy-rc.d` multi-init adapters.
+- **Auth & Cryptography (`sudo`, `PAM`, `OpenSSL`, `GnuTLS`, `OpenSSH`):** PAM/capability-scoped privilege escalation, TLS 1.3 + `signed-by=` APT keyring custody, zeroized key handling, and hardened OpenSSH/live-credential defaults.
+- **Networking & Compression (`NetworkManager`, `systemd-networkd`, `nftables`, `iptables`, `WireGuard`, `cURL`, `zlib`):** Default-deny `nftables` rulesets, WireGuard/NetworkManager declarative profiles, bounded HTTP/TLS client timeouts, and zlib decompression-bomb guards.
+- **Graphics, Audio & UI (`Mesa3D`, `Wayland`, `X.Org Server`, `PipeWire`, `PulseAudio`, `GTK`, `Qt`):** Wayland-first compositor/DRM hotplug + XWayland fallback, low-latency PipeWire/WirePlumber audio routing, HiDPI fractional scaling, and GTK/Qt theme + `AT-SPI` accessibility parity.
+
+---
+
+## 7. Verification & Release Gates
 
 Every track above gates on:
 - `make -C SigmaOS verify` (`31/31` connector/registry/doctor checks green)
