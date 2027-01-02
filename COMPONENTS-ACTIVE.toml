@@ -4327,3 +4327,75 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = ["apt"]
 provides = ["popularity-contest", "sigmaos-popcon"]
+
+[[component]]
+name = "SigmaOS-mokutil"
+description = "SigmaOS pure-Rust UEFI Secure Boot MOK enrollment and state inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mokutil.git"
+engine = "mokutil"
+category = "Boot & Firmware"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["mokutil", "uefi-mok"]
+
+[[component]]
+name = "SigmaOS-efibootmgr"
+description = "SigmaOS pure-Rust UEFI BootOrder, BootNext, and NVRAM boot-entry manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-efibootmgr.git"
+engine = "efibootmgr"
+category = "Boot & Firmware"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["efibootmgr", "uefi-boot"]
+
+[[component]]
+name = "SigmaOS-debsecan"
+description = "SigmaOS pure-Rust package security advisory and CVE scanner for dpkg status"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-debsecan.git"
+engine = "debsecan"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["debsecan", "cve-audit"]
+
+[[component]]
+name = "SigmaOS-etckeeper"
+description = "SigmaOS pure-Rust /etc version-control and package-hook audit manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-etckeeper.git"
+engine = "etckeeper"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["etckeeper", "etc-vcs"]
+
+[[component]]
+name = "SigmaOS-adequate"
+description = "SigmaOS pure-Rust installed-package QA checker for symlinks, conffiles, and alternatives"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-adequate.git"
+engine = "adequate"
+category = "Package Management"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["adequate", "installed-qa"]
+
+[[component]]
+name = "SigmaOS-xdg-user-dirs"
+description = "SigmaOS pure-Rust XDG user directory configuration and update manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xdg-user-dirs.git"
+engine = "xdg-user-dirs"
+category = "Desktop/UI"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["xdg-user-dirs", "xdg-user-dir"]

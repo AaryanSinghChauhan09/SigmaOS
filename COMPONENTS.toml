@@ -40701,27 +40701,12 @@ visibility = "public"
 depends_on = []
 [[component]]
 name = "SigmaOS-xdg-user-dirs"
-description = "SigmaOS integration for xdg-user-dirs: package management, config deployment, and CLI helpers."
+description = "SigmaOS pure-Rust XDG user directory configuration and update manager"
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xdg-user-dirs"
-engine = "app_integration"
-category = "Applications"
-language = "shell"
-inspirations = "xdg-user-dirs"
-status = "planned"
-visibility = "public"
-depends_on = []
-[[component]]
-name = "SigmaOS-xfce4"
-description = "SigmaOS integration for XFCE4 desktop: package management, config deployment, and CLI helpers."
-repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xfce4"
-engine = "app_integration"
-category = "Applications"
-language = "shell"
-inspirations = "XFCE4 desktop"
-status = "archived"
-visibility = "public"
-depends_on = []
-consolidated_into = "SigmaOS-xfce"
+engine = "xdg-user-dirs"
+category = "Desktop"
+language = "rust"
+status = "Implemented"
 
 [[component]]
 name = "SigmaOS-xfce4-appfinder"
@@ -51876,5 +51861,50 @@ description = "SigmaOS pure-Rust opt-in anonymous package telemetry policy valid
 repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-popularity-contest"
 engine = "popularity-contest"
 category = "System Utilities"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-mokutil"
+description = "SigmaOS pure-Rust UEFI Secure Boot MOK enrollment and state inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mokutil"
+engine = "mokutil"
+category = "Boot & Firmware"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-efibootmgr"
+description = "SigmaOS pure-Rust UEFI BootOrder, BootNext, and NVRAM boot-entry manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-efibootmgr"
+engine = "efibootmgr"
+category = "Boot & Firmware"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-debsecan"
+description = "SigmaOS pure-Rust package security advisory and CVE scanner for dpkg status"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-debsecan"
+engine = "debsecan"
+category = "Security"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-etckeeper"
+description = "SigmaOS pure-Rust /etc version-control and package-hook audit manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-etckeeper"
+engine = "etckeeper"
+category = "System Utilities"
+language = "rust"
+status = "Implemented"
+
+[[component]]
+name = "SigmaOS-adequate"
+description = "SigmaOS pure-Rust installed-package QA checker for symlinks, conffiles, and alternatives"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-adequate"
+engine = "adequate"
+category = "Package Management"
 language = "rust"
 status = "Implemented"
