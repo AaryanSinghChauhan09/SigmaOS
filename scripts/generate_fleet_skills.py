@@ -187,9 +187,10 @@ DOMAINS: dict[str, DomainSpec] = {
     ),
     "cli_devtools": DomainSpec(
         name="CLI Utilities, Coreutils, Developer Tools & Libraries",
-        benchmarks="GNU/BSD coreutils, ripgrep/fd (zero-alloc streaming), git/Jujutsu, cargo-nextest, POSIX/SUSv4.",
+        benchmarks="GNU/BSD coreutils, GNU Coding Standards (binutils/gcc/make/gettext/diffutils/findutils), ripgrep/fd (zero-alloc streaming), git/Jujutsu, cargo-nextest, POSIX/SUSv4.",
         rules=(
-            "Provide fast startup, deterministic exit codes, clean stdin/stdout/stderr separation, and `--json` output where applicable.",
+            "Follow GNU/POSIX CLI conventions: `-h`/`--help` and `-V`/`--version` print to stdout and exit 0, `--` ends options, `-` reads stdin, and usage errors exit 2 on stderr.",
+            "Provide fast startup, deterministic exit codes, clean stdin/stdout/stderr separation, `SIGPIPE`/locale awareness, and `--json` output where applicable.",
             "Stream large inputs incrementally without unbounded memory allocation.",
             "Keep library logic (`src/lib.rs`) decoupled from CLI argument parsing (`src/main.rs`).",
             "Test valid flags, invalid arguments, stdin/stdout pipes, and non-zero failure paths using AAA + FIRST.",
