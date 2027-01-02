@@ -3427,3 +3427,399 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["sysklogd", "syslogd", "klogd", "sigmaos-sysklogd"]
+
+[[component]]
+name = "SigmaOS-bzip2"
+description = "SigmaOS pure-Rust block-sorting compression and bzip2 stream inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bzip2.git"
+engine = "bzip2"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["bzip2", "bunzip2", "bzcat"]
+
+[[component]]
+name = "SigmaOS-zstd"
+description = "SigmaOS pure-Rust Zstandard frame codec, inspector, and CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-zstd.git"
+engine = "zstd"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["zstd", "unzstd", "zstdcat"]
+
+[[component]]
+name = "SigmaOS-lz4"
+description = "SigmaOS pure-Rust LZ4 block and frame compression utility"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lz4.git"
+engine = "lz4"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["lz4", "unlz4", "lz4cat"]
+
+[[component]]
+name = "SigmaOS-pcre2"
+description = "SigmaOS pure-Rust Perl-compatible regular expression matcher and grep CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pcre2.git"
+engine = "pcre2"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["pcre2", "pcre2grep", "pcre2test"]
+
+[[component]]
+name = "SigmaOS-libxcrypt"
+description = "SigmaOS pure-Rust password hashing, crypt(3) format validator, and mkpasswd CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-libxcrypt.git"
+engine = "libxcrypt"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["libxcrypt", "crypt", "mkpasswd"]
+
+[[component]]
+name = "SigmaOS-libcap"
+description = "SigmaOS pure-Rust POSIX.1e process capability parser, planner, and capsh/getcap CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-libcap.git"
+engine = "libcap"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["libcap", "capsh", "getcap", "setcap"]
+
+[[component]]
+name = "SigmaOS-attr"
+description = "SigmaOS pure-Rust extended filesystem attribute (xattr) validator and getfattr/setfattr CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-attr.git"
+engine = "attr"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["attr", "getfattr", "setfattr"]
+
+[[component]]
+name = "SigmaOS-acl"
+description = "SigmaOS pure-Rust POSIX.1e Access Control List parser, mask solver, and getfacl/setfacl CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-acl.git"
+engine = "acl"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["acl", "getfacl", "setfacl"]
+
+[[component]]
+name = "SigmaOS-gmp"
+description = "SigmaOS pure-Rust arbitrary-precision integer arithmetic library and CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gmp.git"
+engine = "gmp"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["gmp", "mpz"]
+
+[[component]]
+name = "SigmaOS-mpfr"
+description = "SigmaOS pure-Rust multiple-precision floating-point rounding engine and CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-mpfr.git"
+engine = "mpfr"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["mpfr"]
+
+[[component]]
+name = "SigmaOS-automake"
+description = "SigmaOS pure-Rust Makefile.am to Makefile.in build-system generator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-automake.git"
+engine = "automake"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["automake", "aclocal"]
+
+[[component]]
+name = "SigmaOS-libtool"
+description = "SigmaOS pure-Rust portable shared/static library archive (.la) and link planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-libtool.git"
+engine = "libtool"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["libtool", "libtoolize"]
+
+[[component]]
+name = "SigmaOS-lfs-bootscripts"
+description = "SigmaOS pure-Rust early-boot stage rc-script validator and dependency sorter"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-lfs-bootscripts.git"
+engine = "lfs-bootscripts"
+category = "Init & Boot"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["lfs-bootscripts", "rc-boot"]
+
+[[component]]
+name = "SigmaOS-openfirmware"
+description = "SigmaOS pure-Rust IEEE-1275 Flattened Device Tree (DTB) parser and boot planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-openfirmware.git"
+engine = "openfirmware"
+category = "Init & Boot"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["openfirmware", "fdt", "dtb"]
+
+[[component]]
+name = "SigmaOS-coreboot"
+description = "SigmaOS pure-Rust CBFS firmware ROM inspector and cbfstool planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-coreboot.git"
+engine = "coreboot"
+category = "Init & Boot"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["coreboot", "cbfstool"]
+
+[[component]]
+name = "SigmaOS-ncurses"
+description = "SigmaOS pure-Rust terminfo parser and ANSI/VT100 capability inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ncurses.git"
+engine = "ncurses"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["ncurses", "tput", "infocmp"]
+
+[[component]]
+name = "SigmaOS-networkmanager"
+description = "SigmaOS pure-Rust connection profile manager and nmcli parity CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-networkmanager.git"
+engine = "networkmanager"
+category = "Network"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["networkmanager", "nmcli"]
+
+[[component]]
+name = "SigmaOS-systemd-networkd"
+description = "SigmaOS pure-Rust declarative .network/.netdev/.link planner and networkctl CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-systemd-networkd.git"
+engine = "systemd-networkd"
+category = "Network"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["systemd-networkd", "networkctl"]
+
+[[component]]
+name = "SigmaOS-inetutils"
+description = "SigmaOS pure-Rust core network diagnostics suite (hostname, ping, traceroute planner)"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-inetutils.git"
+engine = "inetutils"
+category = "Network"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["inetutils", "hostname", "ping"]
+
+[[component]]
+name = "SigmaOS-openssl"
+description = "SigmaOS pure-Rust X.509/PEM inspector, cipher-suite validator, and TLS profile CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-openssl.git"
+engine = "openssl"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["openssl", "libssl", "libcrypto"]
+
+[[component]]
+name = "SigmaOS-glibc"
+description = "SigmaOS pure-Rust C runtime ABI/NSS validator and ldconfig/getent planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-glibc.git"
+engine = "glibc"
+category = "Core Libraries"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["glibc", "libc", "ldconfig", "nss"]
+
+[[component]]
+name = "SigmaOS-tcl"
+description = "SigmaOS pure-Rust Tcl script lexer, evaluator, and tclsh CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-tcl.git"
+engine = "tcl"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["tcl", "tclsh"]
+
+[[component]]
+name = "SigmaOS-wayland"
+description = "SigmaOS pure-Rust Wayland protocol XML scanner and compositor socket planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-wayland.git"
+engine = "wayland"
+category = "Desktop"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["wayland", "wayland-scanner"]
+
+[[component]]
+name = "SigmaOS-pulseaudio"
+description = "SigmaOS pure-Rust audio routing model and pactl compatibility CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pulseaudio.git"
+engine = "pulseaudio"
+category = "Desktop"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["pulseaudio", "pactl"]
+
+[[component]]
+name = "SigmaOS-diffutils"
+description = "SigmaOS pure-Rust unified diff, cmp, and sdiff text comparison suite"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-diffutils.git"
+engine = "diffutils"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["diffutils", "diff", "cmp"]
+
+[[component]]
+name = "SigmaOS-zlib"
+description = "SigmaOS pure-Rust RFC-1950 zlib/Adler-32 stream codec and inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-zlib.git"
+engine = "zlib"
+category = "Core Libraries"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["zlib", "libz"]
+
+[[component]]
+name = "SigmaOS-pam"
+description = "SigmaOS pure-Rust Pluggable Authentication Modules (/etc/pam.d) policy evaluator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pam.git"
+engine = "pam"
+category = "Security"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["pam", "libpam"]
+
+[[component]]
+name = "SigmaOS-readline"
+description = "SigmaOS pure-Rust .inputrc parser, keybinding map, and line-editing history engine"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-readline.git"
+engine = "readline"
+category = "Core Libraries"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["readline", "inputrc"]
+
+[[component]]
+name = "SigmaOS-meson"
+description = "SigmaOS pure-Rust meson.build parser and build.ninja/compile_commands planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-meson.git"
+engine = "meson"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["meson"]
+
+[[component]]
+name = "SigmaOS-ninja"
+description = "SigmaOS pure-Rust build.ninja DAG parser, dependency sorter, and build planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-ninja.git"
+engine = "ninja"
+category = "Development"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["ninja"]
+
+[[component]]
+name = "SigmaOS-sysvinit"
+description = "SigmaOS pure-Rust /etc/inittab parser and runlevel transition planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-sysvinit.git"
+engine = "sysvinit"
+category = "Init & Boot"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["sysvinit", "init", "telinit"]
+
+[[component]]
+name = "SigmaOS-kbd"
+description = "SigmaOS pure-Rust Linux keymap (.map) and PSF2 console font inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-kbd.git"
+engine = "kbd"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["kbd", "loadkeys", "setfont"]
+
+[[component]]
+name = "SigmaOS-git"
+description = "Distributed content-addressed version control system and object store for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-git.git"
+engine = "git"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["git", "vcs", "sigmaos-git"]
