@@ -51671,3 +51671,12 @@ depends_on = []
 provides = ["sysklogd", "syslogd", "klogd", "sigmaos-sysklogd"]
 note = "Implemented locally with 5 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+
+[[component]]
+name = "SigmaOS-gtk"
+description = "SigmaOS pure-Rust GUI toolkit theme/CSS validator and widget tree inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gtk"
+engine = "gtk"
+category = "Desktop & GUI"
+language = "rust"
+status = "Implemented"

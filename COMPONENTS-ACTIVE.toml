@@ -3823,3 +3823,159 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["git", "vcs", "sigmaos-git"]
+
+[[component]]
+name = "SigmaOS-u-boot"
+description = "SigmaOS pure-Rust U-Boot extlinux.conf, FIT-image, and multi-arch SBC boot planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-u-boot.git"
+engine = "u-boot"
+category = "Init & Boot"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["u-boot", "extlinux", "mkimage"]
+
+[[component]]
+name = "SigmaOS-raspi-config"
+description = "SigmaOS pure-Rust Raspberry Pi / SBC hardware config.txt and cmdline.txt planner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-raspi-config.git"
+engine = "raspi-config"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["raspi-config", "sbc-config"]
+
+[[component]]
+name = "SigmaOS-linux-firmware"
+description = "SigmaOS pure-Rust firmware blob manifest, SHA-256 verifier, and WHENCE parser"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-linux-firmware.git"
+engine = "linux-firmware"
+category = "Kernel & Drivers"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["linux-firmware", "firmware-blobs"]
+
+[[component]]
+name = "SigmaOS-gcc"
+description = "SigmaOS pure-Rust C/C++ compiler driver, preprocessor, and toolchain pipeline"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gcc.git"
+engine = "gcc"
+category = "Compilers"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["binutils", "glibc", "gmp", "mpfr"]
+provides = ["gcc", "cc", "g++", "sigmaos-gcc"]
+
+[[component]]
+name = "SigmaOS-clang"
+description = "SigmaOS pure-Rust LLVM-aligned C/C++ frontend diagnostics, IR planner, and compiler driver"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-clang.git"
+engine = "clang"
+category = "Compilers"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["llvm", "glibc"]
+provides = ["clang", "clang++", "sigmaos-clang"]
+
+[[component]]
+name = "SigmaOS-bash"
+description = "SigmaOS pure-Rust POSIX/GNU-compatible shell lexer, parser, and script evaluator"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-bash.git"
+engine = "bash"
+category = "Shell"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc", "ncurses", "readline"]
+provides = ["bash", "sh", "sigmaos-bash"]
+
+[[component]]
+name = "SigmaOS-curl"
+description = "SigmaOS pure-Rust URL parser, HTTP/HTTPS request planner, and transfer client"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-curl.git"
+engine = "curl"
+category = "Networking"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["openssl", "zlib"]
+provides = ["curl", "libcurl", "sigmaos-curl"]
+
+[[component]]
+name = "SigmaOS-pipewire"
+description = "SigmaOS pure-Rust multimedia audio/video graph router and policy manager"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pipewire.git"
+engine = "pipewire"
+category = "Multimedia"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["dbus", "systemd"]
+provides = ["pipewire", "libpipewire", "sigmaos-pipewire"]
+
+[[component]]
+name = "SigmaOS-gtk"
+description = "SigmaOS pure-Rust GUI toolkit theme/CSS validator and widget tree inspector"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gtk.git"
+engine = "gtk"
+category = "Desktop & GUI"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["wayland", "mesa", "dbus"]
+provides = ["gtk", "gtk4", "sigmaos-gtk"]
+
+[[component]]
+name = "SigmaOS-perl"
+description = "SigmaOS pure-Rust Perl-compatible text processor, substitution engine, and script runner"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-perl.git"
+engine = "perl"
+category = "Languages"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc", "pcre2"]
+provides = ["perl", "sigmaos-perl"]
+
+[[component]]
+name = "SigmaOS-xz"
+description = "SigmaOS pure-Rust XZ/LZMA2 stream header/footer validator and compression CLI"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-xz.git"
+engine = "xz"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc"]
+provides = ["xz", "unxz", "xzcat", "liblzma", "sigmaos-xz"]
+
+[[component]]
+name = "SigmaOS-vim"
+description = "SigmaOS pure-Rust modal text editor buffer and Ex-command engine"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-vim.git"
+engine = "vim"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["ncurses", "glibc"]
+provides = ["vim", "vi", "ex", "sigmaos-vim"]
+
+[[component]]
+name = "SigmaOS-gnu-find-utilities"
+description = "SigmaOS pure-Rust find and xargs filesystem predicate walker"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-gnu-find-utilities.git"
+engine = "gnu-find-utilities"
+category = "System Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = ["glibc"]
+provides = ["findutils", "find", "xargs", "sigmaos-find"]
