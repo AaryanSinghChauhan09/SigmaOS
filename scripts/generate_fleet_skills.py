@@ -38,7 +38,7 @@ class DomainSpec:
 DOMAINS: dict[str, DomainSpec] = {
     "kernel_boot": DomainSpec(
         name="Kernel, Bootloader & Hardware Abstraction",
-        benchmarks="Arch/Linux LTS & hardened kernels, FreeBSD/OpenBSD kernel isolation, Redox/seL4 capability microkernel & Tock capsule patterns, systemd-boot/GRUB/Limine.",
+        benchmarks="Arch/Linux LTS & hardened kernels, FreeBSD/OpenBSD kernel isolation, Redox/seL4 capability microkernel & Tock capsule patterns, systemd-boot/GRUB/Limine/coreboot/OpenFirmware, kmod/e2fsprogs.",
         rules=(
             "Enforce strict memory discipline, deterministic error handling, and explicit hardware/ABI boundaries.",
             "Keep kernel/boot configuration declarative and swappable across Linux LTS/hardened and BSD-track targets.",
@@ -187,7 +187,7 @@ DOMAINS: dict[str, DomainSpec] = {
     ),
     "cli_devtools": DomainSpec(
         name="CLI Utilities, Coreutils, Developer Tools & Libraries",
-        benchmarks="GNU/BSD coreutils, GNU Coding Standards (binutils/gcc/make/gettext/diffutils/findutils), ripgrep/fd (zero-alloc streaming), git/Jujutsu, cargo-nextest, POSIX/SUSv4.",
+        benchmarks="GNU/BSD coreutils, GNU Coding Standards (gcc/binutils/make/gettext/diffutils/findutils/gawk/sed/grep/tar/autotools/bison/flex/m4), LLVM/Clang, Meson/Ninja/pkgconf, zlib/zstd/lz4/bzip2/pcre2/file, ripgrep/fd, git/Jujutsu, POSIX/SUSv4.",
         rules=(
             "Follow GNU/POSIX CLI conventions: `-h`/`--help` and `-V`/`--version` print to stdout and exit 0, `--` ends options, `-` reads stdin, and usage errors exit 2 on stderr.",
             "Provide fast startup, deterministic exit codes, clean stdin/stdout/stderr separation, `SIGPIPE`/locale awareness, and `--json` output where applicable.",

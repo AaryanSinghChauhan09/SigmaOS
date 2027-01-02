@@ -3271,3 +3271,39 @@ inspirations = ["native"]
 visibility = "private"
 depends_on = []
 provides = ["tar", "sigmaos-tar"]
+
+[[component]]
+name = "SigmaOS-pkgconf"
+description = "Package compiler and linker flag resolver (.pc) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pkgconf.git"
+engine = "pkgconf"
+category = "Developer Tools"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["pkgconf", "pkg-config", "sigmaos-pkgconf"]
+
+[[component]]
+name = "SigmaOS-file"
+description = "Magic-byte file type and MIME identifier for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-file.git"
+engine = "file"
+category = "Utilities"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["file", "libmagic", "sigmaos-file"]
+
+[[component]]
+name = "SigmaOS-iana-etc"
+description = "Network services and protocols database (/etc/services, /etc/protocols) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-iana-etc.git"
+engine = "iana-etc"
+category = "System Services"
+language = "rust"
+inspirations = ["native"]
+visibility = "private"
+depends_on = []
+provides = ["iana-etc", "services-db", "sigmaos-iana-etc"]

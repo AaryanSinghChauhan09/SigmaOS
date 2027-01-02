@@ -51494,3 +51494,44 @@ depends_on = []
 provides = ["tar", "sigmaos-tar"]
 note = "Implemented locally with 6 offline tests; queued for GitHub repo creation (rate limit)."
 status = "implemented"
+[[component]]
+name = "SigmaOS-pkgconf"
+description = "Package compiler and linker flag resolver (.pc) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-pkgconf"
+engine = "pkgconf"
+category = "Developer Tools"
+language = "rust"
+inspirations = "pkgconf (freedesktop)"
+visibility = "public"
+depends_on = []
+provides = ["pkgconf", "pkg-config", "sigmaos-pkgconf"]
+note = "Implemented and published on GitHub with 6 offline tests."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-file"
+description = "Magic-byte file type and MIME identifier for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-file"
+engine = "file"
+category = "Utilities"
+language = "rust"
+inspirations = "file / libmagic"
+visibility = "public"
+depends_on = []
+provides = ["file", "libmagic", "sigmaos-file"]
+note = "Implemented and published on GitHub with 5 offline tests."
+status = "implemented"
+
+[[component]]
+name = "SigmaOS-iana-etc"
+description = "Network services and protocols database (/etc/services, /etc/protocols) for SigmaOS"
+repo = "https://github.com/AaryanSinghChauhan09/SigmaOS-iana-etc"
+engine = "iana-etc"
+category = "System Services"
+language = "rust"
+inspirations = "iana-etc (LFS / IANA)"
+visibility = "public"
+depends_on = []
+provides = ["iana-etc", "services-db", "sigmaos-iana-etc"]
+note = "Implemented and published on GitHub with 6 offline tests."
+status = "implemented"
