@@ -662,6 +662,7 @@ def render_supplementary_skills(
         "- **Auth & Cryptography (sudo, PAM, OpenSSL, GnuTLS, OpenSSH):** least-privilege escalation, constant-time crypto primitives, TLS 1.3 + certificate pinning/revocation, zeroized key buffers, and no hardcoded credentials.",
         "- **Networking & Compression (NetworkManager, systemd-networkd, nftables, iptables, WireGuard, cURL, zlib):** declarative netlink/DNS/VPN state, default-deny `nftables` rulesets, bounded HTTP/TLS timeouts & redirects, and zip-slip/zlib-bomb size limits.",
         "- **Graphics, Audio & UI (Mesa3D, Wayland, X.Org Server, PipeWire, PulseAudio, GTK, Qt):** Wayland-first compositor/protocol hygiene with clean XWayland fallback, low-latency PipeWire graph routing, HiDPI/accessibility (`AT-SPI`) support, and non-blocking UI loops.",
+        "- **LFS & GNU Base System (GMP/MPFR/MPC, Meson/Ninja/Autotools/pkgconf/Bison/Flex/M4, Python/Perl/Tcl/Gawk/Sed/Grep/Diffutils/Findutils, Tar/Bzip2/XZ/Zstd/LZ4/file/PCRE2, e2fsprogs/kmod/procps-ng/psmisc/shadow/libxcrypt/libcap/attr/acl, ncurses/readline/iproute2/inetutils/sysvinit/sysklogd/man-db/kbd/vim/iana-etc):** maintain ABI/CLI parity, deterministic build-system outputs, bounded decompression/regex limits, xattr/ACL/capability preservation, and FHS `/etc/protocols` + `/etc/services` + man-db indexing.",
         "",
         "## 4. Programming Principles → Review Checklist",
         "",

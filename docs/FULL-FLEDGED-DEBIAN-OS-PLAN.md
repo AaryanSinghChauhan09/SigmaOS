@@ -64,6 +64,18 @@ This plan defines the concrete engineering phases required to close every remain
 
 ---
 
+## Phase 5 — LFS / GNU / Linux Base System Components
+
+Audit of `COMPONENTS.toml` against core Linux From Scratch (LFS) & GNU/Linux base packages:
+- **Already Registered (28):** `SigmaOS-mpc`, `SigmaOS-meson`, `SigmaOS-ninja`, `SigmaOS-autoconf`, `SigmaOS-pkgconf`, `SigmaOS-bison`, `SigmaOS-flex`, `SigmaOS-m4`, `SigmaOS-python`, `SigmaOS-perl`, `SigmaOS-gawk`, `SigmaOS-sed`, `SigmaOS-grep`, `SigmaOS-findutils`, `SigmaOS-tar`, `SigmaOS-xz`, `SigmaOS-file`, `SigmaOS-e2fsprogs`, `SigmaOS-kmod`, `SigmaOS-procps-ng`, `SigmaOS-psmisc`, `SigmaOS-shadow`, `SigmaOS-readline`, `SigmaOS-sysvinit`, `SigmaOS-man-db`, `SigmaOS-kbd`, `SigmaOS-vim`, `SigmaOS-iana-etc`.
+- **Missing from `COMPONENTS.toml` (19 — scaffold or consolidate):**
+  - *Math & Build Toolchain:* `SigmaOS-gmp`, `SigmaOS-mpfr`, `SigmaOS-automake`, `SigmaOS-libtool`, `SigmaOS-tcl`
+  - *Text, Compression & Regex:* `SigmaOS-diffutils`, `SigmaOS-bzip2`, `SigmaOS-zstd`, `SigmaOS-lz4`, `SigmaOS-pcre2`
+  - *Auth, Capabilities & FS Attributes:* `SigmaOS-libxcrypt`, `SigmaOS-libcap`, `SigmaOS-attr`, `SigmaOS-acl`
+  - *TUI, Networking, Init & Logging:* `SigmaOS-ncurses`, `SigmaOS-iproute2`, `SigmaOS-inetutils`, `SigmaOS-lfs-bootscripts`, `SigmaOS-sysklogd`
+
+---
+
 ## Release & Verification Gates
 
 - `make -C SigmaOS verify` (`31/31` checks green)
